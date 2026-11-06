@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
 
@@ -20,3 +21,4 @@ public class BakeClothMesh : EditorWindow
         Debug.Log("Cloth mesh baked and saved to Assets folder!");
     }
 }
+#endif
