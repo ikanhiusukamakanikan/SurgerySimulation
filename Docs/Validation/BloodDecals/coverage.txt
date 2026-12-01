@@ -1,0 +1,38 @@
+Ascending colon: 502 vertices
+Central superior mesenteric nodes: 9 vertices
+Descending colon: 428 vertices
+Duodenum: 1156 vertices
+Gallbladder: 917 vertices
+Greater omentum: 4177 vertices
+Inferior lobe of left lung: 475 vertices
+Inferior lobe of right lung: 1026 vertices
+Jejunum: 859 vertices
+Juxta-intestinal mesenteric nodes: 15 vertices
+Kidney.l: 2531 vertices
+Kidney.r: 426 vertices
+Left ventricle: 32 vertices
+Lesser omentum: 621 vertices
+Liver: 1626 vertices
+Anterior lateral segment of liver (VI): 1043 vertices
+Anterior medial segment of liver (V): 524 vertices
+Left anterior lateral segment of liver (III): 533 vertices
+Left medial segment of liver (IV): 1739 vertices
+Left posterior lateral segment of liver (II): 1980 vertices
+Posterior lateral segment of liver (VII): 262 vertices
+Posterior medial segment of liver (VIII): 3052 vertices
+Posterior segment of liver (I): 4208 vertices
+Mesocolon: 4249 vertices
+Middle lobe of right lung: 207 vertices
+Oesophagus: 734 vertices
+Pancreas: 157 vertices
+Paracolic superior mesenteric nodes: 6 vertices
+Right atrium: 36 vertices
+Right ventricle: 68 vertices
+Sigmoid colon: 49 vertices
+Spleen: 66 vertices
+Stomach: 869 vertices
+Superior lobe of left lung: 68 vertices
+Suprarenal gland.l: 1380 vertices
+Suprarenal gland.r: 1277 vertices
+Urinary bladder: 1364 vertices
+Vermiform appendix: 231 vertices

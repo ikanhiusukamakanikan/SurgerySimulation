@@ -72,6 +72,29 @@ namespace Surgery
             foreach (var i in selection) { var t = triangles[i]; g.triangles.Add(new TissueTriangle(Map(t.a), Map(t.b), Map(t.c), t.material, t.island)); }
             return g;
         }
+        public TissueGeometry Compact()
+        {
+            var result=new TissueGeometry{materialCount=materialCount,closed=closed};
+            const float tolerance=0.0000001f;
+            var map=new Dictionary<(PointKey position,int material,int island),List<int>>();
+            int Map(int index,int material,int island)
+            {
+                var vertex=vertices[index];var key=(new PointKey(vertex.position,tolerance),material,island);
+                if(!map.TryGetValue(key,out var bucket)){bucket=new List<int>();map.Add(key,bucket);}
+                foreach(int mapped in bucket)
+                {
+                    var other=result.vertices[mapped];
+                    // Merge only numerical duplicates. Preserve UV/normal/tangent seams,
+                    // spring rest poses, material boundaries and separate tissue islands.
+                    if((vertex.position-other.position).sqrMagnitude<=tolerance*tolerance&&(vertex.rest-other.rest).sqrMagnitude<=tolerance*tolerance
+                        &&(vertex.normal-other.normal).sqrMagnitude<1e-8f&&(vertex.uv-other.uv).sqrMagnitude<1e-12f&&(vertex.tangent-other.tangent).sqrMagnitude<1e-8f)return mapped;
+                }
+                int added=result.vertices.Count;result.vertices.Add(vertex);bucket.Add(added);return added;
+            }
+            foreach(var t in triangles)
+                result.triangles.Add(new TissueTriangle(Map(t.a,t.material,t.island),Map(t.b,t.material,t.island),Map(t.c,t.material,t.island),t.material,t.island));
+            return result;
+        }
         public float Area(List<int> selection)
         {
             float area = 0;

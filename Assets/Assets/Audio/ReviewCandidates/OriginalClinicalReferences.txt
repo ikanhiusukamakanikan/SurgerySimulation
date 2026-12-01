@@ -1,0 +1,18 @@
+ORIGINAL CLINICAL RECORDINGS — SOURCE LINKS ONLY
+
+These recordings were found during research and their Freesound pages state CC0.
+Their public preview host returned HTTP 403 during download, so these files are
+not included in ReviewCandidates. The downloaded SuctionAir/SuctionFluid files
+are clearly named generic foley alternatives for comparison.
+
+fankitown — OP_Sauger_5.mp3 — operating-room suction, about 20.8 seconds
+https://freesound.org/people/fankitown/sounds/250348/
+
+fankitown — OP_Sauger_3.mp3 — operating-room suction, about 1.3 seconds
+https://freesound.org/people/fankitown/sounds/250328/
+
+fankitown — OP_Sauger_4.mp3 — operating-room suction, about 1.7 seconds
+https://freesound.org/people/fankitown/sounds/250329/
+
+fankitown — operating-room recording pack
+https://freesound.org/people/fankitown/packs/15367/

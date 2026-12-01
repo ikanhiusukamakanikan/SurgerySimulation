@@ -25,7 +25,7 @@ namespace Surgery
                 catch(Exception e){Debug.LogException(e);File.WriteAllText("Library/scalpel-contact-checks.txt","FAIL: "+e);if(Application.isBatchMode)EditorApplication.Exit(1);yield break;}
                 if(!more)break;yield return tests.Current;
             }
-            string result="PASS: "+assertions+" checks: held physics collision, tangent cutting, bone blocking, swept interior, cold-cache stroke replay and release gating.";
+            string result="PASS: "+assertions+" checks: held trigger colliders, solid restoration on release, tangent cutting, uncuttable bone, swept interior, cold-cache stroke replay and release gating.";
             File.WriteAllText("Library/scalpel-contact-checks.txt",result);Debug.Log(result);
             if(Application.isBatchMode)EditorApplication.Exit(0);
         }
@@ -50,8 +50,12 @@ namespace Surgery
             Check(!rb.isKinematic&&go.GetComponent<GrabFreePhysicsTransformer>(),"grab must use dynamic physics transformer");
             Check(go.GetComponentsInChildren<Collider>().Any(c=>!c.isTrigger),"blade needs a solid collider separate from the grab trigger");
             var pose=new Pose(go.transform.position,Quaternion.identity);
+            // Reproduce a selection arriving while the procedure has frozen the tool.
+            rb.isKinematic=true;
             grab.ProcessPointerEvent(new PointerEvent(321,PointerEventType.Hover,pose));
             grab.ProcessPointerEvent(new PointerEvent(321,PointerEventType.Select,pose));
+            Check(!rb.isKinematic,"selecting a frozen scalpel restores dynamic physics before movement");
+            Check(go.GetComponentsInChildren<Collider>().All(c=>c.isTrigger),"held scalpel makes the blade and handle triggers");
             for(int i=0;i<60;i++)
             {
                 pose.position=new Vector3(-0.04f,Mathf.Lerp(1.055f,1.005f,Mathf.Clamp01(i/30f)),0);
@@ -60,20 +64,21 @@ namespace Surgery
             var skinTissue=skin.GetComponent<CuttableTissue>();
             Check(cutter.IsHeld&&grab.GrabPoints.Count==1,"real Meta select drives held gating");
             Check(skin.GetComponent<MeshCollider>()&&skin.GetComponent<MeshCollider>().enabled,"approaching tool prewarms body collider");
-            Check(rb.position.y>1.012f,"held scalpel must stop at skin rather than teleport through it (y="+rb.position.y+")");
+            Check(rb.position.y<1.012f,"held scalpel can pass through skin without physical blocking (y="+rb.position.y+")");
             int cuts=0;manager.onCut.AddListener(()=>cuts++);
             for(int i=0;i<100;i++)
             {
-                pose.position=new Vector3(Mathf.Lerp(-0.04f,0.04f,i/99f),1.005f,0);
+                pose.position=new Vector3(Mathf.Lerp(-0.04f,0.04f,i/99f),1.0145f,0);
                 grab.ProcessPointerEvent(new PointerEvent(321,PointerEventType.Move,pose));yield return new WaitForFixedUpdate();
             }
-            Check(cuts>0&&skinTissue.edited,"dragging the physically blocked held edge must create a cut (last="+skinTissue.LastCutResult+", y="+rb.position.y+")");
+            Check(cuts>0&&skinTissue.edited,"a held trigger blade still cuts when moved along the skin surface (last="+skinTissue.LastCutResult+", y="+rb.position.y+")");
             grab.ProcessPointerEvent(new PointerEvent(321,PointerEventType.Unselect,pose));yield return null;Check(!cutter.IsHeld,"release disables cutting");
+            Check(!go.transform.Find("Blade Collision").GetComponent<Collider>().isTrigger&&trigger.isTrigger,"release restores the solid blade and preserves the original grab trigger");
             // Reset tool outside a separate hard surface and press against it.
             rb.position=new Vector3(0.4f,1.06f,0);rb.linearVelocity=Vector3.zero;yield return new WaitForFixedUpdate();
             pose=new Pose(rb.position,Quaternion.identity);grab.ProcessPointerEvent(new PointerEvent(321,PointerEventType.Select,pose));
             for(int i=0;i<65;i++){pose.position=new Vector3(0.4f,Mathf.Lerp(1.06f,0.99f,Mathf.Clamp01(i/30f)),0);grab.ProcessPointerEvent(new PointerEvent(321,PointerEventType.Move,pose));yield return new WaitForFixedUpdate();}
-            Check(rb.position.y>1.013f&&!bone.GetComponent<CuttableTissue>().edited,"bone physically blocks blade and remains uncut");
+            Check(rb.position.y<1.013f&&!bone.GetComponent<CuttableTissue>().edited,"held blade can pass through bone while the cutting system keeps bone uncut");
             grab.ProcessPointerEvent(new PointerEvent(321,PointerEventType.Unselect,pose));
             // Triangle lies inside the swept quad, away from the current edge and both tip paths.
             var small=new Mesh();small.vertices=new[]{new Vector3(-0.002f,0,-0.002f),new Vector3(0.002f,0,-0.002f),new Vector3(0,0,0.002f)};small.triangles=new[]{0,1,2};small.RecalculateNormals();

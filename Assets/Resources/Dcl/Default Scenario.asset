@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c5ff555c2e4162a5dfa227505610d3, type: 3}
+  m_Name: Default Scenario
+  m_EditorClassIdentifier: Assembly-CSharp::Surgery.DclScenarioProfile
+  rubricVersion: prototype-2-four-phase
+  penaltyProfile: {fileID: 11400000, guid: a31d728c28934d84b2bc8258c6c33e17, type: 2}
+  incisionLength: 0.2
+  incisionCenterOffset: 0
+  incisionVertexBudget: 32000
+  sampleSpacing: 0.005
+  corridor: 0.01
+  incisionDetectionOffset: 0.01
+  incisionContactOffset: 0.006
+  requiredCoverage: 0.95
+  maximumGap: 0.01
+  fullCreditDeviation: 0.002
+  zeroCreditDeviation: 0.015
+  umbilicalDetour: 0.012
+  requiredDrainFraction: 0.6
+  requireEvacuationVisibility: 0
+  requiredVisibility: 0.85
+  completionHold: 2
+  fullCreditSeconds: 90
+  zeroCreditSeconds: 240
+  suctionRate: 0.16
+  suctionRadius: 0.012
+  suctionPortHalfLength: 0.025
+  suctionContactOffset: 0.005
+  bloodParticleCount: 768
+  bloodParticleRadius: 0.003
+  bloodViscosity: 36
+  bloodSurfaceAdhesion: 0.85
+  bloodSuctionReach: 0.045
+  bloodSurfaceUpdates: 15
+  organBloodDecals: 1
+  bloodDecalMaterial: {fileID: 2100000, guid: ac7419bb11af4d7788e95e19c5c7bf1c, type: 2}
+  bloodDecalTint: {r: 0.23, g: 0.004, b: 0.009, a: 0.88}
+  bloodDecalCount: 128
+  bloodDecalSize: {x: 0.02, y: 0.105}
+  bloodDecalOpacity: {x: 0.55, y: 1}
+  organBloodStaining: 1
+  organBloodTint: {r: 0.38, g: 0.006, b: 0.014, a: 1}
+  initialOrganBloodiness: 0.5
+  residualOrganBloodiness: 0.2
+  bloodOrganSmoothness: 0.94
+  openingSeconds: 4
+  openingHalfWidth: 0.1
+  cavityDepth: 0.12
+  suctionPortsLocal: {x: 0, y: 0, z: 0.17}
+  preferredRefreshRate: 72
+  includeHemorrhageControl: 1
+  padsPerQuadrant: 2
+  sparePads: 3
+  packingStableSeconds: 0.45
+  minimumPackingOverlap: 0.45
+  padContactOffset: 0.006
+  padPositionTolerance: 0.035
+  padAngleTolerance: 45
+  packingFullCreditSeconds: 120
+  packingZeroCreditSeconds: 300
+  pringleFullCreditSeconds: 60
+  pringleZeroCreditSeconds: 180
+  clampPositionTolerance: 0.012
+  clampAngleTolerance: 25
+  clampJawLength: 0.065
+  clampJawOpening: 0.045
+  preparedPedicleRadius: 0.012
+  responseObservationSeconds: 3
+  releaseObservationSeconds: 3
+  assistantOpeningSeconds: 0.85
+  initialBleedRate: 0.002
+  activeBleedRate: 0.035
+  pedicleOffset: {x: 0.01, y: 0.015, z: 0.035}
+  pedicleRotation: {x: 0, y: 0, z: 0}
+  liverPackingOffset: {x: 0, y: 0, z: 0}
+  assistantLiverTilt: 20
+  assistantLiverOffset: {x: 0, y: 0, z: 0.035}
+  laparotomyPadVisualPrefab: {fileID: 2956625483053352162, guid: dc9d64951395df543bc57aaafd1222b4, type: 3}
+  assistantGloveMaterial: {fileID: 2100000, guid: 00c762f0a6c2b7741ac2fff8a47147aa, type: 2}
+  suctionHoseMaterial: {fileID: 2100000, guid: d878d6126a1b4c04f94336ffdc7dd004, type: 2}
+  omentumFadeSeconds: 2
+  retractorVisualPrefab: {fileID: 2956625483053352162, guid: f25167d263d6415f84c8ae49c3480e6e, type: 3}

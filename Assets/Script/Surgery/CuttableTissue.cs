@@ -12,6 +12,12 @@ namespace Surgery
         public TissueProfile profileOverride;
         [Tooltip("Optional per-submesh overrides. Null entries use automatic defaults.")]
         public TissueProfile[] submeshOverrides;
+        [Tooltip("Incision-only surface: retain all connected components in this mesh instead of spawning excised pieces.")]
+        public bool retainComponents;
+        [Tooltip("Optional minimum cutting allowance for a dedicated procedural surface. Global mesh/runtime caps still apply.")]
+        [Min(0)] public int minimumCutVertexBudget;
+        [Tooltip("Additional blade contact reach in metres, for an authored training surface only.")]
+        [Min(0)] public float contactPadding;
         internal SurgeryCuttingSystem system;
         internal MeshFilter filter;
         internal MeshRenderer meshRenderer;
@@ -22,6 +28,9 @@ namespace Surgery
         internal bool edited;
         internal bool HasDeformation => moving.Count > 0;
         public CutResult LastCutResult { get; private set; }
+        public BladeVolume LastCommittedBlade {get;private set;}
+        [NonSerialized] public bool suppressAutomaticBleeding;
+        public event Action<CuttableTissue,IReadOnlyList<CutSurface>> CutCommitted;
         public Bounds WorldBounds => meshRenderer ? meshRenderer.bounds : new Bounds(transform.position, Vector3.zero);
         Mesh original, runtimeMesh;
         Vector3[] positionBuffer;
@@ -32,6 +41,7 @@ namespace Surgery
         Task<(TissueGeometry geometry,TissueSpatialIndex spatial)> prepareTask;
         Task<CutWork> cutTask;
         bool jobReserved;
+        int generation, prepareGeneration;
         TissueProfile pendingProfile;
         Vector3 pendingMotion;
         readonly Queue<StrokeSample> queuedStrokes=new Queue<StrokeSample>();
@@ -40,10 +50,13 @@ namespace Surgery
         sealed class CutWork
         {
             public CutResult status;
+            public int generation;
+            public BladeVolume blade;
             public TissueGeometry retained;
             public TissueSpatialIndex spatial;
             public readonly List<TissueGeometry> fragments=new List<TissueGeometry>();
             public readonly List<float> areas=new List<float>();
+            public readonly List<CutSurface> cutSurfaces=new List<CutSurface>();
         }
         readonly List<int> candidates = new List<int>();
         readonly HashSet<int> vertexSet = new HashSet<int>();
@@ -87,6 +100,7 @@ namespace Surgery
                     if(warmingGeometry==null){warmingGeometry=TissueGeometry.Read(mesh,false);warmingTriangles=warmingGeometry.triangles.ToArray();}
                     if(!system.TryBeginJob())return false;
                     jobReserved=true;
+                    prepareGeneration=generation;
                     var g=warmingGeometry;
                     float tolerance=Mathf.Max(1e-9f,mesh.bounds.size.magnitude*1e-6f),padding=LocalPadding();
                     bool restore=initialized,savedClosed=closed;
@@ -112,6 +126,7 @@ namespace Surgery
             {
                 var task=prepareTask;prepareTask=null;ReleaseJob();
                 if(task.IsFaulted){failed=true;Debug.LogWarning("Surgery mesh preparation failed: "+task.Exception?.GetBaseException().Message,this);return;}
+                if(prepareGeneration!=generation)return;
                 geometry=task.Result.geometry;spatial=task.Result.spatial;closed=geometry.closed;initialized=true;warmingGeometry=null;warmingTriangles=null;
             }
             if(cutTask!=null&&cutTask.IsCompleted)
@@ -128,6 +143,7 @@ namespace Surgery
             }
         }
         internal void ClearQueuedStrokes(){queuedStrokes.Clear();travel=0;}
+        internal void SuspendPendingCuts(){generation++;ClearQueuedStrokes();}
         internal bool Contact(Vector3 heel, Vector3 tip, Vector3 oldHeel, Vector3 oldTip, Bounds query, out Vector3 point, out Vector3 normal, out TissueProfile profile, out float distance)
         {
             point = normal = Vector3.zero; profile = null; distance = float.PositiveInfinity;
@@ -150,7 +166,7 @@ namespace Surgery
                 if(d>=distance)continue;
                 distance=d;point=sp;normal=transform.worldToLocalMatrix.transpose.MultiplyVector(data.vertices[t.a].normal+data.vertices[t.b].normal+data.vertices[t.c].normal).normalized;profile=Profile(t.material);
             }
-            bool hit=profile && distance <= system.contactRadius+profile.maximumIndentation;
+            bool hit=profile && distance <= system.contactRadius+profile.maximumIndentation+contactPadding;
             if(hit)lastUse=Time.time;
             return hit;
         }
@@ -222,16 +238,23 @@ namespace Surgery
             lastContact=Time.time;lastContactPoint=point;
             travel+=Vector3.ProjectOnPlane(motion,normal).magnitude;
             if(travel<profile.TravelThreshold)return false;
-            int vertexLimit=Mathf.Min(system.maximumVerticesPerMesh,Mathf.Max(original.vertexCount*system.maximumGrowthFactor,original.vertexCount+256));
+            int vertexLimit=Mathf.Min(system.maximumVerticesPerMesh,Mathf.Max(minimumCutVertexBudget,Mathf.Max(original.vertexCount*system.maximumGrowthFactor,original.vertexCount+256)));
             int triangleLimit=system.maximumTrianglesPerMesh;
             var allowed=new bool[geometry.materialCount];for(int i=0;i<allowed.Length;i++)allowed[i]=Profile(i).CanCut;
             var input=geometry;var index=spatial;var matrix=transform.localToWorldMatrix;float thickness=profile.surfaceThickness;
+            bool collectBlood=false;
+            if(system.bloodEffects&&system.bloodEffects.isActiveAndEnabled)
+                for(int i=0;i<originalMaterials.Length;i++)if(Profile(i).bloodFlow!=BloodFlow.None){collectBlood=true;break;}
+            collectBlood|=CutCommitted!=null;
+            int cutGeneration=generation;
+            bool keepComponents=retainComponents;
             float tolerance=system.weldTolerance/Mathf.Max(0.00001f,transform.lossyScale.magnitude/1.732f),padding=LocalPadding();int interior=interiorIndex;
             CutWork Calculate()
             {
-                var work=new CutWork();
-                work.status=FiniteMeshCutter.Subtract(input,index,matrix,blade,m=>allowed[Mathf.Clamp(m,0,allowed.Length-1)],interior,thickness,vertexLimit,triangleLimit,out var next);
+                var work=new CutWork{generation=cutGeneration,blade=blade};
+                work.status=FiniteMeshCutter.Subtract(input,index,matrix,blade,m=>allowed[Mathf.Clamp(m,0,allowed.Length-1)],interior,thickness,vertexLimit,triangleLimit,out var next,collectBlood?work.cutSurfaces:null);
                 if(work.status!=CutResult.Changed)return work;
+                if(keepComponents){work.retained=next;work.spatial=new TissueSpatialIndex(next,padding);return work;}
                 var components=next.Components(tolerance);
                 var largest=new Dictionary<int,List<int>>();var fragments=new List<List<int>>();
                 foreach(var component in components)
@@ -255,7 +278,13 @@ namespace Surgery
         }
         bool ApplyCut(CutWork work,TissueProfile profile,Vector3 motion)
         {
-            LastCutResult=work.status;if(work.status!=CutResult.Changed)return false;
+            if(work.generation!=generation)return false;
+            LastCutResult=work.status;
+            if(work.status!=CutResult.Changed)
+            {
+                if(work.status==CutResult.GeometryLimit)system.ReportLimit("Cut mesh budget reached on "+name+"; vertices="+geometry.vertices.Count+", triangles="+geometry.triangles.Count+". The rejected stroke did not change the mesh.");
+                return false;
+            }
             var retained=work.retained;
             if(!system.CanDetach(work.fragments.Count,detachedCount)){LastCutResult=CutResult.GeometryLimit;system.ReportLimit("Detached-piece limit reached; this separating cut was blocked.");return false;}
             for(int i=0;i<work.fragments.Count;i++)
@@ -271,6 +300,17 @@ namespace Surgery
             geometry=retained;spatial=work.spatial;moving.Clear();
             for(int i=0;i<geometry.vertices.Count;i++)if((geometry.vertices[i].position-geometry.vertices[i].rest).sqrMagnitude>1e-16f)moving[i]=new Spring{profile=profile,until=Time.time,target=Vector3.zero};
             geometry.Upload(runtimeMesh);edited=true;travel=0;UpdateCollider(true);
+            LastCommittedBlade=work.blade;CutCommitted?.Invoke(this,work.cutSurfaces);
+            if(!suppressAutomaticBleeding&&system.bloodEffects&&system.bloodEffects.isActiveAndEnabled)
+            {
+                work.cutSurfaces.Sort((a,b)=>b.worldArea.CompareTo(a.worldArea));
+                foreach(var surface in work.cutSurfaces)
+                {
+                    // Generated wound walls reuse a generic interior slot, not a vessel identity.
+                    if(surface.material>=originalMaterials.Length)continue;
+                    system.bloodEffects.RegisterCut(this,surface,Profile(surface.material),originalMaterials[surface.material]);
+                }
+            }
             return true;
         }
         internal void TickDeformation(float dt)
@@ -310,9 +350,20 @@ namespace Surgery
             geometry=null;spatial=null;positionBuffer=null;warmingGeometry=null;warmingTriangles=null;
             if(runtimeMesh&&!edited){system.ReserveVertices(-runtimeMesh.vertexCount);filter.sharedMesh=original;if(bodyCollider)bodyCollider.sharedMesh=original;Destroy(runtimeMesh);runtimeMesh=null;}
         }
+        public void ResetForAttempt()
+        {
+            generation++;ClearQueuedStrokes();moving.Clear();geometry=null;spatial=null;warmingGeometry=null;warmingTriangles=null;
+            positionBuffer=null;edited=false;initialized=false;failed=false;detachedCount=0;LastCutResult=CutResult.NoIntersection;
+            if(runtimeMesh){if(system)system.ReserveVertices(-runtimeMesh.vertexCount);if(filter)filter.sharedMesh=original;Destroy(runtimeMesh);runtimeMesh=null;}
+            if(meshRenderer&&originalMaterials!=null)meshRenderer.sharedMaterials=originalMaterials;
+            if(bodyCollider){bodyCollider.sharedMesh=original;bodyCollider.enabled=!ownsCollider;}
+            colliderDirty=false;lastContact=travel=0;
+            // Worker inputs are managed snapshots. Keep reservations until completion, but reject their old generation.
+        }
         void OnDestroy()
         {
             ReleaseJob();
+            if(ownsCollider&&bodyCollider)Destroy(bodyCollider);
             if(runtimeMesh){if(system)system.ReserveVertices(-runtimeMesh.vertexCount);Destroy(runtimeMesh);}
         }
     }

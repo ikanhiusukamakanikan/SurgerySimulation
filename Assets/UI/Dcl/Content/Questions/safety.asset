@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ebe6b8fe09549fbf301442a6e57ca1, type: 3}
+  m_Name: "safety"
+  m_EditorClassIdentifier: 
+  questionId: "safety"
+  questionIdText: "Apa arti percobaan singkat yang dihentikan bagi feedback waktu?"
+  questionEnText: "What does a short stopped attempt mean for time feedback?"
+  answersId:
+  - "Otomatis hasil terbaik"
+  - "Bukan prosedur cepat yang sudah selesai"
+  - "Membuktikan kompetensi klinis"
+  - "Menghapus insiden"
+  answersEn:
+  - "It is automatically the best result"
+  - "It is not a completed fast procedure"
+  - "It proves clinical competence"
+  - "It erases the incident"
+  correctAnswer: 1
+  explanationId: "Stopped dan Completed berbeda. Insiden keselamatan tetap tersimpan pada laporan operasi."
+  explanationEn: "Stopped and Completed are distinct. Safety incidents remain in the operation report."
+  image: {fileID: 0}
+  sourceUrl: ""

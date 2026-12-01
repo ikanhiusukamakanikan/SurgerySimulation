@@ -1,0 +1,406 @@
+{
+  "soundAssets": [
+    {
+      "role": "mainMenuBgm",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/BGM Main Menu.asset",
+      "volume": 0.35,
+      "pitchRange": [
+        1,
+        1
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/main-menu-bgm.mp3",
+          "guid": "2d84a8115fbb7314da7b14e53afe6142",
+          "baseVolume": 1,
+          "sha256": "5a8d40645248fe5e33016b21d9d508a906fb976d97a5cd5f715218d95ea5d983"
+        }
+      ]
+    },
+    {
+      "role": "operatingRoom",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/AMB Operating Room.asset",
+      "volume": 0.12,
+      "pitchRange": [
+        1,
+        1
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Ambience/OperatingRoom/OperatingRoom_01_EmptyHospital.wav",
+          "guid": "8ca8a5ed878b48f2abe828c05153d2b1",
+          "baseVolume": 1,
+          "sha256": "df26ff086ebe53671d7973b1add0bb1dc7f00188d5c6167e30ea71b92363edae"
+        }
+      ]
+    },
+    {
+      "role": "monitor",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/AMB Monitor.asset",
+      "volume": 0.13,
+      "pitchRange": [
+        1,
+        1
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Ambience/Monitor/MonitorBeep.mp3",
+          "guid": "3c676bcf1f2687940ad98a6e262161f8",
+          "baseVolume": 1,
+          "sha256": "d43fe921bf70a8853c2b12659167a6461f63088aac5bb7d77e1afae7c464b51f"
+        }
+      ]
+    },
+    {
+      "role": "uiHover",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX UI Hover.asset",
+      "volume": 0.2,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/UI/Hover/UI_Hover_03.ogg",
+          "guid": "1732a9c8dcd546589db92a03a1b72c1c",
+          "baseVolume": 1,
+          "sha256": "aec0c31ea934a35936ae0d2ab8fac8123c93aa5647f935853a58dbaf90278b7a"
+        }
+      ]
+    },
+    {
+      "role": "uiClick",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX UI Click.asset",
+      "volume": 0.45,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/UI/Click/UI_Click_01.ogg",
+          "guid": "8de46498f2154fdbb34b704d1216e728",
+          "baseVolume": 1,
+          "sha256": "59175ac17cd49a68dd736285738441287636112a84a6f7ce0d89921bda5a5360"
+        }
+      ]
+    },
+    {
+      "role": "uiConfirm",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX UI Confirm.asset",
+      "volume": 0.45,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/UI/Confirm/UI_Confirm_01.ogg",
+          "guid": "7864169cefa748d38b9ee0264293bd53",
+          "baseVolume": 1,
+          "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+        }
+      ]
+    },
+    {
+      "role": "uiBack",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX UI Back.asset",
+      "volume": 0.35,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/UI/Back/UI_Back_01.ogg",
+          "guid": "d95b8c39416a4eb7b8533d19547e2887",
+          "baseVolume": 1,
+          "sha256": "07db973f79f6ae0f2edc34561e7592e24d0577455919fb602cb8ecc0da991dcf"
+        },
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/UI/Back/UI_Back_02.ogg",
+          "guid": "04ab44f523a040e69f423115b3d289ed",
+          "baseVolume": 0.7023,
+          "sha256": "ff5e87de1230b1a5f1fa83e5a4ba9d7eb1c07154267ac34b510a17d4caa03cef"
+        }
+      ]
+    },
+    {
+      "role": "quizCorrect",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Quiz Correct.asset",
+      "volume": 0.45,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/UI/QuizCorrect/Quiz_Correct_01.ogg",
+          "guid": "a5e04f96aa524a8ba74372dfbfcbe4fa",
+          "baseVolume": 1,
+          "sha256": "3091bf0be0497f825769ee0733ca7bdc3bcd59bd6c6e8f2ba8f93d580ff38022"
+        }
+      ]
+    },
+    {
+      "role": "quizIncorrect",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Quiz Incorrect.asset",
+      "volume": 0.35,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/UI/QuizIncorrect/Quiz_Incorrect_01.ogg",
+          "guid": "ab7f806a1c5543d1adb80043909d2a42",
+          "baseVolume": 1,
+          "sha256": "46e67425d16339772e8d328fb36a49426c9467418686e11beeb71ff84b0f6433"
+        }
+      ]
+    },
+    {
+      "role": "phaseComplete",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Phase Complete.asset",
+      "volume": 0.4,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/UI/PhaseComplete/Phase_Complete_02.ogg",
+          "guid": "9947028e701a4b8f9beea3dc99fc80ef",
+          "baseVolume": 1,
+          "sha256": "f050b3bb77cb0b901bc8df43d2cc1872c353aebae10b4030cf8ae681726ad343"
+        }
+      ]
+    },
+    {
+      "role": "procedureComplete",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Procedure Complete.asset",
+      "volume": 0.45,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/UI/ProcedureComplete/Procedure_Complete_01.ogg",
+          "guid": "24357a590c3b4139be960fb347a30d78",
+          "baseVolume": 1,
+          "sha256": "b442ade3308a2bbda4b8c572c86f9f1071c7bdbcfb1e6f915d35c605b61bd475"
+        }
+      ]
+    },
+    {
+      "role": "warning",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Warning.asset",
+      "volume": 0.45,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/UI/Warning/Warning_02.ogg",
+          "guid": "0bc28bb8eb39443db2eeafb0f8bbed7e",
+          "baseVolume": 1,
+          "sha256": "0b574cea597d96507e782ae9764f88482ce49f46e931e57054bf7150047f2d69"
+        }
+      ]
+    },
+    {
+      "role": "simulationStopped",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Simulation Stopped.asset",
+      "volume": 0.4,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/UI/SimulationStopped/Simulation_Stopped_02.ogg",
+          "guid": "982050152c8f459789d0c8641b59d6a4",
+          "baseVolume": 1,
+          "sha256": "41b41e01ac75f4bc5a9c8dc3b0de744fa7f877757463692783c12a8ae4bfae6b"
+        }
+      ]
+    },
+    {
+      "role": "toolGrab",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Tool Grab.asset",
+      "volume": 0.35,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/ToolGrab/Tool_Grab_01.ogg",
+          "guid": "316a1201791a4e75a7632bab9498f9c4",
+          "baseVolume": 1,
+          "sha256": "f0e982611e97512fee5f777986b67e8b435434b601f94992ec044f7e89fb5acb"
+        },
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/ToolGrab/Tool_Grab_02.ogg",
+          "guid": "99a1ec3f33a840d3b7d2fce8e4a2b6bb",
+          "baseVolume": 0.9164,
+          "sha256": "25a96f90a9a1f88a531e824e126f0519504625e5635e65a72e4f31611428db29"
+        }
+      ]
+    },
+    {
+      "role": "toolTray",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Tool Tray.asset",
+      "volume": 0.35,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/ToolTray/Tool_Tray_01.ogg",
+          "guid": "37cfa4e8b1fd41fdb78d708bf50cbdc5",
+          "baseVolume": 0.7579,
+          "sha256": "33b5e6e37c6e9d54e07bf5a89b12c76e879f40c1ea83cdd82714df1d6f9fec6d"
+        },
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/ToolTray/Tool_Tray_02.ogg",
+          "guid": "60c680954323426c9fb553b1fbdc80fb",
+          "baseVolume": 1,
+          "sha256": "84253095543c094d83cd749f42ecfbc96e356b60385f18a192c18eafb25b3cc6"
+        }
+      ]
+    },
+    {
+      "role": "incision",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Incision.asset",
+      "volume": 0.22,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/Incision/Incision_Foley_01_FruitSlicing.wav",
+          "guid": "5c389e9741bf4605b626113a9a096097",
+          "baseVolume": 0.8521,
+          "sha256": "796434524ba9ff30246ad887b3456a50d2db0b1c641ff628dcbafe00320ae5c2"
+        },
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/Incision/Incision_Foley_02_KnifeCutting.wav",
+          "guid": "d2492ac8c9f546b2bb0f588f62151b45",
+          "baseVolume": 1,
+          "sha256": "16212e1e7be09e6e19516597130ed5f9462b121947856cbc40dc5b711ea32aa5"
+        }
+      ]
+    },
+    {
+      "role": "suctionAir",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Suction Air.asset",
+      "volume": 0.1,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/SuctionAir/Suction_Air_Foley_01_VacuumHose.wav",
+          "guid": "0ed87b6c7f0a444b82eba132b21e1d55",
+          "baseVolume": 1,
+          "sha256": "8d25e4418668088c03e8e618fe882aed4efd9f5df0aace52399be9b77feb4344"
+        }
+      ]
+    },
+    {
+      "role": "suctionFluid",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Suction Fluid.asset",
+      "volume": 0.14,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/SuctionFluid/Suction_Fluid_Foley_02_SuctionVent.wav",
+          "guid": "c2f7445a234c432eb141d8daddf228be",
+          "baseVolume": 1,
+          "sha256": "be490b5d9e0fc1eb051ab940a1b1487cff83963b25dd6d97af1b1061a525beac"
+        }
+      ]
+    },
+    {
+      "role": "packing",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Packing.asset",
+      "volume": 0.2,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/Packing/Packing_Cloth_01_Comforter.wav",
+          "guid": "89b2992008f245deb288aeb8c2a810bd",
+          "baseVolume": 0.1742,
+          "sha256": "5d9c79fe555e598342f913b9c633792fd78ead430de85ee8f0f59d575e381c01"
+        },
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/Packing/Packing_Cloth_02_Nylon.wav",
+          "guid": "c20685ea7fa446dfbe8ab9eb59b20621",
+          "baseVolume": 1,
+          "sha256": "86a9d46cef26b259df52c31d07572687a91917ab59ec5c1f7a74a3b06a43c81e"
+        }
+      ]
+    },
+    {
+      "role": "clamp",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Clamp.asset",
+      "volume": 0.28,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/Clamp/Clamp_Foley_03_Scissors.wav",
+          "guid": "915640a9d409495fbc8592fa641239cd",
+          "baseVolume": 0.6464,
+          "sha256": "98e6aa3d46a10277b4d973a82ffc940e1df68165ff88a21410af5a25301e4a48"
+        },
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/Clamp/Clamp_Foley_04_Scissors.wav",
+          "guid": "ec93dc577f704cb19fff86684e42b45c",
+          "baseVolume": 1,
+          "sha256": "2d700af171e1dc5766a97ecb3b8210a5d9fe5be90cdd02bb32512834e5accfc7"
+        }
+      ]
+    },
+    {
+      "role": "clotHandling",
+      "asset": "Assets/Resources/Dcl/Audio/Sounds/SFX Clot Handling.asset",
+      "volume": 0.28,
+      "pitchRange": [
+        0.95,
+        1.05
+      ],
+      "variations": [
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/ClotHandling/Clot_WetFoley_01_Squelch.wav",
+          "guid": "a0114bc37cf84886806330324f7336a1",
+          "baseVolume": 0.9604,
+          "sha256": "dc37c7e87b5e2eb1c20e9eb2dee39919afa01ffade78ce69815ccd24bd63e579"
+        },
+        {
+          "file": "Assets/Assets/Audio/ReviewCandidates/Surgery/ClotHandling/Clot_WetFoley_02_WatermelonSplat.wav",
+          "guid": "c5f64e10637b4965af8ab9ab5251c003",
+          "baseVolume": 1,
+          "sha256": "3b98e69b9784799739b7f735bea802bc1b946534ff8366dd4b6eb8192b365a9e"
+        }
+      ]
+    }
+  ],
+  "library": "Assets/Resources/Dcl/Audio/Default Sound Library.asset",
+  "sourceFileCount": 28,
+  "selectionRule": "Only audio files currently present on disk; deleted review candidates excluded."
+}

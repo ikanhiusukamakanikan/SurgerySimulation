@@ -6,6 +6,17 @@ namespace Surgery
 {
     public enum CutResult { NoIntersection, Changed, Uncuttable, GeometryLimit, UnsupportedBoundary }
 
+    /// <summary>The original surface removed by a committed cut. Positions and normals are mesh-local.</summary>
+    public readonly struct CutSurface
+    {
+        public readonly int material;
+        public readonly Vector3 point, normal;
+        public readonly float worldArea;
+        public readonly Vector3[] boundary;
+        public CutSurface(int material, Vector3 point, Vector3 normal, float worldArea, Vector3[] boundary = null)
+        { this.material = material; this.point = point; this.normal = normal; this.worldArea = worldArea; this.boundary = boundary; }
+    }
+
     /// <summary>
     /// Subtracts a finite, thin blade volume, not an infinite slicing plane.
     /// Closed meshes receive planar interior caps; open shells receive short wound walls.
@@ -22,7 +33,7 @@ namespace Surgery
 
         public static CutResult Subtract(TissueGeometry source, TissueSpatialIndex spatial, Matrix4x4 localToWorld,
             BladeVolume blade, Func<int, bool> canCut, int interiorMaterial, float wallThickness,
-            int vertexLimit, int triangleLimit, out TissueGeometry result)
+            int vertexLimit, int triangleLimit, out TissueGeometry result, List<CutSurface> cutSurfaces = null)
         {
             result = null;
             var candidates = new List<int>();
@@ -33,6 +44,8 @@ namespace Surgery
             output.vertices.AddRange(source.vertices);
             var segments = new List<Segment>[6]; for (int f = 0; f < 6; f++) segments[f] = new List<Segment>();
             var touched = new HashSet<int>(); bool changed = false;
+            // Keep feedback transactional too: rejected geometry must never create bleeding.
+            var removed = cutSurfaces != null ? new List<CutSurface>() : null;
             for (int i = 0; i < source.triangles.Count; i++)
             {
                 var t = source.triangles[i];
@@ -43,6 +56,23 @@ namespace Surgery
                 if (inside.Count < 3 || PolygonArea(inside) < 1e-22f) { output.triangles.Add(t); continue; }
                 if (!canCut(t.material)) return CutResult.Uncuttable;
                 changed = true; touched.Add(t.island);
+                if (removed != null)
+                {
+                    Vector3 point = Vector3.zero, normal = Vector3.zero;
+                    foreach (var vertex in inside) { point += vertex.position; normal += vertex.normal; }
+                    if (normal.sqrMagnitude < 1e-12f)
+                        normal = Vector3.Cross(original[1].position-original[0].position, original[2].position-original[0].position);
+                    float area = 0;
+                    var origin = localToWorld.MultiplyPoint3x4(inside[0].position);
+                    for (int j = 1; j + 1 < inside.Count; j++)
+                        area += Vector3.Cross(localToWorld.MultiplyPoint3x4(inside[j].position)-origin,
+                            localToWorld.MultiplyPoint3x4(inside[j+1].position)-origin).magnitude * 0.5f;
+                    var boundary=new Vector3[inside.Count];for(int j=0;j<inside.Count;j++)boundary[j]=inside[j].position;
+                    removed.Add(new CutSurface(t.material, point / inside.Count, normal.normalized, area,boundary));
+                }
+                // Existing shell wound walls can be trimmed, but must not extrude more walls.
+                // Re-extruding them makes overlapping incision strokes grow geometry recursively.
+                if(source.closed || t.material != interiorMaterial)
                 for (int e = 0; e < inside.Count; e++)
                 {
                     var a = inside[e]; var b = inside[(e + 1) % inside.Count];
@@ -60,7 +90,9 @@ namespace Surgery
                     AddPolygon(output, outside, t.material, t.island);
                     remaining = Clip(remaining, f, blade, localToWorld, true);
                 }
-                if (output.vertices.Count > vertexLimit || output.triangles.Count > triangleLimit) return CutResult.GeometryLimit;
+                // Original vertices are still referenced by triangles not visited yet.
+                // Validate live vertex count only after the entire surface is remapped.
+                if (output.triangles.Count > triangleLimit) return CutResult.GeometryLimit;
             }
             if (!changed || output.triangles.Count == 0) return CutResult.NoIntersection;
             for (int f = 0; f < 6; f++)
@@ -74,11 +106,14 @@ namespace Surgery
                 {
                     foreach (var s in segments[f]) AddWall(output, s, localToWorld.inverse, wallThickness, interiorMaterial);
                 }
-                if (output.vertices.Count > vertexLimit || output.triangles.Count > triangleLimit) return CutResult.GeometryLimit;
+                if (output.triangles.Count > triangleLimit) return CutResult.GeometryLimit;
             }
             // Drop unused original vertices and keep subsequent cuts bounded by actual live geometry.
-            var all = new List<int>(output.triangles.Count); for (int i = 0; i < output.triangles.Count; i++) all.Add(i);
-            result = output.Extract(all); return CutResult.Changed;
+            var compact=output.Compact();
+            if(compact.vertices.Count>vertexLimit)return CutResult.GeometryLimit;
+            result=compact;
+            if (removed != null) cutSurfaces.AddRange(removed);
+            return CutResult.Changed;
         }
 
         static List<TissueVertex> Clip(List<TissueVertex> polygon, int face, BladeVolume b, Matrix4x4 matrix, bool keepInside)

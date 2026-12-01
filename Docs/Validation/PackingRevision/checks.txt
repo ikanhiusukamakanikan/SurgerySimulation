@@ -1,0 +1,29 @@
+PASS: briefing has no blood presentation
+PASS: actual StartProcedure enables liquid and splatter during phase 1
+PASS: phase 1 begins with 50% redness and splatter strength
+PASS: drainage target leaves 20% residual bloodiness
+PASS: 46% overlap at 70 degrees yaw is effective and locked
+PASS: placement does not require the exact ghost rotation or position
+PASS: effective pad disables actual hand/controller/grabbable interactions
+PASS: accidental grab and movement cannot displace the effective pad
+PASS: locked placement remains effective and counted once
+PASS: 35% overlap remains ineffective and movable
+PASS: a second pad cannot replace an occupied ghost
+PASS: suspending keeps accepted placement locked
+PASS: resuming preserves the released pad pose
+PASS: effective pad follows its supporting organ during assistant exposure changes
+PASS: restart unlocks the pad and restores all XR grab components
+PASS: restart restores movable pad physics
+PASS: partial rotated contact fills quadrant 0 slot Packing target 0/0
+PASS: partial rotated contact fills quadrant 0 slot Packing target 0/1
+PASS: partial rotated contact fills quadrant 1 slot Packing target 1/0
+PASS: partial rotated contact fills quadrant 1 slot Packing target 1/1
+PASS: partial rotated contact fills quadrant 2 slot Packing target 2/0
+PASS: partial rotated contact fills quadrant 2 slot Packing target 2/1
+PASS: partial rotated contact fills quadrant 3 slot Packing target 3/0
+PASS: partial rotated contact fills quadrant 3 slot Packing target 3/1
+PASS: all quadrants complete with partial rotated overlaps
+PASS: partial contact also locks a spare pad used for hepatic compression
+PASS: initial effective packing survives later compression and organ movement
+PASS: locked pads never block phase completion as held instruments
+PASS: 28 actual-patient/Meta XR checks; phase-1 blood at 50%, partial and rotated overlap, duplicate rejection, locked grabs and poses, moving organs, all quadrants, compression, pause and restart.

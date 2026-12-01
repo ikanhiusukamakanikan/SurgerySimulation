@@ -1,0 +1,13 @@
+{
+  "Assets/Script/Surgery/DclTraumaAnatomy.cs": "bfc59b1b699ea427f71647931f2bbe94d78982292d9b0220e0a9928e40efdead",
+  "Assets/Script/Surgery/DclHemorrhageProcedure.cs": "ce139d9319fdad1213679b3d593c13d7af41d7ec37d5e4a5d63f971c72bffd89",
+  "Assets/Script/Surgery/DclPringleTool.cs": "2e36974524c4b305c7df5ddddea34971103245e0e0fee3bc10ba648147cd4a94",
+  "Assets/Script/Surgery/DclText.cs": "75c0f2b1384d5a1036f0ebf587818e1fd3a38391968a221824d9018619d9034f",
+  "Assets/Script/Surgery/DCL_PHASE34_README.md": "235b6c776d49a843876cace5939d589929fdf6209dfa5d65e2f080051713bfff",
+  "Assets/Script/Surgery/Tests/DclPhase34EquipmentPlayChecks.cs": "3d3714da2268ed617ae264d1567acfdddc6253001791dd10a2ed344c7604707f",
+  "Assets/Script/Surgery/Tests/Editor/DclPhase34EquipmentChecks.cs": "de77945c81e539c95583dbda63735ef8ab4f21aa98f3ff450caf0956a40d8103",
+  "Assets/Scenes/MainScene.unity": "ad3d7ab102570340ddb452c927f12b8be091841f31e0c9fb438a0fda02feac08",
+  "Assets/Resources/Dcl/Assistant Left.prefab": "7a6d76c16541307b77663ff13b35aab5711e4621d7ffb2140a2111d763611c8b",
+  "Assets/Resources/Dcl/Assistant Right.prefab": "66b29bcbf3505c9c6abbc153a00f183564de15f9b6401c11189e18bb00439efe",
+  "Assets/Resources/Dcl/Default Scenario.asset": "573096de7b1cedf1ab25b467e090ccdff0e5255bdb253e28981433439bf73e2b"
+}

@@ -1,0 +1,190 @@
+PASS: all 12 SurgicalTools meshes, suction and four clots are managed independently
+PASS: scene handpiece and metal bowl replace temporary equipment
+PASS: scene mode creates no old cradle, tray, canister or hose line
+PASS: original cutting scalpel retains its calibrated blade markers
+PASS: collection container stays fixed
+PASS: machine connector stays fixed
+PASS: Bowl supports hand and controller grabs
+PASS: Bowl has no mesh-cutting component
+PASS: Bowl uses URP-compatible materials
+PASS: Bowl pickup pivot is centred on its visible mesh
+PASS: Bowl wakes its body on pickup
+PASS: Bowl uses the scalpel's held-collider policy
+PASS: Bowl restores solid collision on release
+PASS: Clamp supports hand and controller grabs
+PASS: Clamp has no mesh-cutting component
+PASS: Clamp uses URP-compatible materials
+PASS: Clamp pickup pivot is centred on its visible mesh
+PASS: Clamp wakes its body on pickup
+PASS: Clamp uses the scalpel's held-collider policy
+PASS: Clamp restores solid collision on release
+PASS: DissectionScissors supports hand and controller grabs
+PASS: DissectionScissors has no mesh-cutting component
+PASS: DissectionScissors uses URP-compatible materials
+PASS: DissectionScissors pickup pivot is centred on its visible mesh
+PASS: DissectionScissors wakes its body on pickup
+PASS: DissectionScissors uses the scalpel's held-collider policy
+PASS: DissectionScissors restores solid collision on release
+PASS: LargeTweezer supports hand and controller grabs
+PASS: LargeTweezer has no mesh-cutting component
+PASS: LargeTweezer uses URP-compatible materials
+PASS: LargeTweezer pickup pivot is centred on its visible mesh
+PASS: LargeTweezer wakes its body on pickup
+PASS: LargeTweezer uses the scalpel's held-collider policy
+PASS: LargeTweezer restores solid collision on release
+PASS: LigatureClamp supports hand and controller grabs
+PASS: LigatureClamp has no mesh-cutting component
+PASS: LigatureClamp uses URP-compatible materials
+PASS: LigatureClamp pickup pivot is centred on its visible mesh
+PASS: LigatureClamp wakes its body on pickup
+PASS: LigatureClamp uses the scalpel's held-collider policy
+PASS: LigatureClamp restores solid collision on release
+PASS: NeedleHolder supports hand and controller grabs
+PASS: NeedleHolder has no mesh-cutting component
+PASS: NeedleHolder uses URP-compatible materials
+PASS: NeedleHolder pickup pivot is centred on its visible mesh
+PASS: NeedleHolder wakes its body on pickup
+PASS: NeedleHolder uses the scalpel's held-collider policy
+PASS: NeedleHolder restores solid collision on release
+PASS: PeritoneumClamp supports hand and controller grabs
+PASS: PeritoneumClamp has no mesh-cutting component
+PASS: PeritoneumClamp uses URP-compatible materials
+PASS: PeritoneumClamp pickup pivot is centred on its visible mesh
+PASS: PeritoneumClamp wakes its body on pickup
+PASS: PeritoneumClamp uses the scalpel's held-collider policy
+PASS: PeritoneumClamp restores solid collision on release
+PASS: RetractorLangenbeck supports hand and controller grabs
+PASS: RetractorLangenbeck has no mesh-cutting component
+PASS: RetractorLangenbeck uses URP-compatible materials
+PASS: RetractorLangenbeck pickup pivot is centred on its visible mesh
+PASS: RetractorLangenbeck wakes its body on pickup
+PASS: RetractorLangenbeck uses the scalpel's held-collider policy
+PASS: RetractorLangenbeck restores solid collision on release
+PASS: RetractorRoux supports hand and controller grabs
+PASS: RetractorRoux has no mesh-cutting component
+PASS: RetractorRoux uses URP-compatible materials
+PASS: RetractorRoux pickup pivot is centred on its visible mesh
+PASS: RetractorRoux wakes its body on pickup
+PASS: RetractorRoux uses the scalpel's held-collider policy
+PASS: RetractorRoux restores solid collision on release
+PASS: ScalpelHandle supports hand and controller grabs
+PASS: ScalpelHandle has no mesh-cutting component
+PASS: ScalpelHandle uses URP-compatible materials
+PASS: ScalpelHandle pickup pivot is centred on its visible mesh
+PASS: ScalpelHandle wakes its body on pickup
+PASS: ScalpelHandle uses the scalpel's held-collider policy
+PASS: ScalpelHandle restores solid collision on release
+PASS: SurgicalScissors supports hand and controller grabs
+PASS: SurgicalScissors has no mesh-cutting component
+PASS: SurgicalScissors uses URP-compatible materials
+PASS: SurgicalScissors pickup pivot is centred on its visible mesh
+PASS: SurgicalScissors wakes its body on pickup
+PASS: SurgicalScissors uses the scalpel's held-collider policy
+PASS: SurgicalScissors restores solid collision on release
+PASS: Tweezers supports hand and controller grabs
+PASS: Tweezers has no mesh-cutting component
+PASS: Tweezers uses URP-compatible materials
+PASS: Tweezers pickup pivot is centred on its visible mesh
+PASS: Tweezers wakes its body on pickup
+PASS: Tweezers uses the scalpel's held-collider policy
+PASS: Tweezers restores solid collision on release
+PASS: Suction supports hand and controller grabs
+PASS: Suction has no mesh-cutting component
+PASS: Suction uses URP-compatible materials
+PASS: Suction pickup pivot is centred on its visible mesh
+PASS: Suction wakes its body on pickup
+PASS: Suction uses the scalpel's held-collider policy
+PASS: Suction restores solid collision on release
+PASS: both hoses connect the four named markers
+PASS: both hose LineRenderers use the supplied White matter material
+PASS: hose lines have no collision probes, physics bodies or simulated tube meshes
+PASS: hoses impose no joint or reach constraint on the handpiece
+PASS: working suction end faces away from the hose connector
+PASS: released imported tools rest on the existing surgical table
+PASS: neither fixed machine part moves during physics
+PASS: moving beyond initial hose length leaves suction reach unrestricted
+PASS: hose endpoints remain attached after large handpiece movement
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose endpoints remain attached after large handpiece movement
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: hose positions remain finite
+PASS: overlapping solid geometry and elapsed physics time never push or launch a hose line
+PASS: recovering the handpiece immediately restores both hose endpoints
+PASS: new scene handpiece actually collects particle blood
+PASS: the imported BloodFill mesh shows collected blood
+PASS: new suction preserves the fluid ledger
+PASS: dropping all four clots into the metal bowl completes disposal accounting
+PASS: the original clot meshes stay visible and settle in the bowl
+PASS: moving the bowl carries its contents and never counts a clot twice
+PASS: main-menu/UI gating disables the new instruments even during initial binding
+PASS: returning to clinical UI enables the imported tools
+PASS: UI transitions never unlock collected clots nested under the bowl
+PASS: pause/resume restores every tool and the bowl's child clots in parent-first order
+PASS: restart empties the bowl and restores the four reusable clots
+PASS: restart restores every imported instrument and bowl to its authored place
+PASS: all imported and compound colliders cook without physics errors
+PASS: cleanup restores the original FBX hierarchy
+PASS: 189 actual MainScene equipment assertions; imported instruments, hand/controller physics grabs, suction calibration and collection, two stable visual hose lines, visible bowl disposal, pause/reset and cleanup. Headset performance not tested.

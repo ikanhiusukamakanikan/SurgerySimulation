@@ -21,4 +21,6 @@ MonoBehaviour:
   tangentialDrag: 0.15
   surfaceThickness: 0.0005
   massDensity: 1000
+  bloodFlow: 1
+  bleedingMultiplier: 1
   interiorMaterial: {fileID: 2100000, guid: b073c3c485e41874fb87c9b2a51dd3a4, type: 2}

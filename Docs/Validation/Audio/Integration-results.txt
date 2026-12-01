@@ -1,0 +1,27 @@
+Audio integration validation
+
+PASS: Full runtime assembly compiled against installed Unity 6000.4.6f1 assemblies (81 source files).
+PASS: Full editor assembly compiled (18 source files), including the selected-audio inspection menu.
+PASS: Updated playback-check sources compiled.
+PASS: Isolated Unity Play Mode validation exited with code 0 and 831 passing assertions.
+      Covered random recording selection, null/missing recordings, SFX pitch 0.95-1.05,
+      non-SFX pitch 1, per-recording volume multiplied by overall volume, live loop-volume
+      edits, overlapping voices, handles, pool capacity, attached sources, listener pause,
+      BGM crossfade, disable/re-enable, and duplicate manager handling.
+PASS: Native Unity asset import validation exited with code 0. The library imported 21
+      SoundSO assets referencing all 28 retained audio files, with valid mixer/prefab links.
+PASS: Serialized selection audit matches every audio file currently in Assets/Assets/Audio.
+      No deleted candidate is referenced by the selected SoundSO assets. Source file hashes
+      match the pre-configuration snapshot; audio content was not changed.
+
+The runtime compile reported two pre-existing deprecated FindObjectsByType warnings in
+BloodEffectPlayChecks.cs. The isolated playback project logged a UnityEditor.Search startup
+indexing exception; it did not originate in the audio code or prevent the playback checks.
+
+Scene UI and scenario hooks compile, and prefab/library links are checked. A complete VR
+procedure and subjective sound balance were not auditioned end to end by automation.
+
+Reusable editor menu: Tools > Surgery > Check Selected Audio Assets
+Core playback assertion log: Docs/Validation/Audio/AudioChecks-results.txt
+Native import result: Docs/Validation/Audio/SelectedAudio-results.txt
+Selection and original source hashes: Docs/Validation/Audio/SelectedAudio.json

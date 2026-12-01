@@ -1,0 +1,1 @@
+PASS: 100 assertions; actual MainScene incision, access, suction, clot disposal, four-quadrant packing, XR assistant, detachable Pringle, compression and release, bilingual UI, pause, restart and session export.

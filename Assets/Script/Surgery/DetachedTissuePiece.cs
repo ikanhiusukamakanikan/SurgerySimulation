@@ -7,6 +7,7 @@ namespace Surgery
     {
         SurgeryCuttingSystem owner;
         Mesh ownedMesh;
+        internal void ReleaseOwner(){owner=null;}
         public void Initialize(SurgeryCuttingSystem system,Mesh mesh,float lifetime)
         {owner=system;ownedMesh=mesh;Destroy(gameObject,Mathf.Max(1,lifetime));}
         void OnDestroy(){if(owner)owner.PieceDestroyed();if(ownedMesh)Destroy(ownedMesh);}

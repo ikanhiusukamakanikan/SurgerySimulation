@@ -1,0 +1,23 @@
+{
+  "Assets/Scenes/MainScene.unity": "d6cdd9b04f6ab01bfb5ed0f311bb5549dddae6bf92ac8b14efdea8692be27a46",
+  "Assets/Assets/3D/FBX/SurgicalTools.fbx.meta": "3577e3657a09e8dc8dfc170f6dbd6a8a79314f0a49690f925ad4089f96078632",
+  "Assets/Assets/3D/FBX/SuctionMachine.fbx.meta": "b7c5be6dd1590cc00db5b5fb028e24ce5c12eb902f77ae10b387b2cbccad4e11",
+  "Assets/Script/Surgery/DclSceneEquipment.cs": "bb896e0be5b9052ac9f229dc4bee976d776a15568999a217fd88c9fe0cf58971",
+  "Assets/Script/Surgery/DclEquipmentColliders.cs": "ea500e77f829d5a6d4df603294e5604ddf253eac27dbebbe330c511b82c9d5fa",
+  "Assets/Script/Surgery/DclHoseSimulation.cs": "0c5655c5468e4c419c913eadea0f0c2c91cf965bbb3041ac48d945de0de6e62c",
+  "Assets/Script/Surgery/DclTools.cs": "ed3aa3c6666db7baafcfc6f597f126a9ac97b988ace53e86d264ab592e9bea0b",
+  "Assets/Script/Surgery/DclGrabItem.cs": "b0b6318fe790e67072d6f4df8605b712352764d7806faff5ae1c1373796000e7",
+  "Assets/Script/Surgery/DclArt.cs": "1ff9b0d4580fa2f079e178bc163354a9644e8559c79bc92f2a67acb51582e222",
+  "Assets/Script/Surgery/HeldToolColliders.cs": "2c2b22a6b3c17f05e825ad9f53816518169934e394028cc3b0ac87d1327f2a94",
+  "Assets/Script/Surgery/DclScenarioController.cs": "9c39d7ebc273f334eac10beb87d0daa4bd9a86526f71836f50b4f03eb13fb164",
+  "Assets/Script/Surgery/DclProcedureUi.cs": "96fe3fd746710943952d9cbabcc042687b01c0cab6b88689324c2b88cbf243b9",
+  "Assets/Script/Surgery/DclText.cs": "23229ecc8c7a0685d8a54cf8b86953f54d0a5d98c440a1426753c3fa0dc21c72",
+  "Assets/Script/Surgery/DclPenaltyText.cs": "05f22a35325c020bd8f3f053125fcf4d9fe3d26cc469fc3c26bfa126593c6847",
+  "Assets/Script/Surgery/DCL_README.md": "037fad773d1a1af6fe9f6b2a8067b32ec0aa7afc8ac456ed793c76100dfe66ce",
+  "Assets/Script/Surgery/Editor/DclSetup.cs": "c47bdfd17dcd7e7f40eac7bf122584ecd5cb553ad8ffff06e0e9efe197c4aa1b",
+  "Assets/Script/Surgery/Editor/DclUiChecks.cs": "aa057ca19520ee3ba921a88c59df68057d19573e923267ef5be7383081e91784",
+  "Assets/Script/Surgery/Tests/DclEquipmentPlayChecks.cs": "fefd6320fb506eef1a859699fef39505d686c89917899e217595d82156f228a3",
+  "Assets/Script/Surgery/Tests/Editor/DclEquipmentChecks.cs": "2648aa4bb0ca4b7d5686cb0e8bd4edaea6434250e14d64e5e924c509b4608c39",
+  "Assets/Script/Surgery/Tests/DclUiPlayChecks.cs": "cfb055bee52b61bd7e6b5f542c7a316882df650a2d130a63b1019e78983b1085",
+  "Assets/Script/Surgery/Tests/DclProcedurePlayChecks.cs": "2b66d200ff92a49a0c13c0b09342be3447cbafe5295dc0c4049925edb64727a8"
+}

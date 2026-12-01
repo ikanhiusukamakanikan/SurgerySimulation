@@ -11,6 +11,9 @@ namespace Surgery
         [Header("Anatomy and tissue defaults")]
         public Transform humanModel;
         public TissueProfile defaultTissue, skin, muscle, bone, cartilage, vessel, nerve, lymph, fascia;
+        [Header("Vessel bleeding")]
+        public bool enableBleeding=true;
+        public SurgeryBloodSystem bloodEffects;
         [Header("Quest processing limits")]
         [Range(10,40)] public int cuttingUpdatesPerSecond=20;
         [Range(1,4)] public int maximumTargetsPerUpdate=2;
@@ -48,6 +51,29 @@ namespace Surgery
         public int TotalPiecesCreated { get; private set; }
         public int RuntimeVertices { get; private set; }
         public int RegisteredTissues => tissues.Count;
+        public bool HasPendingWork {get {foreach(var t in tissues)if(t&&t.Busy)return true;return false;}}
+        [NonSerialized] public bool allowCutting=true;
+        [NonSerialized] public CuttableTissue exclusiveTarget;
+        [NonSerialized] public Func<CuttableTissue,bool> targetFilter;
+        public CuttableTissue RegisterTissue(GameObject target)
+        {
+            var tissue=target.GetComponent<CuttableTissue>();if(!tissue)tissue=target.AddComponent<CuttableTissue>();
+            if(!tissues.Contains(tissue)){tissue.Configure(this);tissues.Add(tissue);}return tissue;
+        }
+        internal void UnregisterTissue(CuttableTissue tissue){if(!tissue)return;tissue.ResetForAttempt();tissues.Remove(tissue);}
+        public void RegisterAnatomy()
+        {
+            if(!humanModel)return;
+            foreach(var filter in humanModel.GetComponentsInChildren<MeshFilter>(true))
+            {var renderer=filter.GetComponent<MeshRenderer>();if(filter.sharedMesh&&renderer&&!Excluded(filter.transform,renderer))RegisterTissue(filter.gameObject);}
+        }
+        public void ResetSession()
+        {
+            EndStroke();foreach(var tissue in tissues)if(tissue)tissue.ResetForAttempt();
+            if(fragmentsRoot)foreach(var piece in fragmentsRoot.GetComponentsInChildren<DetachedTissuePiece>()){piece.ReleaseOwner();piece.gameObject.SetActive(false);Destroy(piece.gameObject);}
+            ActivePieces=TotalPiecesCreated=0;nextStep=nextBlocked=nextCollisionWarmup=0;
+            if(bloodEffects)bloodEffects.ClearBlood();
+        }
         readonly List<CuttableTissue> tissues=new List<CuttableTissue>();
         readonly List<(CuttableTissue tissue,float distance)> nearby=new List<(CuttableTissue,float)>();
         readonly List<(CuttableTissue tissue,float distance)> collisionNearby=new List<(CuttableTissue,float)>();
@@ -57,6 +83,7 @@ namespace Surgery
         internal bool TryBeginJob(){if(runningJobs>0)return false;runningJobs++;return true;}
         internal void EndJob(){runningJobs=Mathf.Max(0,runningJobs-1);}
         public void EndStroke(){foreach(var tissue in tissues)if(tissue)tissue.ClearQueuedStrokes();}
+        public void SuspendPendingCuts(){foreach(var tissue in tissues)if(tissue)tissue.SuspendPendingCuts();}
         Transform fragmentsRoot;
         public void WarmScalpelCollisions(Vector3 heel,Vector3 tip)
         {
@@ -65,7 +92,7 @@ namespace Surgery
             var bounds=new Bounds(heel,Vector3.zero);bounds.Encapsulate(tip);bounds.Expand(collisionPrewarmRadius*2);
             var midpoint=(heel+tip)*0.5f;collisionNearby.Clear();
             foreach(var tissue in tissues)
-                if(tissue&&tissue.enabled&&tissue.gameObject.activeInHierarchy&&tissue.meshRenderer.enabled&&tissue.WorldBounds.Intersects(bounds))
+                if(tissue&&(!exclusiveTarget||tissue==exclusiveTarget)&&(targetFilter==null||targetFilter(tissue))&&tissue.enabled&&tissue.gameObject.activeInHierarchy&&tissue.meshRenderer.enabled&&tissue.WorldBounds.Intersects(bounds))
                     collisionNearby.Add((tissue,tissue.WorldBounds.SqrDistance(midpoint)));
             collisionNearby.Sort((a,b)=>a.distance.CompareTo(b.distance));
             int added=0;
@@ -84,12 +111,14 @@ namespace Surgery
         void Start()
         {
             if(!humanModel||!defaultTissue||!bone){Debug.LogError("Surgery requires HumanModel and tissue profiles. Run Tools/Surgery/Prepare MainScene.",this);enabled=false;return;}
-            foreach(var filter in humanModel.GetComponentsInChildren<MeshFilter>(true))
+            if(enableBleeding&&!bloodEffects)
             {
-                var renderer=filter.GetComponent<MeshRenderer>();if(!filter.sharedMesh||!renderer||Excluded(filter.transform,renderer))continue;
-                var tissue=filter.GetComponent<CuttableTissue>();if(!tissue)tissue=filter.gameObject.AddComponent<CuttableTissue>();
-                tissue.Configure(this);tissues.Add(tissue);
+                bloodEffects=GetComponent<SurgeryBloodSystem>();
+                if(!bloodEffects)bloodEffects=gameObject.AddComponent<SurgeryBloodSystem>();
             }
+            if(bloodEffects)bloodEffects.enabled=enableBleeding;
+            // The scenario supplies one fitted operative patch; avoid thousands of idle tissue components on Quest.
+            var scenario=GetComponent<DclScenarioController>();if(!scenario||!scenario.enabled)RegisterAnatomy();
             fragmentsRoot=new GameObject("Detached Tissue Pieces").transform;
         }
         bool Excluded(Transform target,MeshRenderer renderer)
@@ -107,7 +136,7 @@ namespace Surgery
             if(n.StartsWith("bone")||n.StartsWith("teeth")||n.StartsWith("dentine")||n.StartsWith("suture"))p=bone;
             else if(n.StartsWith("skin")||n=="nail"||n=="black")p=skin;
             else if(n.StartsWith("cartilage"))p=cartilage;
-            else if(n.StartsWith("artery")||n.StartsWith("vein")||n.StartsWith("pulmonary"))p=vessel;
+            else if(n.StartsWith("arter")||n.StartsWith("aorta")||n.StartsWith("vein")||n.StartsWith("vena")||n.StartsWith("venous")||n.StartsWith("pulmonary")||n.StartsWith("vessel")||n.StartsWith("blood vessel"))p=vessel;
             else if(n.StartsWith("nerve")||n.StartsWith("brain")||n.StartsWith("nucleus")||n.StartsWith("white matter")||n.Contains("lobe")||n=="cerebellum")p=nerve;
             else if(n.StartsWith("lymph"))p=lymph;
             else if(n=="fascia"||n=="tendon"||n=="ligament"||n=="articular capsule"||n=="bursa")p=fascia;
@@ -116,13 +145,14 @@ namespace Surgery
         }
         internal void ProcessStroke(Vector3 oldHeel,Vector3 oldTip,Vector3 heel,Vector3 tip,Vector3 bladeNormal)
         {
-            if(!enabled||Time.time<nextStep)return;nextStep=Time.time+1f/cuttingUpdatesPerSecond;
+            if(!enabled||!allowCutting||Time.time<nextStep)return;nextStep=Time.time+1f/cuttingUpdatesPerSecond;
             var blade=BladeVolume.Sweep(oldHeel,oldTip,heel,tip,bladeNormal,kerfWidth);
-            var query=blade.bounds;query.Expand((contactRadius+maximumDeformation)*2);
+            float contactPadding=exclusiveTarget?exclusiveTarget.contactPadding:0;
+            var query=blade.bounds;query.Expand((contactRadius+maximumDeformation+contactPadding)*2);
             var midpoint=(heel+tip)*0.5f;nearby.Clear();
             foreach(var t in tissues)
             {
-                if(!t||!t.enabled||!t.gameObject.activeInHierarchy||!t.meshRenderer.enabled||!t.WorldBounds.Intersects(query))continue;
+                if(!t||exclusiveTarget&&t!=exclusiveTarget||targetFilter!=null&&!targetFilter(t)||!t.enabled||!t.gameObject.activeInHierarchy||!t.meshRenderer.enabled||!t.WorldBounds.Intersects(query))continue;
                 nearby.Add((t,t.WorldBounds.SqrDistance(midpoint)));
             }
             nearby.Sort((a,b)=>a.distance.CompareTo(b.distance));
@@ -143,7 +173,7 @@ namespace Surgery
                 c.tissue.Pressure(c.point,c.normal,motion,heel,tip,c.profile);
                 // Physical contact holds the capsule just outside the surface. Extend only to
                 // the confirmed contact so a tangent stroke can cut without ghosting through it.
-                var contactBlade=blade.ReachContact(c.point,contactRadius+c.profile.maximumIndentation,kerfWidth*0.5f);
+                var contactBlade=blade.ReachContact(c.point,contactRadius+c.profile.maximumIndentation+c.tissue.contactPadding,kerfWidth*0.5f);
                 if(motion.magnitude>=0.0002f&&c.tissue.Stroke(contactBlade,c.point,c.normal,motion,c.profile))onCut.Invoke();
                 if(c.tissue.LastCutResult==CutResult.Uncuttable)break;
             }

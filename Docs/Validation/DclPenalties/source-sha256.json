@@ -1,0 +1,23 @@
+{
+  "Assets/Script/Surgery/DclPenaltyProfile.cs": "244a112a94ce91cd5105185741a6a5418eb7188ffdda580c7f2548767481ed9e",
+  "Assets/Script/Surgery/DclPenaltyTracker.cs": "3fbf15ed049e89328594da9929ac091b2c53f79cc6c4e04c56777d6154e3f2cc",
+  "Assets/Script/Surgery/DclPenaltyMonitor.cs": "20ebf05ecfba386c1413d3bb64a9e3f24bae04df227965fa322f3d377b4661f5",
+  "Assets/Script/Surgery/DclInjuryReceiver.cs": "f1e8d47548cd8565fe4f562a254d61a60f6b8679455a82ca10537810da43237c",
+  "Assets/Script/Surgery/DclInjurySystem.cs": "85700bd46125baf099a9cb0afda88c9a693f78cef887851f6e7c4d438247b9cd",
+  "Assets/Script/Surgery/DclPenaltyText.cs": "8a17c657ff553c5240321979a993388f0486ce316f0bb3fb85e6e7861295b6a7",
+  "Assets/Script/Surgery/DclPenaltyChart.cs": "83f61e9b356a1dc2efbb020f7d718df475b48fa90682898483ac20274a0f1fff",
+  "Assets/Script/Surgery/DclScenarioController.cs": "c2502ff3345575d7caf44b9ad7380dd224d451f67f245734e8c4412feb8b08e4",
+  "Assets/Script/Surgery/DclScenarioProfile.cs": "635bdcd10767d0d605ab64bde09d69990ef836c81cfb89f6c4bf244462d67fda",
+  "Assets/Script/Surgery/DclSessionRecorder.cs": "da60d9d8174e4dd5968e6d12c80327e0f1ff925b6cc60ed0178e2e4d1c6490c3",
+  "Assets/Script/Surgery/DclPringleTool.cs": "ec75eb899fd7f1e78644188f2393e76063111096ef686949d708e3dd206a6b9b",
+  "Assets/Script/Surgery/DclPackingSystem.cs": "b6007f62ac4f3bef6ea17aaf1597ba0940e7935461b12241357d8c7149ba03f3",
+  "Assets/Script/Surgery/DclTools.cs": "aac9a8df5e8b1ae11b1ab42ba30dd4ce16c752df025463c091cd8950047ebcd7",
+  "Assets/Script/Surgery/DclProcedureUi.cs": "b5fb474ec1f81a6b70ea042e4ab49c4fc6054a35eaa736667c0225998b22825e",
+  "Assets/Script/Surgery/DclHemorrhageProcedure.cs": "2cf67312b64b0a95d41a32791227f02ef6d90113e6cc4ebcc95645a789bbcd1e",
+  "Assets/Script/Surgery/DclGuidance.cs": "40ee9db9ae77c126bc41eec29e9c6e32690191f306fab0d026e5bedea6fb1f8b",
+  "Assets/Script/Surgery/DclText.cs": "05c8a81ec79feb524842562b8f6839d5158753c02f8d9383c676f121b7e0a1c6",
+  "Assets/Script/Surgery/CuttableTissue.cs": "225e3baba4172355959d9ab2aa84f013ca13a3a2380acc6247cea11a6f3a2a36",
+  "Assets/Script/Surgery/SurgeryCuttingSystem.cs": "adeafe39afc52a33ca97fa66b14a7163f4bf1a487db64830ba925e38906abc04",
+  "Assets/Script/Surgery/Tests/DclPenaltyPlayChecks.cs": "42c77536a353f1d1b9580c3cd1a529071d2ac909d44e0a09fb57f9e5f6ab3972",
+  "Assets/Resources/Dcl/Default Penalties.asset": "b3e251a01fbe386e9b6ef0b967fd971cde4905b52d9e26c1b453d4ef45f4e9a6"
+}

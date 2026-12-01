@@ -18,6 +18,9 @@ namespace Surgery
         [Range(0, 0.01f)] public float surfaceThickness = 0.0015f;
         [Min(1)] public float massDensity = 1000;
         public Material interiorMaterial;
+        [Header("Bleeding (visual effect, not a physiological model)")]
+        public BloodFlow bloodFlow = BloodFlow.None;
+        [Range(0, 2)] public float bleedingMultiplier = 1;
         public bool CanCut => cutResistance < 0.999f;
         public float TravelThreshold => requiredTravel * Mathf.Lerp(0.2f, 3f, cutResistance);
     }

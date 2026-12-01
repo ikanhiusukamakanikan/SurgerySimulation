@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ebe6b8fe09549fbf301442a6e57ca1, type: 3}
+  m_Name: "context"
+  m_EditorClassIdentifier: 
+  questionId: "context"
+  questionIdText: "Pernyataan mana yang sesuai dengan kasus ini?"
+  questionEnText: "Which statement matches this operative scenario?"
+  answersId:
+  - "Semua trauma hati tumpul harus dilaparotomi"
+  - "Tim trauma telah memilih kontrol perdarahan operatif"
+  - "Nilai kuis menentukan indikasi operasi"
+  - "SpO₂ saja memastikan sumber perdarahan"
+  answersEn:
+  - "Every blunt liver injury needs laparotomy"
+  - "The trauma team has selected operative hemorrhage control"
+  - "A quiz score determines the need for surgery"
+  - "SpO₂ alone confirms the bleeding source"
+  correctAnswer: 1
+  explanationId: "Penanganan bergantung pada cedera dan konteks klinis keseluruhan. Kasus dimulai setelah keputusan tim."
+  explanationEn: "Management depends on the overall injury and clinical context. This case starts after the team decision."
+  image: {fileID: 0}
+  sourceUrl: "https://link.springer.com/article/10.1186/s13017-020-00302-7"

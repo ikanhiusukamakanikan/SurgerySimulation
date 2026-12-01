@@ -1,0 +1,1 @@
+PASS: 13 play-mode assertions: per-material and renderer-wide property blocks, original alpha/material preservation, parent disable/enable, multi-material changes, configurable endpoints and disposal.

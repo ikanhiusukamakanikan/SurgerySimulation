@@ -1,0 +1,58 @@
+PASS: pool holds twenty issued pads plus one invisible grab receiver, with no pre-summoned pads
+PASS: source cannot issue pads during phase 2
+PASS: spawn area accepts controller and hand grabs in phase 3
+PASS: issued mesh size matches the placed bandage examples
+PASS: thin visual has a generous 12 mm physical/contact thickness
+PASS: grabbing the source issues a bandage already held by the same Meta pointer
+PASS: supply refill never releases or transfers the player's current grab
+PASS: tilted/yawed thin bandage stabilizes 18 mm above ghost centre and locks without an exact pose
+PASS: effective bandage cannot be grabbed again
+PASS: same bandage works on another quadrant
+PASS: effective cloth reddens gradually, with much stronger liver-region saturation
+PASS: staining preserves the supplied woven fabric texture
+PASS: liver pad reaches a deep red while other quadrants stop at a lighter blood stain
+PASS: spawn 4 stays within twenty issued objects
+PASS: spawn 5 stays within twenty issued objects
+PASS: spawn 6 stays within twenty issued objects
+PASS: spawn 7 stays within twenty issued objects
+PASS: spawn 8 stays within twenty issued objects
+PASS: spawn 9 stays within twenty issued objects
+PASS: spawn 10 stays within twenty issued objects
+PASS: spawn 11 stays within twenty issued objects
+PASS: spawn 12 stays within twenty issued objects
+PASS: spawn 13 stays within twenty issued objects
+PASS: spawn 14 stays within twenty issued objects
+PASS: spawn 15 stays within twenty issued objects
+PASS: spawn 16 stays within twenty issued objects
+PASS: spawn 17 stays within twenty issued objects
+PASS: spawn 18 stays within twenty issued objects
+PASS: spawn 19 stays within twenty issued objects
+PASS: spawn 20 stays within twenty issued objects
+PASS: spawn 21 stays within twenty issued objects
+PASS: spawn 22 stays within twenty issued objects
+PASS: spawn 23 stays within twenty issued objects
+PASS: oldest effective pads and the off-hand's held pad survive replacement
+PASS: replacement selects the oldest eligible pad and preserves historical evidence
+PASS: a formerly held old pad becomes eligible after release
+PASS: pause disables the supply receiver
+PASS: staining freezes with active procedure time
+PASS: the same supply remains available for phase-4 compression
+PASS: the placed tools never load each other before the player grabs the applier
+PASS: phase 4 uses the placed ClampApplier and two-part Clamp
+PASS: new clamp and applier use the established hand/controller mechanics
+PASS: touching the actual imported applier loads the clamp
+PASS: invalid vessel placement neither closes nor drops the mounted clamp
+PASS: successful placement starts an animated closure before occlusion is credited
+PASS: upper clamp position visibly interpolates toward zero
+PASS: clamp animation freezes on pause
+PASS: closed upper clamp reaches exact local position and rotation zero
+PASS: lower clamp retains its authored transform
+PASS: applier withdraws while the animated clamp stays on the vessel
+PASS: contact recaptures the same imported clamp
+PASS: removal restores the exact authored open pose
+PASS: the clamp can return to its authored table location
+PASS: restart clears spawned inventory, stains and reuse history
+PASS: reset unlocks and hides every pooled bandage
+PASS: new imported/animated colliders cook without physics errors
+PASS: cleanup restores original scene model hierarchies
+PASS: 57 imported phase 3/4 equipment assertions; continuous Meta grab, capped unlimited supply, effective/held protection, thin-pad contacts, quadrant staining, animated clamp, pause/reset and cleanup. Headset performance not tested.

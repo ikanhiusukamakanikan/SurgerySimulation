@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ebe6b8fe09549fbf301442a6e57ca1, type: 3}
+  m_Name: "packing"
+  m_EditorClassIdentifier: 
+  questionId: "packing"
+  questionIdText: "Penempatan mana yang sesuai latihan ini?"
+  questionEnText: "Which placement matches this exercise?"
+  answersId:
+  - "Di dalam robekan hati"
+  - "Melalui dinding tubuh yang tertutup"
+  - "Pada kontak packing luar yang disiapkan"
+  - "Di mana saja asalkan jumlah kasa cukup"
+  answersEn:
+  - "Inside the liver laceration"
+  - "Through a closed body wall"
+  - "At the prepared external packing contacts"
+  - "At any location if enough pads are used"
+  correctAnswer: 2
+  explanationId: "Kontak, posisi dan orientasi menentukan efektivitas pada area yang disiapkan."
+  explanationEn: "Contact, position and orientation determine effectiveness at the prepared regions."
+  image: {fileID: 0}
+  sourceUrl: ""

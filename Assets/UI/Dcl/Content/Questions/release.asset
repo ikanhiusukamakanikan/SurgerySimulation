@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ebe6b8fe09549fbf301442a6e57ca1, type: 3}
+  m_Name: "release"
+  m_EditorClassIdentifier: 
+  questionId: "release"
+  questionIdText: "Apa yang diperlukan sebelum menyelesaikan fase 4 pada kasus ini?"
+  questionEnText: "What is required before completing phase 4 in this case?"
+  answersId:
+  - "Biarkan klem tertutup dan lewati evaluasi"
+  - "Amati, kompresi, lepas/kembalikan klem, evaluasi, lalu sedot 50% sisa darah"
+  - "Nyatakan selesai setelah memegang applier"
+  - "Ambil semua packing awal yang efektif"
+  answersEn:
+  - "Leave the clamp closed and skip reassessment"
+  - "Observe, compress, release/return the clamp, reassess, then suction 50% of residual blood"
+  - "Declare completion as soon as the applier is held"
+  - "Remove all effective initial packing"
+  correctAnswer: 1
+  explanationId: "Setelah pelepasan dan evaluasi kontrol sementara, sedot 50% darah yang tersisa. Simulasi membersihkan seluruh sisa liquid sebelum prosedur selesai."
+  explanationEn: "After release and temporary-control reassessment, suction 50% of the remaining blood. The simulation clears all residual liquid before completing the procedure."
+  image: {fileID: 0}
+  sourceUrl: ""

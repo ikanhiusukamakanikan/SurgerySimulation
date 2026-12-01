@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ef3f7dd48544a7b95f11096757b3022, type: 3}
+  m_Name: Default Sound Library
+  m_EditorClassIdentifier:
+  managerPrefab: {fileID: 100000, guid: 5540c0136af24700baee63e2a8d81d85, type: 3}
+  mainMenuBgm: {fileID: 11400000, guid: ff372ab177d3450ca5332d2063dd9013, type: 2}
+  operatingRoom: {fileID: 11400000, guid: adfe92d09e224f62b5b4c48b0bc124e8, type: 2}
+  monitor: {fileID: 11400000, guid: a302b3c5a46e4ec2a6927e551db70f80, type: 2}
+  uiHover: {fileID: 11400000, guid: 3d5482119e8b46058327332ef8ebc85a, type: 2}
+  uiClick: {fileID: 11400000, guid: e3d0eb8c703a46b1a4da3fb023d66f8a, type: 2}
+  uiConfirm: {fileID: 11400000, guid: d3661828639b47b7ab6dcc390a74bdc4, type: 2}
+  uiBack: {fileID: 11400000, guid: c29587171560433fbb597b892163a30b, type: 2}
+  quizCorrect: {fileID: 11400000, guid: 624f5b489d90481089aead9ddd4ee51b, type: 2}
+  quizIncorrect: {fileID: 11400000, guid: 984a91cf22a44b48a8eb7617a62ffbdb, type: 2}
+  phaseComplete: {fileID: 11400000, guid: dd497c547d184913878a968749271dfe, type: 2}
+  procedureComplete: {fileID: 11400000, guid: 69b0fc1a704f4517846f1f2f69e03749, type: 2}
+  warning: {fileID: 11400000, guid: f4e248ae2a7c41998abc3a3e9dcf5d9b, type: 2}
+  simulationStopped: {fileID: 11400000, guid: 1cf631ef46f1431e905ae6c2e8098d52, type: 2}
+  toolGrab: {fileID: 11400000, guid: c5e5276c988e40df993d018c5ea6e008, type: 2}
+  toolTray: {fileID: 11400000, guid: d0a9d9fd2a7941d8bc95864d9f85964d, type: 2}
+  incision: {fileID: 11400000, guid: 1bc4c8a84ed94a448567fb0f2eee8507, type: 2}
+  suctionAir: {fileID: 11400000, guid: c1ba2dca25db4e7588ab159fdf513bba, type: 2}
+  suctionFluid: {fileID: 11400000, guid: 4f654fd4388e41e1bae8b57680a87178, type: 2}
+  packing: {fileID: 11400000, guid: 3a182e3e6e7d41e18e33355344e72344, type: 2}
+  clamp: {fileID: 11400000, guid: 7906b32e21dd47fb8f38d6f6ad9781a7, type: 2}
+  clotHandling: {fileID: 11400000, guid: 92d856f8eb3c4047a26679f47b3a9da3, type: 2}

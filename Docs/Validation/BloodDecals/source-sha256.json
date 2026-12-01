@@ -1,0 +1,82 @@
+[
+  {
+    "path": "Assets/Script/Surgery/AbdominalAccessController.cs",
+    "sha256": "29ED739F9A3DB3E4E594F96570BDEFA07AA424BFE04D824B05BC8252CEFF713B"
+  },
+  {
+    "path": "Assets/Script/Surgery/CavityBloodDecals.cs",
+    "sha256": "610EA54FF5B7630FD24982FD598C68459D1294D9A980B70B56790F4DB42E7855"
+  },
+  {
+    "path": "Assets/Script/Surgery/CavityBloodStaining.cs",
+    "sha256": "38CA5AD426C75AA91D0195014772D61F74446A4F4A859D3A29C265C1C47AFD92"
+  },
+  {
+    "path": "Assets/Script/Surgery/CavityBloodReservoir.cs",
+    "sha256": "BD9A9CB255C8F73ECA725F55CE93D2FA90848FE692275A1E2C479BAC4C9D74FA"
+  },
+  {
+    "path": "Assets/Script/Surgery/CavityBloodLiquid.cs",
+    "sha256": "4E7AF6D97D56421CB12033271B07DB224BA79D4C7ACC8D8B52121C11866AF2DD"
+  },
+  {
+    "path": "Assets/Script/Surgery/CavityBloodParticleSolver.cs",
+    "sha256": "928754E604B481458A67B9BB23B9FC4A78AB05F89618E612D5BBE446AF78C148"
+  },
+  {
+    "path": "Assets/Script/Surgery/DclScenarioController.cs",
+    "sha256": "967A591EABBEED8325D583DCC70E15F2FFD603B3CF3ADEE9154A46DBECFA9F17"
+  },
+  {
+    "path": "Assets/Script/Surgery/OrganBloodDecal.shader",
+    "sha256": "BC74C7A43B554729176F880906F736FD322CEFABCF13A25C7F5FFA173ED59EE2"
+  },
+  {
+    "path": "Assets/Script/Surgery/CavityBlood.shader",
+    "sha256": "8250267F07C1DF618F03E8DBE135D9B3A10B34D8D6DE877B0E0AF46878D27A6B"
+  },
+  {
+    "path": "Assets/Script/Surgery/BloodWet.shader",
+    "sha256": "EB4ABD21D3BCA441278D25BFDA88A059BB7533B0987696763C2A9A83A5D9170B"
+  },
+  {
+    "path": "Assets/Script/Surgery/BloodSurfaceMarks.cs",
+    "sha256": "C792DEA8D89C596F72BA3A46A44D742CA7177D4842A75946058F1DB7A2CE3CE2"
+  },
+  {
+    "path": "Assets/Script/Surgery/SurgeryBloodSystem.cs",
+    "sha256": "06032B515513B6B09EF0224964FC8FDE4C814235ACB68A7002DAABCD887A0F5D"
+  },
+  {
+    "path": "Assets/Script/Surgery/DclScenarioProfile.cs",
+    "sha256": "4EFE5BECF8765DF54D866D513DEBF789E6C3F74AFF661F6E2611D964F291B953"
+  },
+  {
+    "path": "Assets/Resources/SurgeryBlood/Organ Blood Splatter.mat",
+    "sha256": "0C8AEB72457E501AB30A31C8A8F66A8625C2388C87D6BABC4997D513D1D79D59"
+  },
+  {
+    "path": "Assets/Resources/SurgeryBlood/Cavity Liquid.mat",
+    "sha256": "3C32FB18C1C87DB581D211ED6A8FDA831EE8B8BEC8731A223D805ED27733733C"
+  },
+  {
+    "path": "Assets/Resources/SurgeryBlood/Blood Liquid.mat",
+    "sha256": "BE52DDA956544036FCE30CF512E59E580BE39B04CC1E3CA32337AFBC839AFBFF"
+  },
+  {
+    "path": "Assets/Resources/SurgeryBlood/Blood Surface.mat",
+    "sha256": "471BFA8C97DE297AD076E8DCCCF404D292B137B6F68C6FF830C6FB12E9AC2EE2"
+  },
+  {
+    "path": "Assets/Resources/Dcl/Default Scenario.asset",
+    "sha256": "AD141CB45575622B9571282E5B43202E23C83D79123B6B52091146C8CFA20BDA"
+  },
+  {
+    "path": "Assets/Assets/3D/Texture/bloodsplatter.png",
+    "sha256": "C21DEEB3486D60372A224E5ACE4AAB43B31C0C9CD715A2BCE4EB411F3EEF4992"
+  },
+  {
+    "path": "Assets/Assets/3D/Texture/bloodsplatter.png.meta",
+    "sha256": "D562C3784834F2AEFB807E6504618026F22DF7DB0A4C2DB7B510340B06A07E7E"
+  }
+]

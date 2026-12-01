@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ebe6b8fe09549fbf301442a6e57ca1, type: 3}
+  m_Name: "clot"
+  m_EditorClassIdentifier: 
+  questionId: "clot"
+  questionIdText: "Bagaimana bekuan besar ditangani pada latihan ini?"
+  questionEnText: "How are large clots handled in this exercise?"
+  answersId:
+  - "Ambil dan lepaskan di baki pembuangan"
+  - "Bekuan hilang saat suction dipegang"
+  - "Taruh kembali pada kulit"
+  - "Bekuan dihitung sebagai kasa"
+  answersEn:
+  - "Pick up and release them in the disposal tray"
+  - "They vanish whenever suction is held"
+  - "Place them back on the skin"
+  - "They count as laparotomy pads"
+  correctAnswer: 0
+  explanationId: "Bekuan merupakan objek terpisah; aspirasi cairan saja tidak menyelesaikan pembuangannya."
+  explanationEn: "Clots are separate objects; liquid aspiration alone does not complete their disposal."
+  image: {fileID: 0}
+  sourceUrl: ""

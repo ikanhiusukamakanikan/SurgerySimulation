@@ -1,0 +1,831 @@
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: second recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: valid variation selected
+PASS: first recording keeps its base volume
+PASS: SFX pitch stays within requested range
+PASS: multiple retained recordings are selected across repeated playback
+PASS: SFX pitch changes between plays
+PASS: overall and per-recording volume are multiplied
+PASS: per-recording volume edits affect an active loop
+PASS: empty modern variations do not fall back to obsolete recordings
+PASS: non-SFX retains original pitch: Bgm
+PASS: non-SFX retains original pitch: Ambience
+PASS: non-SFX retains original pitch: Voice
+PASS: null clip entries are skipped
+PASS: runtime pitch remains positive
+PASS: null sound is rejected
+PASS: missing clip is rejected safely
+PASS: same asset supports overlapping playback
+PASS: handle stops only one instance
+PASS: stale handle cannot stop a reused source
+PASS: StopSound stops all asset instances
+PASS: attached sound follows its tool
+PASS: destroyed target releases attached loop
+PASS: listener pause retains a loop started while paused
+PASS: pool accepts voice 0
+PASS: pool accepts voice 1
+PASS: pool accepts voice 2
+PASS: pool accepts voice 3
+PASS: pool accepts voice 4
+PASS: pool accepts voice 5
+PASS: pool accepts voice 6
+PASS: pool accepts voice 7
+PASS: pool accepts voice 8
+PASS: pool accepts voice 9
+PASS: pool accepts voice 10
+PASS: pool accepts voice 11
+PASS: pool accepts voice 12
+PASS: pool accepts voice 13
+PASS: pool accepts voice 14
+PASS: pool accepts voice 15
+PASS: full pool rejects extra sounds without stealing loops
+PASS: source count stays bounded
+PASS: stopped loop frees pool capacity
+PASS: repeated current BGM does not restart
+PASS: BGM tracks overlap during crossfade
+PASS: crossfade releases outgoing BGM
+PASS: BGM fade completes at timeScale zero
+PASS: duplicate manager preserves singleton
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disable releases source clips
+PASS: disabled manager rejects playback
+PASS: manager can resume after being enabled

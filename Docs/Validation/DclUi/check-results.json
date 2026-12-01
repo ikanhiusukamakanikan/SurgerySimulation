@@ -1,0 +1,7 @@
+{
+  "dcl-authored-ui-assets.txt": "PASS: 289 saved UI objects, 148 Plus Jakarta Sans labels, replaceable sprites, 14 illustrated pages, 10 valid questions and three mixer buses.",
+  "dcl-ui-flow-checks.txt": "PASS: 2740 authored UI, navigation, transient quiz, patient, strict assessment, timing, warning, result tabs, sprites and input checks.",
+  "dcl-four-phase-checks.txt": "PASS: 197 assertions; actual MainScene incision, access, suction, clot disposal, four-quadrant packing, XR assistant, detachable Pringle, compression and release, bilingual UI, pause, restart and session export.",
+  "dcl-penalty-checks.txt": "PASS: 71 safety checks, conserved new injury, terminal stop, warning, chart and exports; plus full four-phase end-to-end regression.",
+  "dcl-ui-android-checks.txt": "PASS: Android player assemblies and authored UI/clinical resource bundle compiled for Vulkan/OpenGLES3. Includes prefab, sprites, supplied font, mixer, bilingual book and question assets. No APK or headset performance/tracking validation."
+}

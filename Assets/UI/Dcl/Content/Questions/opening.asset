@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ebe6b8fe09549fbf301442a6e57ca1, type: 3}
+  m_Name: "opening"
+  m_EditorClassIdentifier: 
+  questionId: "opening"
+  questionIdText: "Apa yang terjadi setelah insisi kulit dinilai?"
+  questionEnText: "What happens after the scored skin incision?"
+  answersId:
+  - "Rongga dianggap terbuka tanpa lapisan lebih dalam"
+  - "Asisten membantu pembukaan lebih dalam dan retraksi"
+  - "Pemain harus mengeluarkan semua organ"
+  - "Kasus langsung selesai"
+  answersEn:
+  - "The abdominal cavity is assumed open without deeper layers"
+  - "The assistant performs the deeper opening and retraction"
+  - "The player must remove every organ"
+  - "The case ends immediately"
+  correctAnswer: 1
+  explanationId: "Akses lebih dalam dibantu secara eksplisit; insisi kulit bukan seluruh pembukaan dinding abdomen."
+  explanationEn: "Deeper access is explicitly assisted; a skin cut is not the full abdominal-wall opening."
+  image: {fileID: 0}
+  sourceUrl: ""

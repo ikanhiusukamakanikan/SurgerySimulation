@@ -11,7 +11,7 @@ namespace Surgery
         public Transform bladeHeel,bladeTip;
         [Tooltip("Local direction perpendicular to the flat blade face.")]
         public Vector3 bladeNormal=Vector3.forward;
-        [Tooltip("Use Meta's velocity-driven grab transformer and a solid blade collider.")]
+        [Tooltip("Use Meta's velocity-driven grab transformer. Tool colliders become triggers while held and return to solid on release.")]
         public bool usePhysicsGrab=true;
         [Range(0.0002f,0.002f)] public float bladeCollisionRadius=0.0004f;
         [Tooltip("Reject tracking jumps larger than this distance between frames, in metres.")]
@@ -37,6 +37,7 @@ namespace Surgery
         {
             MigrateLegacyBladeMarkers();
             if(!grabbable)grabbable=GetComponent<Grabbable>();
+            if(grabbable)HeldToolColliders.Install(gameObject,grabbable);
             if(!usePhysicsGrab||!grabbable)return;
             var body=GetComponent<Rigidbody>();if(!body)body=gameObject.AddComponent<Rigidbody>();
             body.isKinematic=false;body.interpolation=RigidbodyInterpolation.Interpolate;
@@ -67,8 +68,22 @@ namespace Surgery
                 box.center=meshFilter.sharedMesh.bounds.center;box.size=Vector3.Max(meshFilter.sharedMesh.bounds.size,Vector3.one*(0.0005f/scale));
                 box.isTrigger=false;box.contactOffset=0.0001f;handle.gameObject.layer=gameObject.layer;
             }
+            GetComponent<HeldToolColliders>().RefreshNow();
         }
         void Awake(){if(!grabbable)grabbable=GetComponent<Grabbable>();ConfigurePhysicsGrab();}
+        void OnEnable(){if(grabbable)grabbable.WhenPointerEventRaised+=OnGrabChanged;}
+        void OnGrabChanged(PointerEvent pointer)
+        {
+            // A select can arrive after the procedure froze an unheld tool. Velocity
+            // transformers require a dynamic body, including when resuming a grab.
+            if(pointer.Type==PointerEventType.Select&&usePhysicsGrab)
+            {
+                var body=GetComponent<Rigidbody>();
+                if(body){body.isKinematic=false;body.WakeUp();}
+            }
+            if(pointer.Type==PointerEventType.Select||pointer.Type==PointerEventType.Unselect||pointer.Type==PointerEventType.Cancel)
+            {hadPose=false;if(cuttingSystem)cuttingSystem.EndStroke();}
+        }
         void LateUpdate()
         {
             bool held=grabbable&&grabbable.GrabPoints.Count>0;
@@ -87,7 +102,7 @@ namespace Surgery
             cuttingSystem.ProcessStroke(previousHeel,previousTip,heel,tip,transform.TransformDirection(bladeNormal).normalized);
             previousHeel=heel;previousTip=tip;previousSample=Time.time;
         }
-        void OnDisable(){if(cuttingSystem)cuttingSystem.EndStroke();hadPose=false;}
+        void OnDisable(){if(grabbable)grabbable.WhenPointerEventRaised-=OnGrabChanged;if(cuttingSystem)cuttingSystem.EndStroke();hadPose=false;}
         void OnDrawGizmosSelected(){if(!bladeHeel||!bladeTip)return;Gizmos.color=Color.cyan;Gizmos.DrawLine(bladeHeel.position,bladeTip.position);Gizmos.DrawSphere(bladeHeel.position,0.001f);Gizmos.DrawSphere(bladeTip.position,0.001f);}
     }
 }

@@ -1,0 +1,1 @@
+Mean particle displacement over 1 second: thick viscosity=36, adhesion=0.85: 0.029138 m; thin viscosity=12, adhesion=0: 0.077894 m. Actual patient surfaces; conserved quantities, no suction.

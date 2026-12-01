@@ -1,0 +1,15 @@
+XR warning fix validation - 2026-11-17
+PASS: patched Meta XR Core assembly compiles with Unity 6000.4.6f1 compiler.
+PASS: full project Editor assembly, including the persistent patch, compiles.
+PASS: all 62 remaining OpenXR subassets load; orphaned test entries are absent.
+PASS: zero missing-script warnings in isolated Unity validation.
+PASS: Android player scripts compile.
+PASS: original scene, gameplay scripts, manifests, and other existing project settings remain unchanged.
+PASS: remaining XR settings blocks and feature references are byte-identical.
+PASS: optional Operator function lookup is guarded by the existing extension-enabled flag.
+surgery-geometry-checks.txt: PASS: 448 assertions; finite incisions, separation, caps, transformed meshes, repeated cuts, UVs, resistance and budgets.
+dcl-scoring-checks.txt: PASS: 234 assertions; score boundaries, committed footprint coverage, retrace protection, off-route penalties, reset and complete bilingual string set.
+dcl-trauma-scoring-checks.txt: PASS: 18 packing-count, pose, jaw coverage and time-score checks.
+LIMIT: live XR startup could not complete. Oculus returned XR_ERROR_FORM_FACTOR_UNAVAILABLE from xrGetSystem.
+XR display/input operation and the DCL menu assertion were not reached. Physical headset/controller interaction remains unverified.
+The isolated run reused the exact cached package versions through local package paths; the working project manifest was not changed.

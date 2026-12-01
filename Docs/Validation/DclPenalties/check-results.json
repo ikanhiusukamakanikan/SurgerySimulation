@@ -1,0 +1,7 @@
+{
+  "dcl-four-phase-checks.txt": "PASS: 197 assertions; actual MainScene incision, access, suction, clot disposal, four-quadrant packing, XR assistant, detachable Pringle, compression and release, bilingual UI, pause, restart and session export.",
+  "dcl-penalty-checks.txt": "PASS: 71 safety checks, conserved new injury, terminal stop, warning, chart and exports; plus full four-phase end-to-end regression.",
+  "dcl-procedure-checks.txt": "PASS: 91 assertions; actual MainScene incision, access, suction, clot disposal, bilingual UI, pause, restart and session export.",
+  "dcl-scoring-checks.txt": "PASS: 230 assertions; score boundaries, committed footprint coverage, retrace protection, off-route penalties, reset and complete bilingual string set.",
+  "dcl-android-checks.txt": "PASS: four-phase Android player assemblies, shaders, gauze/applier/clamp prefabs and Meta XR assistant hand resources compiled for Vulkan/OpenGLES3. Headset tracking, performance and stereo appearance remain device checks."
+}

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ebe6b8fe09549fbf301442a6e57ca1, type: 3}
+  m_Name: "incision"
+  m_EditorClassIdentifier: 
+  questionId: "incision"
+  questionIdText: "Apa sasaran insisi kulit pada kasus ini?"
+  questionEnText: "What is the intended skin incision target in this case?"
+  answersId:
+  - "Jalur terpendek mana pun ke hati"
+  - "Koridor garis tengah sesuai pasien"
+  - "Potongan melintang semua organ"
+  - "Garis baki suction"
+  answersEn:
+  - "Any shortest path to the liver"
+  - "The patient-specific midline corridor"
+  - "A transverse cut through every organ"
+  - "The suction tray outline"
+  correctAnswer: 1
+  explanationId: "Latihan menilai jejak potongan kulit terhadap landmark garis tengah yang disiapkan."
+  explanationEn: "The exercise scores committed skin footprints relative to the authored midline landmarks."
+  image: {fileID: 0}
+  sourceUrl: ""

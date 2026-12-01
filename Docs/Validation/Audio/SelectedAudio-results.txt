@@ -1,0 +1,1 @@
+PASS: Unity imported 21 SoundSO assets referencing all 28 retained recordings, per-recording volume, requested SFX pitch, default library, manager prefab, and BGM/SFX mixer groups.

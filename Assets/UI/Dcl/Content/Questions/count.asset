@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ebe6b8fe09549fbf301442a6e57ca1, type: 3}
+  m_Name: "count"
+  m_EditorClassIdentifier: 
+  questionId: "count"
+  questionIdText: "Apa arti dua kasa per kuadran pada latihan ini?"
+  questionEnText: "What does two pads per quadrant mean here?"
+  answersId:
+  - "Jumlah wajib bagi semua pasien klinis"
+  - "Target skenario yang dapat diubah"
+  - "Batas volume darah dalam mL"
+  - "Instruksi memasukkan kasa ke luka hati"
+  answersEn:
+  - "A mandatory count for every clinical patient"
+  - "An editable scenario target"
+  - "A maximum blood volume in mL"
+  - "An instruction to pack inside the liver wound"
+  correctAnswer: 1
+  explanationId: "Jumlah yang disiapkan adalah ukuran latihan prototipe, bukan kuota klinis universal."
+  explanationEn: "The authored count is a prototype training measure, not a universal clinical quota."
+  image: {fileID: 0}
+  sourceUrl: ""

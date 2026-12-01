@@ -240,36 +240,6 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
---- !u!114 &-6308410011891320332
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19db6adf5be3433989f34a1788172b2c, type: 3}
-  m_Name: MockInteractionFeature Standalone
-  m_EditorClassIdentifier: Unity.XR.OpenXR.Tests::UnityEngine.XR.OpenXR.Tests.MockInteractionFeature
-  m_enabled: 0
-  <failedInitialization>k__BackingField: 0
-  nameUi: Mock Interaction Feature
-  version: 0.0.1
-  featureIdInternal: com.unity.openxr.feature.input.mockinteraction
-  openxrExtensionStrings: 
-  company: Unity
-  priority: -2147483648
-  targetOpenXRApiVersion: 
-  required: 0
-  customRuntimeLoaderName: 
-  <actionMapConfig>k__BackingField:
-    name: 
-    localizedName: 
-    actions: []
-    desiredInteractionProfile: 
-    manufacturer: 
-    serialNumber: 
 --- !u!114 &-5738206103126151948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -314,36 +284,6 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
---- !u!114 &-5322487806981809436
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19db6adf5be3433989f34a1788172b2c, type: 3}
-  m_Name: MockInteractionFeature Android
-  m_EditorClassIdentifier: Unity.XR.OpenXR.Tests::UnityEngine.XR.OpenXR.Tests.MockInteractionFeature
-  m_enabled: 0
-  <failedInitialization>k__BackingField: 0
-  nameUi: Mock Interaction Feature
-  version: 0.0.1
-  featureIdInternal: com.unity.openxr.feature.input.mockinteraction
-  openxrExtensionStrings: 
-  company: Unity
-  priority: -2147483648
-  targetOpenXRApiVersion: 
-  required: 0
-  customRuntimeLoaderName: 
-  <actionMapConfig>k__BackingField:
-    name: 
-    localizedName: 
-    actions: []
-    desiredInteractionProfile: 
-    manufacturer: 
-    serialNumber: 
 --- !u!114 &-5212946191326680804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1166,7 +1106,7 @@ MonoBehaviour:
   - {fileID: -7224325789461420460}
   - {fileID: 1635771741310148504}
   customLoaderName: 
-  m_renderMode: 1
+  m_renderMode: 0
   m_latencyOptimization: 0
   m_autoColorSubmissionMode: 1
   m_colorSubmissionModes:

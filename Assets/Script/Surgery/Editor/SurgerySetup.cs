@@ -28,6 +28,7 @@ namespace Surgery.Editor
                 string path=Folder+"/"+name+".asset";var p=AssetDatabase.LoadAssetAtPath<TissueProfile>(path);
                 if(p)return p;
                 p=ScriptableObject.CreateInstance<TissueProfile>();p.name=name;p.cutResistance=resistance;p.maximumIndentation=indentation;p.springStiffness=stiffness;p.damping=2*Mathf.Sqrt(stiffness);p.surfaceThickness=thickness;p.interiorMaterial=interior;
+                if(name=="Vessels")p.bloodFlow=BloodFlow.AutomaticVessel;
                 AssetDatabase.CreateAsset(p,path);return p;
             }
             system.defaultTissue=Profile("Visceral Tissue",0.45f,0.005f,90,0.002f);
@@ -53,6 +54,8 @@ namespace Surgery.Editor
             if(!host){host=new GameObject("Surgery Cutting System");SceneManager.MoveGameObjectToScene(host,scene);Undo.RegisterCreatedObjectUndo(host,"Set up surgery cutting");}
             var system=host.GetComponent<SurgeryCuttingSystem>();if(!system)system=Undo.AddComponent<SurgeryCuttingSystem>(host);
             Undo.RecordObject(system,"Set up surgery cutting");system.humanModel=human.transform;CreateDefaults(system);
+            var blood=host.GetComponent<SurgeryBloodSystem>();if(!blood)blood=Undo.AddComponent<SurgeryBloodSystem>(host);
+            system.bloodEffects=blood;
             var importer=AssetImporter.GetAtPath("Assets/Assets/3D/FBX/HumanModel.fbx") as ModelImporter;
             if(importer&&!importer.isReadable){importer.isReadable=true;importer.SaveAndReimport();}
             var cutter=scalpel.GetComponent<ScalpelCutter>();if(!cutter)cutter=Undo.AddComponent<ScalpelCutter>(scalpel);

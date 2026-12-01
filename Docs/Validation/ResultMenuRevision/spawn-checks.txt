@@ -1,0 +1,1 @@
+PASS: 120 checks; native deferred teleports, tracked-head offset/yaw, height, velocity, both modes, completion, main menu, exit confirmation, repeated transitions, crouch and missing marker.

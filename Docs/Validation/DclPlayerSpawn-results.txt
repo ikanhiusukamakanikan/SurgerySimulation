@@ -1,0 +1,5 @@
+PASS: 84 checks; native deferred teleports, tracked-head offset/yaw, height, velocity, both modes, completion, main menu, exit confirmation, repeated transitions, crouch and missing marker.
+PASS: Editor/runtime scripts compile.
+PASS: Android player scripts compile.
+PASS: MainScene changes are limited to the three intended serialized reference additions.
+Physical headset and full patient-scene interaction were not exercised by these isolated native-locomotor checks.
