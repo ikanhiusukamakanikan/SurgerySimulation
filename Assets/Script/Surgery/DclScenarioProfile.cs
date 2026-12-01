@@ -53,14 +53,16 @@ namespace Surgery
         [Header("Particle blood simulation")]
         [Tooltip("Initial simulation particles distributed over the abdominal anatomy. Reinitialize after changing.")]
         [Range(384,3072)] public int bloodParticleCount=768;
+        [Tooltip("Separate drops spread across each of the six anatomical regions. Reinitialize after changing.")]
+        [Range(4,32)] public int bloodDropsPerRegion=16;
         [Tooltip("Radius of a fluid particle in metres. Neighbours interact through density relaxation and cohesion.")]
-        [Range(0.002f,0.005f)] public float bloodParticleRadius=0.003f;
+        [Range(0.002f,0.005f)] public float bloodParticleRadius=0.0025f;
         [Tooltip("Damping of relative fluid motion. Larger values make the blood more viscous.")]
         [Range(1,60)] public float bloodViscosity=36;
         [Tooltip("Wet adhesion to organ surfaces. Reduces sliding and detachment away from the suction ports.")]
         [Range(0,1)] public float bloodSurfaceAdhesion=0.85f;
         [Tooltip("Distance from the suction guard over which nearby blood is pulled toward the ports.")]
-        [Range(0.015f,0.08f)] public float bloodSuctionReach=0.045f;
+        [Range(0.015f,0.08f)] public float bloodSuctionReach=0.018f;
         [Tooltip("Refresh rate of the visual surface reconstructed from the moving particles. Physics runs at 60 Hz.")]
         [Range(10,30)] public float bloodSurfaceUpdates=15;
         [Header("Organ blood splatter decals")]
@@ -71,7 +73,7 @@ namespace Surgery
         [Tooltip("Total splatter budget. Internal organs receive a first pass before extra clustered splashes.")]
         [Range(0,128)] public int bloodDecalCount=128;
         [Tooltip("Minimum and maximum splatter width in metres. Applied when phase 1 starts.")]
-        public Vector2 bloodDecalSize=new Vector2(0.02f,0.105f);
+        public Vector2 bloodDecalSize=new Vector2(0.008f,0.045f);
         [Tooltip("Minimum and maximum per-splatter opacity, multiplied by the blood tint alpha.")]
         public Vector2 bloodDecalOpacity=new Vector2(0.55f,1);
         [Header("Organ staining during evacuation")]

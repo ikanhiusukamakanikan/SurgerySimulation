@@ -83,7 +83,7 @@ namespace Surgery
             generated=true;random=719231;StampCount=0;
             if(settings)material.SetColor("_BaseColor",settings.bloodDecalTint);
             int wanted=Mathf.Clamp(settings?settings.bloodDecalCount:128,0,MaximumStamps);
-            var size=settings?settings.bloodDecalSize:new Vector2(0.02f,0.105f);
+            var size=settings?settings.bloodDecalSize:new Vector2(0.008f,0.045f);
             float minimum=Mathf.Clamp(size.x,0.004f,0.15f),maximum=Mathf.Clamp(size.y,minimum,0.18f);
             var surfaces=access.BloodSurfaces.Count>0?access.BloodSurfaces:access.ProtectedOrgans;
             var eligible=new List<Receiver>();

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Surgery
@@ -15,7 +16,7 @@ namespace Surgery
         readonly CavityBloodAnatomy anatomy;
         readonly CavityBloodSurface surface;
         readonly GameObject root;
-        readonly int initialCount;
+        readonly int initialCount,dropsPerRegion;
         readonly float radius,smoothing,unitMass,viscosity,surfaceAdhesion,suctionReach,visualInterval;
         readonly Vector3[] positions,previous,velocities;
         readonly float[] amounts;
@@ -43,9 +44,10 @@ namespace Surgery
         {
             access=geometry;owner=reservoir;
             initialCount=Mathf.Clamp(settings?settings.bloodParticleCount:768,384,3072)/6*6;
-            radius=Mathf.Clamp(settings?settings.bloodParticleRadius:0.003f,0.002f,0.005f);
+            dropsPerRegion=Mathf.Clamp(settings?settings.bloodDropsPerRegion:16,4,32);
+            radius=Mathf.Clamp(settings?settings.bloodParticleRadius:0.0025f,0.002f,0.005f);
             smoothing=radius*3;unitMass=6f/initialCount;
-            viscosity=Mathf.Clamp(settings?settings.bloodViscosity:36,1,60);surfaceAdhesion=Mathf.Clamp01(settings?settings.bloodSurfaceAdhesion:0.85f);suctionReach=settings?settings.bloodSuctionReach:0.045f;
+            viscosity=Mathf.Clamp(settings?settings.bloodViscosity:36,1,60);surfaceAdhesion=Mathf.Clamp01(settings?settings.bloodSurfaceAdhesion:0.85f);suctionReach=Mathf.Clamp(settings?settings.bloodSuctionReach:0.018f,0.015f,0.08f);
             visualInterval=1/Mathf.Clamp(settings?settings.bloodSurfaceUpdates:15,10,30);
             int capacity=initialCount*2;
             positions=new Vector3[capacity];previous=new Vector3[capacity];velocities=new Vector3[capacity];
@@ -64,33 +66,61 @@ namespace Surgery
         public void Reset()
         {
             count=0;remaining=6;random=18317;accumulator=visualTime=suctionLife=0;anatomy.PrepareSeeds();
-            var seeds=anatomy.Seeds;
             for(int region=0;region<6;region++)
             {
-                var pocket=owner.Pockets[region];var centre=new Vector3(pocket.center.x,pocket.observations[0].y,pocket.center.y);
-                float best=float.PositiveInfinity;
-                foreach(var candidate in seeds)
-                {
-                    float distance=(new Vector2(candidate.x,candidate.z)-pocket.center).sqrMagnitude;
-                    if(distance<best){centre=candidate;best=distance;}
-                }
-                float orientation=Random01()*Mathf.PI*2,cos=Mathf.Cos(orientation),sin=Mathf.Sin(orientation);
+                var centres=ScatterDropCentres(region);
                 for(int i=0;i<initialCount/6;i++)
                 {
+                    var centre=centres[i%centres.Count];
                     float angle=Random01()*Mathf.PI*2,spread=Mathf.Sqrt(Random01());
-                    int cluster=i%8<4?0:i%8<6?1:i%8==6?2:3;
-                    var offset=cluster==0?Vector2.zero:cluster==1?new Vector2(0.024f,0.032f):cluster==2?new Vector2(-0.025f,-0.024f):new Vector2(0.026f,-0.041f);
-                    float width=cluster==0?0.018f:cluster==1?0.011f:cluster==2?0.007f:0.005f;
-                    offset+=new Vector2(Mathf.Cos(angle)*spread*width,Mathf.Sin(angle)*spread*width*1.45f);
-                    var point=centre+new Vector3(offset.x*cos-offset.y*sin,0,offset.x*sin+offset.y*cos);
+                    var point=centre+new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle))*spread*radius*1.3f;
                     float ground=anatomy.Sample(point.x,point.z,out _);
-                    if(ground<centre.y-0.035f){point.x=Mathf.Lerp(point.x,centre.x,0.85f);point.z=Mathf.Lerp(point.z,centre.z,0.85f);ground=anatomy.Sample(point.x,point.z,out _);}
-                    point.y=ground+radius+(i%3)*radius*0.8f;
+                    if(Mathf.Abs(ground-centre.y)>radius*3){point=centre;ground=anatomy.Sample(point.x,point.z,out _);}
+                    // A shallow drop on the organ, with no stacked layers feeding a single pool.
+                    point.y=ground+radius*1.2f;
                     Append(point,unitMass,region);
                 }
             }
             for(int i=0;i<18;i++)SimulateStep();
             Array.Clear(velocities,0,velocities.Length);dirty=true;RebuildVisual();
+        }
+        List<Vector3> ScatterDropCentres(int region)
+        {
+            var candidates=new List<Vector3>();
+            foreach(var seed in anatomy.Seeds)
+            {
+                int nearest=0;float best=float.PositiveInfinity;
+                for(int p=0;p<owner.Pockets.Length;p++)
+                {
+                    float distance=(new Vector2(seed.x,seed.z)-owner.Pockets[p].center).sqrMagnitude;
+                    if(distance<best){nearest=p;best=distance;}
+                }
+                if(nearest==region)candidates.Add(seed);
+            }
+            var centres=new List<Vector3>(dropsPerRegion);
+            if(candidates.Count==0)
+            {
+                var pocket=owner.Pockets[region];
+                centres.Add(new Vector3(pocket.center.x,anatomy.Sample(pocket.center.x,pocket.center.y,out _),pocket.center.y));
+                return centres;
+            }
+            // Farthest-point sampling fills each anatomical region with gaps between drops.
+            // Distances use the organ footprint so a height change cannot hide a crowded patch.
+            int chosen=Mathf.Min(candidates.Count-1,(int)(Random01()*candidates.Count));
+            var distances=new float[candidates.Count];for(int i=0;i<distances.Length;i++)distances[i]=float.PositiveInfinity;
+            float separation=radius*8;
+            while(centres.Count<dropsPerRegion)
+            {
+                var centre=candidates[chosen];centres.Add(centre);float farthest=0;
+                for(int i=0;i<candidates.Count;i++)
+                {
+                    var offset=candidates[i]-centre;float distance=offset.x*offset.x+offset.z*offset.z;
+                    distances[i]=Mathf.Min(distances[i],distance);
+                    if(distances[i]>farthest){chosen=i;farthest=distances[i];}
+                }
+                if(farthest<separation*separation)break;
+            }
+            return centres;
         }
         void Append(Vector3 point,float amount,int region)
         {positions[count]=previous[count]=point;velocities[count]=Vector3.zero;amounts[count]=amount;regions[count]=region;count++;dirty=true;}
@@ -196,6 +226,17 @@ namespace Surgery
             // Surface tension retains a wet film at sharp anatomical edges instead of letting
             // the height cache turn an adjacent empty column into a drain through the organ.
             bool suction=UnderSuction(p);
+            if(!suction&&old.y<=oldGround+radius*2.5f&&p.y<=ground+radius*3)
+            {
+                // Static wet adhesion holds small surface drops against slow downhill creep.
+                // The nearby suction field releases this contact so individual drops can flow
+                // into the ports, while the rest of the scattered field stays on the organs.
+                var drift=new Vector2(p.x-old.x,p.z-old.z);
+                float hold=surfaceAdhesion*radius*0.45f;
+                float slip=drift.sqrMagnitude<=hold*hold?0:1-surfaceAdhesion;
+                p.x=old.x+drift.x*slip;p.z=old.z+drift.y*slip;
+                ground=anatomy.Sample(p.x,p.z,out _);
+            }
             float edgeDrop=Mathf.Lerp(0.015f,0.003f,surfaceAdhesion);
             if(ground<oldGround-edgeDrop&&old.y<=oldGround+radius*2.5f&&!suction)
             {p.x=old.x;p.z=old.z;ground=oldGround;}

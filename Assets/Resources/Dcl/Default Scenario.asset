@@ -37,16 +37,17 @@ MonoBehaviour:
   suctionPortHalfLength: 0.025
   suctionContactOffset: 0.005
   bloodParticleCount: 768
-  bloodParticleRadius: 0.003
+  bloodDropsPerRegion: 16
+  bloodParticleRadius: 0.0025
   bloodViscosity: 36
   bloodSurfaceAdhesion: 0.85
-  bloodSuctionReach: 0.045
+  bloodSuctionReach: 0.018
   bloodSurfaceUpdates: 15
   organBloodDecals: 1
   bloodDecalMaterial: {fileID: 2100000, guid: ac7419bb11af4d7788e95e19c5c7bf1c, type: 2}
   bloodDecalTint: {r: 0.23, g: 0.004, b: 0.009, a: 0.88}
   bloodDecalCount: 128
-  bloodDecalSize: {x: 0.02, y: 0.105}
+  bloodDecalSize: {x: 0.008, y: 0.045}
   bloodDecalOpacity: {x: 0.55, y: 1}
   organBloodStaining: 1
   organBloodTint: {r: 0.38, g: 0.006, b: 0.014, a: 1}

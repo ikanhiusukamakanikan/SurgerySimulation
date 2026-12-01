@@ -11,6 +11,7 @@ namespace Surgery
     {
         public DclScenarioController scenario;
         public bool fullSequence,penaltyChecks;
+        const float BloodSettleSeconds=2.25f;
         int assertions;
         void Check(bool value,string message){assertions++;if(!value)throw new Exception("DCL check failed: "+message);}
         IEnumerator Start()
@@ -77,11 +78,13 @@ namespace Surgery
             deadline=Time.realtimeSinceStartup+10;
             while(scenario.Phase!=DclPhase.Evacuation&&Time.realtimeSinceStartup<deadline)yield return null;
             Check(scenario.Phase==DclPhase.Evacuation&&access.Opening==1,"assistant opens and retracts before evacuation; phase="+scenario.Phase+", paused="+scenario.Paused+", opening="+access.Opening);
+            yield return new WaitForSecondsRealtime(BloodSettleSeconds);
             Check(!cutting.targetFilter(access.Skin),"phase 2 prevents further scored skin cuts while injury receivers remain guarded");
             Check(scenario.Tools.Clots.Length==4&&scenario.Tools.Suction.GetComponent<Oculus.Interaction.GrabInteractable>()&&scenario.Tools.Suction.GetComponent<Oculus.Interaction.HandGrab.HandGrabInteractable>(),"suction and clots support hands and controllers");
             scenario.RefreshPresentation();Capture("Library/dcl-open-preview.png");CaptureField("Library/dcl-open-field.png",frame);
             var reservoir=scenario.Reservoir;float before=reservoir.RemainingFraction;
             var fluid=reservoir.Liquid;float particleAmount=0;
+            CavityBloodScatterChecks.Run(fluid,Check);
             for(int particle=0;particle<fluid.ParticleCount;particle++)particleAmount+=fluid.GetParticleAmount(particle);
             Check(fluid.ParticleCount>300&&Mathf.Abs(particleAmount-reservoir.Remaining)<0.0001f,"remaining blood is represented by simulated particles");
             reservoir.RemoveAt(frame.TransformPoint(new Vector3(1,1,1)),0.01f,1,out var outsideState);
