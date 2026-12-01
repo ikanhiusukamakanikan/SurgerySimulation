@@ -1,0 +1,147 @@
+[
+  {
+    "path": "Assets/Assets/ArrowPointer.png",
+    "sha256": "059bfe6c5be1ec84605f04d0cccd00e6979400c68fd9a33d6ea098f8a4d5d7f4",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Assets/ArrowPointer.png.meta",
+    "sha256": "c8762fc53e68def005cc8824cc369affb195715a33da05dc68785d8ab58090b3",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Resources/Dcl/Tool Waypoint.mat",
+    "sha256": "c004aa8e1e8a3df8aa25df3e34b813d93f43202ed90cd86890528ccf16d32a6b",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Resources/Dcl/Tool Waypoint.mat.meta",
+    "sha256": "48a2bd5df2b6d03978c6d72e373566a0514215dcfc44f65727c0cb4ef2bca8bd",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Resources/Dcl/Tool Waypoint.prefab",
+    "sha256": "534bc7a27b722ab78892df7077d6782173e393cd7914d39ac764023a39454294",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Resources/Dcl/Tool Waypoint.prefab.meta",
+    "sha256": "84fbef0fcdf499c998b96ba725e358303c666a11196a6d92edc9a2bbe4803309",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/DclGuidance.cs",
+    "sha256": "244dd279a48bd3a52f275fd56d4698f8003306abd7a9daebf4e2591825848053",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/DclPatient.cs",
+    "sha256": "091298dc35838de1d788cc0fa87e21e2bc766417ff5490f89cde4b3920a42075",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/DclPenaltyChart.cs",
+    "sha256": "8fc82e113ace6d17da44c0dbbbd7f041d1b5dae63e7450cd7d861c201d8371e1",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/DclPenaltyText.cs",
+    "sha256": "acf40c51d29de66d51a59e1a334db80c51ee0f0f1743851998175990895185bb",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/DclProcedureUi.cs",
+    "sha256": "3c08657db58ab46dad2ca9a9ed19dc3bd94defe092074215a561dad3c31647c4",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/DclScenarioController.cs",
+    "sha256": "71f4daa1c47df896190c70c0b5de3a6c829d5d3326dc22d16dbeda4b4d8d6fa4",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/DclText.cs",
+    "sha256": "f8581dc9e686102eaf530fcaf9dafb4f65e58b126ee40c399be46988f1c7c424",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/DclToolWaypoint.cs",
+    "sha256": "ac7684f4cdf3ffe1c451ca10e311c34fccfa751d52e1866e137856eccec72efb",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/DclToolWaypoint.cs.meta",
+    "sha256": "d0bf3336a77976dfc98c3b16527277c1f218960f2d98b165832bbd1e54bd7b03",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/DclToolWaypoint.shader",
+    "sha256": "e23f5c4ff1013be16da7b6fd2903bb439f84b22cff497c8bcc2878f8a9c7d29c",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/DclToolWaypoint.shader.meta",
+    "sha256": "7dbc3ec3d320ec6c758991c24bde420f7ed348a19a8e6c5e3ecb120b447873a5",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/Tests/DclUiPlayChecks.cs",
+    "sha256": "d53b1ed04f63e624f055264f76119f4f4e90a821d22816f73613336532db0c56",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/Tests/DclWaypointPlayChecks.cs",
+    "sha256": "e006baef7a828548a992ad3e6ebe0d183f12dc09409d25f2bf47b0bc499c40c4",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/Tests/DclWaypointPlayChecks.cs.meta",
+    "sha256": "ddfa8dc0112b08e7113936d0ce32f7f84a11030d90db7caf8a35d2e2ceff1996",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/UI/Dcl/Content/Learning Book.asset",
+    "sha256": "7c1009fdeba4c3d801004b8a931c1a4790af44181931813831eff50c03ed50db",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/UI/Dcl/Content/Questions/clot.asset",
+    "sha256": "7dda921fdbb90f524aac8783f74b098f885fde12c31e6806f67ec1d7aeccd7b0",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/UI/Dcl/Content/Questions/incision.asset",
+    "sha256": "6fdd5eb0f0ff1fd05ba110740d688cbf3db8a29eb96c20e8233f6e148209dfe1",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/UI/Dcl/Content/Questions/packing.asset",
+    "sha256": "a3bf8f73cc3034030eb8b680f4afcd4837156f5b3895cf78d2ac0e7664064486",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/UI/Dcl/Content/Questions/pringle.asset",
+    "sha256": "c296f9e6d4c5675ef17ea05b5b063b34ac6512660371666afe84ac3652f86180",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/UI/Dcl/Content/Questions/release.asset",
+    "sha256": "4e00c8108a09c50837fb3792ac038bfe376c6585dfd525039b7fc42ddf4a2dfa",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/UI/Dcl/Content/Questions/safety.asset",
+    "sha256": "c55918e5dfcbb003ef1c5eeb3006b1457aa330ea2dd0557d594af6fbdb94c1b9",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/UI/Dcl/Content/Questions/suction.asset",
+    "sha256": "95903b9f32fae88ec4d12712bd7e7c1d4cf5928118c429ae35fe49c85a299ab2",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/UI/Dcl/Prefabs/DCL UI.prefab",
+    "sha256": "8e3a3bfbdd68ba57c32cb1ddc31d8c58f55adcb0ba54715fe8bd60c0d0ffb190",
+    "matchesTestedCopy": true
+  }
+]

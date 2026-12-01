@@ -4,7 +4,7 @@ namespace Surgery
     [Serializable] public sealed class DclPatient
     {
         public int seed,age,systolic,diastolic,heartRate,spo2,backgroundIndex;
-        public string name,gender="Male",mechanism="Blunt abdominal trauma",suspectedInjury="Liver laceration",estimatedBloodLoss="High";
+        public string name,gender="Male",mechanism="Blunt abdominal trauma",suspectedInjury="Superficial Liver Laceration",estimatedBloodLoss="High";
         public string measurementContext="Fictional initial presentation; scenario estimate, not a physiological monitor";
         static readonly string[] first={"James","Oliver","Henry","William","Thomas","Jack","George","Daniel","Samuel","Edward","Alexander","Benjamin"};
         static readonly string[] last={"Morgan","Walker","Bennett","Parker","Hughes","Turner","Collins","Reed","Carter","Hayes","Brooks","Foster"};

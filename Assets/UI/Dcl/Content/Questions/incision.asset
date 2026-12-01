@@ -19,14 +19,14 @@ MonoBehaviour:
   - "Jalur terpendek mana pun ke hati"
   - "Koridor garis tengah sesuai pasien"
   - "Potongan melintang semua organ"
-  - "Garis baki suction"
+  - "Garis baki alat pengisap"
   answersEn:
   - "Any shortest path to the liver"
   - "The patient-specific midline corridor"
   - "A transverse cut through every organ"
   - "The suction tray outline"
   correctAnswer: 1
-  explanationId: "Latihan menilai jejak potongan kulit terhadap landmark garis tengah yang disiapkan."
+  explanationId: "Latihan menilai jejak potongan kulit terhadap penanda anatomi garis tengah yang disiapkan."
   explanationEn: "The exercise scores committed skin footprints relative to the authored midline landmarks."
   image: {fileID: 0}
   sourceUrl: ""

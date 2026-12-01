@@ -25,7 +25,7 @@ MonoBehaviour:
     phase: 0
     titleId: "Alat dan interaksi"
     titleEn: "Tools and interaction"
-    bodyId: "Ambil alat dengan hand tracking atau controller. Suction aktif saat dipegang dengan port di cairan yang dapat diakses. Klem bulldog dan applier merupakan alat terpisah. Gunakan tuas applier atau trigger controller."
+    bodyId: "Ambil alat dengan pelacakan tangan atau pengendali. Alat pengisap aktif saat dipegang dengan lubang ujung berada di cairan yang dapat diakses. Klem bulldog dan aplikator klem merupakan alat terpisah. Gunakan tuas aplikator klem atau tombol pemicu pengendali."
     bodyEn: "Grab instruments with either hand tracking or controllers. Suction activates while held with its ports in accessible liquid. The bulldog clamp and its applier are separate instruments. Use the applier lever or controller trigger."
     illustration: {fileID: 21300000, guid: e4a05b498806598d8b156cee08ee0f9c, type: 3}
     sourceUrl: ""
@@ -33,7 +33,7 @@ MonoBehaviour:
     phase: 1
     titleId: "Kenali garis tengah"
     titleEn: "Identify the midline"
-    bodyId: "Periksa jalur pasien antara landmark xiphoid dan pubis, termasuk detour umbilikus pada profil. Hanya potongan kulit yang berhasil berkontribusi pada akurasi. Gerak pisau di udara tidak menambah cakupan."
+    bodyId: "Periksa jalur pasien antara penanda anatomi xiphoid dan pubis, termasuk jalur memutar umbilikus pada profil. Hanya potongan kulit yang berhasil berkontribusi pada akurasi. Gerak pisau di udara tidak menambah cakupan."
     bodyEn: "Review the patient-specific path between the xiphoid and pubic landmarks, including the authored umbilical detour. Only committed skin cuts contribute to incision accuracy. Moving the blade in air earns no coverage."
     illustration: {fileID: 21300000, guid: 97dbbd020d054aa19d820382871ffe0a, type: 3}
     sourceUrl: ""
@@ -49,7 +49,7 @@ MonoBehaviour:
     phase: 3
     titleId: "Hisap darah cair"
     titleEn: "Aspirate liquid blood"
-    bodyId: "Tempatkan port suction yang dipegang pada kantong darah yang terjangkau. Pindahkan ujung jika terhalang jaringan. Suction mengurangi cairan lokal, sementara sumber perdarahan dapat menambah darah baru. Unit cairan game ternormalisasi."
+    bodyId: "Tempatkan lubang ujung alat pengisap yang dipegang pada kantong darah yang terjangkau. Pindahkan ujung jika terhalang jaringan. Alat pengisap mengurangi cairan lokal, sementara sumber perdarahan dapat menambah darah baru. Unit cairan simulasi ternormalisasi."
     bodyEn: "Place the held suction ports in a reachable blood pocket. Reposition if tissue obstructs the tip. Suction removes liquid locally, while bleeding sources can add new blood. The simulated fluid ledger uses normalized units."
     illustration: {fileID: 21300000, guid: 31aff75ce777595e9aa9e0ba7d6a0c4d, type: 3}
     sourceUrl: ""
@@ -65,15 +65,15 @@ MonoBehaviour:
     phase: 5
     titleId: "Akses empat kuadran"
     titleEn: "Four-quadrant access"
-    bodyId: "Dekati area packing dengan kasa. Asisten menyiapkan akses sehingga pemain tidak perlu menggeser organ secara bebas. Tunggu akses siap, lalu masukkan kasa melalui luka terbuka."
+    bodyId: "Dekati area tamponade kasa dengan kasa. Asisten menyiapkan akses sehingga pemain tidak perlu menggeser organ secara bebas. Tunggu akses siap, lalu masukkan kasa melalui luka terbuka."
     bodyEn: "Approach each packing region with a pad. The assistant prepares access without requiring free organ manipulation. Wait for that access, then bring the pad through the open wound rather than through the body wall."
     illustration: {fileID: 21300000, guid: fa5d0ec4cb2851a3ac268aae8ad7d78f, type: 3}
     sourceUrl: ""
   - pageId: "packing"
     phase: 5
-    titleId: "Kontak packing efektif"
+    titleId: "Kontak tamponade kasa efektif"
     titleEn: "Effective packing contact"
-    bodyId: "Tempatkan kasa pada kontak yang disiapkan dengan posisi dan orientasi sesuai. Default latihan memakai dua kasa per kuadran; ini jumlah prototipe yang dapat diubah, bukan kuota klinis universal. Hindari memasukkan kasa ke robekan hati."
+    bodyId: "Tempatkan kasa pada kontak yang disiapkan dengan posisi dan orientasi sesuai. Pengaturan bawaan latihan menggunakan dua kasa per kuadran; ini jumlah prototipe yang dapat diubah, bukan kuota klinis universal. Hindari memasukkan kasa ke robekan hati."
     bodyEn: "Place pads at the prepared contacts with appropriate position and orientation. The default exercise uses two pads per quadrant. This is an editable prototype count, not a universal clinical quota. Avoid packing inside a liver laceration."
     illustration: {fileID: 21300000, guid: f1e0fbf0705857348c7e60282d36d188, type: 3}
     sourceUrl: ""
@@ -81,7 +81,7 @@ MonoBehaviour:
     phase: 6
     titleId: "Kenali target yang disiapkan"
     titleEn: "Review the prepared target"
-    bodyId: "Asisten mengekspos pedikel hepatoduodenal yang sudah disiapkan. Pringle membatasi inflow vena porta dan arteri hepatika. Proxy merupakan penyederhanaan anatomi; menjepit struktur non-target secara buta bukan tujuan manuver."
+    bodyId: "Asisten mengekspos pedikel hepatoduodenal yang sudah disiapkan. Pringle membatasi aliran masuk vena porta dan arteri hepatika. Model yang terlihat menyederhanakan anatomi; menjepit struktur di luar sasaran secara buta bukan tujuan manuver."
     bodyEn: "The assistant exposes a prepared hepatoduodenal pedicle. Pringle restricts portal vein and hepatic artery inflow. The visible teaching proxy simplifies anatomy; blindly clamping an isolated non-target structure is not the intended maneuver."
     illustration: {fileID: 21300000, guid: b5cccdc421375886b647cdfc1ac331d8, type: 3}
     sourceUrl: "https://www.westerntrauma.org/western-trauma-association-algorithms/operative-management-of-adult-blunt-hepatic-trauma/note-d/"
@@ -89,7 +89,7 @@ MonoBehaviour:
     phase: 6
     titleId: "Muat klem lepas-pasang"
     titleEn: "Load the detachable clamp"
-    bodyId: "Sejajarkan sambungan applier dengan klem yang dilepas tangan. Operasikan trigger atau tuas sentuh untuk menangkap dan membukanya. Posisikan rahang terbuka pada target yang disiapkan. Aktuasi di udara tidak mengontrol darah."
+    bodyId: "Sejajarkan sambungan aplikator klem dengan klem yang dilepas tangan. Operasikan tombol pemicu atau tuas sentuh untuk menangkap dan membukanya. Posisikan rahang terbuka pada target yang disiapkan. Aktuasi di udara tidak mengontrol darah."
     bodyEn: "Align the applier coupling with the released clamp. Operate the trigger or touch lever to capture and open it. Position the open jaws at the prepared target. Closing the actuator in air does not control bleeding."
     illustration: {fileID: 21300000, guid: b5cccdc421375886b647cdfc1ac331d8, type: 3}
     sourceUrl: ""
@@ -97,7 +97,7 @@ MonoBehaviour:
     phase: 6
     titleId: "Pasang dan amati respons"
     titleEn: "Apply and observe response"
-    bodyId: "Lepaskan aktuasi pada kontak yang sesuai lalu tarik applier. Amati berkurangnya darah baru pada kasus ini. Darah yang sudah terkumpul tetap ada. Perdarahan menetap tidak selalu membuktikan pemasangan Pringle salah."
+    bodyId: "Lepaskan aktuasi pada kontak yang sesuai lalu tarik aplikator klem. Amati berkurangnya darah baru pada kasus ini. Darah yang sudah terkumpul tetap ada. Perdarahan menetap tidak selalu membuktikan pemasangan Pringle salah."
     bodyEn: "Release actuation at the correct contact and withdraw the applier. Observe the reduction in new bleeding in this authored case. Existing pooled blood remains. Persistent bleeding is not universally proof of incorrect Pringle placement."
     illustration: {fileID: 21300000, guid: b5cccdc421375886b647cdfc1ac331d8, type: 3}
     sourceUrl: "https://link.springer.com/article/10.1186/s13017-020-00302-7"
@@ -105,7 +105,7 @@ MonoBehaviour:
     phase: 6
     titleId: "Berikan kompresi dari luar"
     titleEn: "Provide external compression"
-    bodyId: "Tempatkan kasa tambahan di zona kompresi perihepatik yang disiapkan. Kompresi efektif menghentikan perdarahan baru pada simulasi ini. Pertahankan packing awal yang efektif. Timer oklusi merupakan pengingat latihan, bukan batas aman iskemia klinis yang tervalidasi."
+    bodyId: "Tempatkan kasa tambahan di zona kompresi perihepatik yang disiapkan. Kompresi efektif menghentikan perdarahan baru pada simulasi ini. Pertahankan tamponade kasa awal yang efektif. Penghitung waktu oklusi merupakan pengingat latihan, bukan batas aman iskemia klinis yang tervalidasi."
     bodyEn: "Place an additional pad in the prepared perihepatic compression region. Effective compression stops new bleeding in this simulation. Maintain the effective initial packing. The exercise occlusion timer is a reminder, not a validated clinical safe ischemia limit."
     illustration: {fileID: 21300000, guid: f1e0fbf0705857348c7e60282d36d188, type: 3}
     sourceUrl: ""
@@ -113,7 +113,7 @@ MonoBehaviour:
     phase: 6
     titleId: "Lepas, kembalikan dan evaluasi"
     titleEn: "Release, return and reassess"
-    bodyId: "Setelah pengamatan respons dan kompresi, tangkap kembali dan buka klem dengan applier. Kembalikan ke baki lalu nilai kontrol sementara. Terakhir, sedot 50% darah yang tersisa; seluruh sisa liquid dibersihkan otomatis sebelum prosedur selesai. Perbaikan definitif dan penutupan abdomen belum disimulasikan."
+    bodyId: "Setelah pengamatan respons dan kompresi, tangkap kembali dan buka klem dengan aplikator klem. Kembalikan ke baki lalu nilai kontrol sementara. Terakhir, sedot 50% darah yang tersisa; seluruh sisa cairan dibersihkan otomatis sebelum prosedur selesai. Perbaikan definitif dan penutupan abdomen belum disimulasikan."
     bodyEn: "After response observation and compression, recapture and open the clamp with the applier. Return it to the tray and reassess control. Finally, suction 50% of the remaining blood; all residual liquid clears automatically before completion. Definitive repair and abdominal closure are outside this simulation."
     illustration: {fileID: 21300000, guid: fe7c5db7612755069866a279f199b2d2, type: 3}
     sourceUrl: ""
@@ -121,7 +121,7 @@ MonoBehaviour:
     phase: 0
     titleId: "Tinjau keselamatan dan hasil"
     titleEn: "Review safety and results"
-    bodyId: "Cedera baru tanpa penanganan yang tersedia menghentikan skenario untuk ditinjau. Skor tugas dan indeks keselamatan terpisah. Tinjau insiden berdampak tertinggi sebelum berfokus pada kecepatan. Completed bukan sertifikasi klinis."
+    bodyId: "Cedera baru tanpa penanganan yang tersedia menghentikan skenario untuk ditinjau. Skor tugas dan indeks keselamatan terpisah. Tinjau insiden berdampak tertinggi sebelum berfokus pada kecepatan. Selesai bukan sertifikasi klinis."
     bodyEn: "A new injury without available treatment stops this scenario for review. Task scores and the safety index are separate. Review the highest-impact incidents before focusing on speed. Completed describes the simulated segment, not clinical certification."
     illustration: {fileID: 21300000, guid: fe7c5db7612755069866a279f199b2d2, type: 3}
     sourceUrl: ""

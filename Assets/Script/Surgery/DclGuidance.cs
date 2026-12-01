@@ -9,7 +9,7 @@ namespace Surgery
         readonly GameObject guide;
         readonly Vector3[] vertices,normals;
         readonly Color[] colors;
-        readonly LineRenderer arrow;
+        readonly DclToolWaypoint arrow;
         readonly LineRenderer[] rings=new LineRenderer[4];
         readonly Transform frame;
         public DclGuidance(DclScenarioController owner,DclArt art)
@@ -22,7 +22,9 @@ namespace Surgery
             mesh=art.Own(new Mesh{name="DCL incision guidance"});mesh.vertices=vertices;mesh.normals=normals;mesh.triangles=triangles;
             guide=new GameObject("Surface midline guidance");guide.transform.SetParent(frame,false);guide.AddComponent<MeshFilter>().sharedMesh=mesh;
             var material=Resources.Load<Material>("SurgeryBlood/Blood Liquid");guide.AddComponent<MeshRenderer>().sharedMaterial=material;
-            arrow=DclTools.Line(frame,"Grab arrow",art.cyan,0.004f,5);
+            var waypoint=Resources.Load<DclToolWaypoint>("Dcl/Tool Waypoint");
+            if(!waypoint)throw new System.InvalidOperationException("Missing Resources/Dcl/Tool Waypoint prefab.");
+            arrow=Object.Instantiate(waypoint,frame,false);
             for(int i=0;i<rings.Length;i++){rings[i]=DclTools.Line(frame,"Clot guidance "+i,art.cyan,0.0015f,17);rings[i].loop=true;}
         }
         public void Tick()
@@ -55,12 +57,7 @@ namespace Surgery
                 else if(trauma.Tool.Applier.IsHeld&&trauma.Step==DclPringleStep.Remove)target=trauma.Tool.Clamp.transform;
                 else if(trauma.Tool.State==DclClampState.RecapturedOpen)target=trauma.Tool.Tray;
             }
-            arrow.enabled=target;
-            if(target)
-            {
-                var p=frame.InverseTransformPoint(target.position)+Vector3.up*0.07f;
-                arrow.SetPosition(0,p+Vector3.up*0.08f);arrow.SetPosition(1,p);arrow.SetPosition(2,p+new Vector3(-0.018f,0.025f,0));arrow.SetPosition(3,p);arrow.SetPosition(4,p+new Vector3(0.018f,0.025f,0));
-            }
+            arrow.Follow(scenario,target);
             for(int i=0;i<rings.Length;i++)
             {
                 var c=scenario.Tools.Clots[i];rings[i].enabled=show&&scenario.Phase==DclPhase.Evacuation&&!c.Disposed&&!c.IsHeld;

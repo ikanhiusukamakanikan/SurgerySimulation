@@ -18,6 +18,34 @@ namespace Surgery
             Canvas.ForceUpdateCanvases();foreach(var label in ui.GetComponentsInChildren<TMP_Text>())
             {label.ForceMeshUpdate();checks++;if(label.isTextOverflowing){if(layoutErrors.Count==0)CapturePanel("Library/dcl-ui-overflow.png",ui);layoutErrors.Add(context+" / "+label.name);}}
         }
+        void CheckMenuLanguage(DclProcedureUi ui,bool id)
+        {
+            scenario.language=id?DclLanguage.Indonesian:DclLanguage.English;ui.Refresh();
+            string[] expected=id?new[]{"Mode Belajar","Studi Kasus","Mode Latihan","Mode Ujian"}:new[]{"Learning Mode","Case Study","Practice Mode","Assessment Mode"};
+            var commands=new[]{DclUiCommand.Learning,DclUiCommand.CaseStudy,DclUiCommand.Practice,DclUiCommand.Assessment};
+            var actions=ui.screens[(int)DclUiScreen.MainMenu].GetComponentsInChildren<DclUiAction>(true);
+            string[] english={"Learning Mode","Case Study","Practice Mode","Assessment Mode"};
+            for(int i=0;i<commands.Length;i++)
+            {
+                var action=Array.Find(actions,a=>a.command==commands[i]);
+                var title=Array.Find(action.GetComponentsInChildren<DclUiLabel>(true),l=>l.english==english[i]);
+                Check(title&&title.label.text==expected[i],"localized menu caption: "+expected[i]);
+            }
+            foreach(var label in ui.GetComponentsInChildren<DclUiLabel>(true))Check(label.label.text==(id?label.indonesian:label.english),"every static label follows the selected language: "+label.name);
+        }
+        void CheckClinicalCopy(DclProcedureUi ui)
+        {
+            var language=scenario.language;
+            string[] objectives={"cut","clear_blade","deep","retract","clean","pack_objective","pringle_apply","pringle_observe","pringle_compress","pringle_remove","pringle_recheck","pringle_suction","restore_packing","temporary_control"};
+            string[] statuses={"idle","air","fluid","blocked","pack_ready","pack_path","pack_blocked","pack_position","pack_effective","assistant_access","clamp_load","clamp_loaded","clamp_coupling","clamp_position","clamp_returned","clamp_closed","clamp_early","bleed_reduced","bleed_rebound","recheck_flow","residual_suction","hint1","hint2cut","hint2clean","hint2pack","hint2pringle"};
+            for(int l=0;l<2;l++)
+            {
+                scenario.language=(DclLanguage)l;ui.Refresh();
+                foreach(var key in objectives){ui.clinicalObjective.text=DclText.Get(key,scenario.language);CheckVisibleText(ui,"clinical objective "+key+" / "+l);}
+                ui.Refresh();foreach(var key in statuses){ui.clinicalStatus.text=DclText.Get(key,scenario.language);CheckVisibleText(ui,"clinical status "+key+" / "+l);}
+            }
+            scenario.language=language;ui.Refresh();
+        }
         IEnumerator Start()
         {
             var routine=Run();while(true)
@@ -42,6 +70,7 @@ namespace Surgery
             float deadline=Time.realtimeSinceStartup+60;while(!scenario.Ready&&string.IsNullOrEmpty(scenario.SetupError)&&Time.realtimeSinceStartup<deadline)yield return null;
             Check(scenario.Ready,"patient initializes with authored UI: "+scenario.SetupError);var ui=scenario.View;yield return null;
             Check(ui&&ui.Screen==DclUiScreen.MainMenu,"application opens Main Menu");Check(scenario.Paused&&scenario.PlayerSeconds==0,"menus lock clinical input and clocks");
+            CheckMenuLanguage(ui,true);CapturePanel("Library/dcl-ui-main-id.png",ui);CheckMenuLanguage(ui,false);
             Check(!ui.AllowsPlayerMovement,"main menu locks locomotion");
             if(scenario.Tools.Equipment)foreach(var instrument in scenario.Tools.Equipment.Instruments)
                 Check(!instrument.GetComponent<Oculus.Interaction.GrabInteractable>().enabled,"main menu locks imported "+instrument.name);
@@ -55,7 +84,7 @@ namespace Surgery
             view.SetPositionAndRotation(viewPose.position,viewPose.rotation);yield return null;
             int objects=ui.GetComponentsInChildren<RectTransform>(true).Length;
             scenario.StartProcedure();Check(scenario.Phase==DclPhase.Briefing,"direct Start cannot bypass briefing/interface lock");
-            scenario.HandleAction(3);ui.Refresh();CapturePanel("Library/dcl-ui-main-en.png",ui);
+            scenario.language=DclLanguage.English;ui.Refresh();CapturePanel("Library/dcl-ui-main-en.png",ui);
             var input=ui.GetComponent<DclUiInput>();input.enabled=false;
             var learn=ui.screens[0].GetComponentsInChildren<DclUiAction>();DclUiAction learnButton=Array.Find(learn,a=>a.command==DclUiCommand.Learning);
             var feedback=learnButton.GetComponent<DclButtonFeedback>();Check(feedback,"button has DOTween feedback");
@@ -104,7 +133,11 @@ namespace Surgery
             for(int i=0;i<10;i++){ui.Act(DclUiCommand.QuizAnswer,(ui.Quiz.Questions[i].correctAnswer+1)%4);if(i<9)ui.Act(DclUiCommand.QuizNext);}ui.Act(DclUiCommand.QuizSubmit);Check(ui.Quiz.Percent==0,"incorrect attempt shows actual zero score");
             ui.Act(DclUiCommand.QuizContinue);Check(ui.Screen==DclUiScreen.Patient&&ui.Quiz==null&&scenario.mode==DclMode.Assessment,"failed quiz may continue to the chosen assessment, with no retained quiz result");Check(!ui.AllowsPlayerMovement,"patient details lock locomotion");
             var patient=scenario.Recorder.Report.patient;Check(patient!=null&&patient.age>=19&&patient.age<=28&&patient.gender=="Male"&&patient.mechanism=="Blunt abdominal trauma","patient identity follows the requested case");
-            string identity=patient.name;scenario.HandleAction(3);ui.Refresh();Check(scenario.Recorder.Report.patient.name==identity,"language change preserves patient identity");scenario.HandleAction(3);ui.Refresh();CapturePanel("Library/dcl-ui-patient-en.png",ui);
+            string identity=patient.name;scenario.HandleAction(3);ui.Refresh();Check(scenario.Recorder.Report.patient.name==identity,"language change preserves patient identity");
+            var diagnosis=Array.Find(ui.GetComponentsInChildren<DclUiLabel>(true),l=>l.english.Contains("Superficial Liver Laceration"));
+            Check(diagnosis&&diagnosis.label.text.Contains("Laserasi Hati Ringan")&&diagnosis.label.text.Contains("<i>(Superficial Liver Laceration)</i>"),"Indonesian diagnosis includes the requested italic English term");
+            Check(patient.suspectedInjury=="Superficial Liver Laceration","recorded patient diagnosis matches the UI");CapturePanel("Library/dcl-ui-patient-id.png",ui);
+            scenario.HandleAction(3);ui.Refresh();Check(diagnosis.label.text=="<b>Superficial Liver Laceration</b>","English diagnosis follows the selected language");CapturePanel("Library/dcl-ui-patient-en.png",ui);
             for(int i=0;i<80;i++){var p=DclPatient.Generate(i);Check(p.age>=19&&p.age<=28&&p.systolic>p.diastolic&&p.backgroundIndex>=0&&p.backgroundIndex<5,"randomized patient is valid seed "+i);}
             Check(scenario.PlayerSeconds==0,"briefing adds no operation time");ui.Act(DclUiCommand.StartProcedure);yield return null;Check(scenario.Phase==DclPhase.Incision&&!scenario.Paused,"patient Start enters phase one");
             Check(!scenario.guidance&&!scenario.openingLabels&&!scenario.openingDemonstration&&!ui.clinicalGuidance.activeSelf,"assessment hides all procedural guidance");
@@ -117,7 +150,7 @@ namespace Surgery
             ui.Act(DclUiCommand.MainMenu);Check(ui.homeConfirm.activeSelf&&scenario.Paused,"leaving an active attempt requires an explicit paused decision");Check(!ui.AllowsPlayerMovement,"confirmation popup locks locomotion");float before=scenario.PlayerSeconds;yield return new WaitForSecondsRealtime(.1f);Check(scenario.PlayerSeconds==before,"confirmation popup freezes scored time");
             ui.Act(DclUiCommand.CancelHome);yield return null;Check(!scenario.Paused,"cancel resumes clinical session");ui.Act(DclUiCommand.MainMenu);ui.Act(DclUiCommand.ConfirmHome);yield return null;Check(ui.Screen==DclUiScreen.MainMenu&&scenario.Stopped&&!ui.stopWarning.activeSelf,"confirmed return ends the attempt without reopening its warning over the menu");
             ui.Act(DclUiCommand.Practice);Check(ui.reminder.activeSelf,"practice also displays the advisory popup");CapturePanel("Library/dcl-ui-reminder-en.png",ui);ui.Act(DclUiCommand.PopupContinue);Check(ui.Screen==DclUiScreen.Patient&&scenario.mode==DclMode.Training,"practice bypass works without a quiz");ui.Act(DclUiCommand.StartProcedure);yield return null;
-            Check(scenario.guidance&&ui.clinicalGuidance.activeSelf,"practice enables guided content");float phaseTime=scenario.PlayerSeconds;yield return new WaitForSecondsRealtime(.12f);Check(scenario.PlayerSeconds>phaseTime,"active operation time advances");
+            Check(scenario.guidance&&ui.clinicalGuidance.activeSelf,"practice enables guided content");CheckClinicalCopy(ui);DclWaypointPlayChecks.Run(scenario,Check);float phaseTime=scenario.PlayerSeconds;yield return new WaitForSecondsRealtime(.12f);Check(scenario.PlayerSeconds>phaseTime,"active operation time advances");
             ui.canvas.enabled=false;DclProcedurePlayChecks.CaptureField("Library/dcl-ui-incision-field.png",scenario.Access.Frame);ui.canvas.enabled=true;
             CapturePanel("Library/dcl-ui-clinical-en.png",ui);
             ui.Act(DclUiCommand.ClinicalAction,4);Check(!scenario.openingLabels,"Practice can toggle assisted access labels");ui.Act(DclUiCommand.ClinicalAction,4);
@@ -142,11 +175,11 @@ namespace Surgery
             var image=ui.topFills[0];var saved=image.sprite;image.sprite=ui.bookImage.sprite;ui.Refresh();Check(image.sprite==ui.bookImage.sprite,"designer sprite replacement is not overwritten by the presenter");image.sprite=saved;
             ui.Act(DclUiCommand.Practice);ui.Act(DclUiCommand.PopupContinue);ui.Act(DclUiCommand.StartProcedure);yield return null;
             typeof(DclScenarioController).GetProperty("Phase").SetValue(scenario,DclPhase.Debrief);scenario.Recorder.Report.complete=true;scenario.Recorder.Report.combinedScore=84;yield return null;
-            Check(ui.Screen==DclUiScreen.Results&&ui.resultState.text=="Completed"&&ui.resultScore.text=="84","completed result displays task score with Completed, not Passed");CapturePanel("Library/dcl-ui-results-completed-id.png",ui);
+            Check(ui.Screen==DclUiScreen.Results&&ui.resultState.text=="Selesai"&&ui.resultScore.text=="84","Indonesian completed result displays Selesai with the task score");CapturePanel("Library/dcl-ui-results-completed-id.png",ui);
             Check(resultMenu.caption.text=="Menu Utama","authored result button is localized as Menu Utama in Indonesian");
             for(int language=0;language<2;language++)
             {
-                ui.Act(DclUiCommand.MainMenu);CheckVisibleText(ui,"menu");ui.Act(DclUiCommand.Learning);
+                ui.Act(DclUiCommand.MainMenu);CheckVisibleText(ui,"menu");ui.Act(DclUiCommand.Settings);CheckVisibleText(ui,"settings");ui.Act(DclUiCommand.MainMenu);ui.Act(DclUiCommand.Learning);
                 for(int page=0;page<ui.learningBook.pages.Length;page++){CheckVisibleText(ui,"lesson "+page);if(page==2&&language==1)CapturePanel("Library/dcl-ui-learning-incision-en.png",ui);ui.Act(DclUiCommand.BookNext);}
                 ui.Act(DclUiCommand.MainMenu);ui.Act(DclUiCommand.CaseStudy);
                 for(int q=0;q<10;q++){CheckVisibleText(ui,"question "+q);ui.Act(DclUiCommand.QuizAnswer,ui.Quiz.Questions[q].correctAnswer);ui.Act(DclUiCommand.QuizNext);}

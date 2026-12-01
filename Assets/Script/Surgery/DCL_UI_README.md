@@ -21,6 +21,10 @@ Change an Image's **Source Image** to replace a sprite. Panels use sliced sprite
 
 Edit non-data captions on `DclUiLabel` (Indonesian/English). Keep presenter text references assigned. Images and TMP labels are ordinary authored uGUI components, so they can be selected in Prefab Mode. Do not add a second UI prefab or EventSystem to MainScene.
 
+Indonesian mode names are **Mode Belajar**, **Studi Kasus**, **Mode Latihan** and **Mode Ujian**. Runtime reminders, clinical titles, result states and phase names follow the same language selection. Patient Details displays **Laserasi Hati Ringan** with the italic English term **Superficial Liver Laceration** in Indonesian, and the English diagnosis in English. The session report records the same injury name.
+
+The practice tool pointer is the separate `Assets/Resources/Dcl/Tool Waypoint.prefab`, instantiated once per session. Its RawImage references `Assets/Assets/ArrowPointer.png`; edit the prefab's `DclToolWaypoint` to change its height, target clearance and bob. Its URP shader faces each eye in view space, ignores depth, and renders at queue 5000 with canvas sorting order 32767 above the existing world-space UI. It has no collider or raycaster, and its graphic does not receive raycasts or UI masks. Assessment, paused sessions, menus and unavailable targets hide it.
+
 The supplied font was prewarmed with UI characters and supports additional dynamic atlas pages. Its atlas is retained on build. Re-run **Tools → Surgery → Check Authored UI Assets** after changing content.
 
 ## Player flow

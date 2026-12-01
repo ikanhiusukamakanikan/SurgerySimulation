@@ -18,15 +18,15 @@ MonoBehaviour:
   answersId:
   - "Biarkan klem tertutup dan lewati evaluasi"
   - "Amati, kompresi, lepas/kembalikan klem, evaluasi, lalu sedot 50% sisa darah"
-  - "Nyatakan selesai setelah memegang applier"
-  - "Ambil semua packing awal yang efektif"
+  - "Nyatakan selesai setelah memegang aplikator klem"
+  - "Ambil semua tamponade kasa awal yang efektif"
   answersEn:
   - "Leave the clamp closed and skip reassessment"
   - "Observe, compress, release/return the clamp, reassess, then suction 50% of residual blood"
   - "Declare completion as soon as the applier is held"
   - "Remove all effective initial packing"
   correctAnswer: 1
-  explanationId: "Setelah pelepasan dan evaluasi kontrol sementara, sedot 50% darah yang tersisa. Simulasi membersihkan seluruh sisa liquid sebelum prosedur selesai."
+  explanationId: "Setelah pelepasan dan evaluasi kontrol sementara, sedot 50% darah yang tersisa. Simulasi membersihkan seluruh sisa cairan sebelum prosedur selesai."
   explanationEn: "After release and temporary-control reassessment, suction 50% of the remaining blood. The simulation clears all residual liquid before completing the procedure."
   image: {fileID: 0}
   sourceUrl: ""

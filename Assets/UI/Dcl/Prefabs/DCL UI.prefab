@@ -4914,6 +4914,7 @@ GameObject:
   - component: {fileID: 100637}
   - component: {fileID: 100638}
   - component: {fileID: 100639}
+  - component: {fileID: 1000639}
   m_Layer: 5
   m_Name: "Master label"
   m_TagString: Untagged
@@ -5211,6 +5212,7 @@ GameObject:
   - component: {fileID: 100665}
   - component: {fileID: 100666}
   - component: {fileID: 100667}
+  - component: {fileID: 1000667}
   m_Layer: 5
   m_Name: "BGM label"
   m_TagString: Untagged
@@ -5508,6 +5510,7 @@ GameObject:
   - component: {fileID: 100693}
   - component: {fileID: 100694}
   - component: {fileID: 100695}
+  - component: {fileID: 1000695}
   m_Layer: 5
   m_Name: "SFX label"
   m_TagString: Untagged
@@ -9336,7 +9339,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 79, y: 38}
+  m_SizeDelta: {x: 105, y: 38}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &101147
 GameObject:
@@ -10257,6 +10260,7 @@ GameObject:
   - component: {fileID: 101272}
   - component: {fileID: 101273}
   - component: {fileID: 101274}
+  - component: {fileID: 1001274}
   m_Layer: 5
   m_Name: "Open Case Study label"
   m_TagString: Untagged
@@ -11286,7 +11290,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Surgery Simulation"
+  m_text: "Simulasi Bedah"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -11539,7 +11543,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Learning Mode"
+  m_text: "Mode Belajar"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -11582,7 +11586,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100038}
-  indonesian: "Learning Mode"
+  indonesian: "Mode Belajar"
   english: "Learning Mode"
 --- !u!222 &100042
 CanvasRenderer:
@@ -11608,7 +11612,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Learn anatomy and procedure"
+  m_text: "Pelajari anatomi dan prosedur"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -11861,7 +11865,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Case Study"
+  m_text: "Studi Kasus"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -11904,7 +11908,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100063}
-  indonesian: "Case Study"
+  indonesian: "Studi Kasus"
   english: "Case Study"
 --- !u!222 &100067
 CanvasRenderer:
@@ -11930,7 +11934,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Analyse and choose your action"
+  m_text: "Analisis dan pilih tindakan"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -12183,7 +12187,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Practice Mode"
+  m_text: "Mode Latihan"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -12226,7 +12230,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100088}
-  indonesian: "Practice Mode"
+  indonesian: "Mode Latihan"
   english: "Practice Mode"
 --- !u!222 &100092
 CanvasRenderer:
@@ -12252,7 +12256,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Hands-on practice with guidance"
+  m_text: "Latihan dengan petunjuk visual"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -12505,7 +12509,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Assessment Mode"
+  m_text: "Mode Ujian"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -12548,7 +12552,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100113}
-  indonesian: "Assessment Mode"
+  indonesian: "Mode Ujian"
   english: "Assessment Mode"
 --- !u!222 &100117
 CanvasRenderer:
@@ -12574,7 +12578,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Hands-on without procedural hints"
+  m_text: "Ujian tanpa petunjuk prosedur"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -12617,7 +12621,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100118}
-  indonesian: "Penilaian tanpa petunjuk prosedur"
+  indonesian: "Ujian tanpa petunjuk prosedur"
   english: "Hands-on without procedural hints"
 --- !u!222 &100122
 CanvasRenderer:
@@ -13011,7 +13015,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Prototype training measures · editable UI templates"
+  m_text: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -13054,7 +13058,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100153}
-  indonesian: "Ukuran latihan prototipe · template UI dapat diedit"
+  indonesian: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   english: "Prototype training measures · editable UI templates"
 --- !u!222 &100157
 CanvasRenderer:
@@ -13277,7 +13281,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Learning Mode"
+  m_text: "Mode Belajar"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -13320,7 +13324,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100174}
-  indonesian: "Learning Mode"
+  indonesian: "Mode Belajar"
   english: "Learning Mode"
 --- !u!222 &100178
 CanvasRenderer:
@@ -13426,7 +13430,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Main Menu"
+  m_text: "Menu Utama"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -13511,7 +13515,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Prototype training measures · editable UI templates"
+  m_text: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -13554,7 +13558,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100191}
-  indonesian: "Ukuran latihan prototipe · template UI dapat diedit"
+  indonesian: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   english: "Prototype training measures · editable UI templates"
 --- !u!222 &100195
 CanvasRenderer:
@@ -14006,7 +14010,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Back"
+  m_text: "Kembali"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -14171,7 +14175,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Next"
+  m_text: "Berikutnya"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -14303,7 +14307,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Case Study"
+  m_text: "Studi Kasus"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -14346,7 +14350,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100252}
-  indonesian: "Case Study"
+  indonesian: "Studi Kasus"
   english: "Case Study"
 --- !u!222 &100256
 CanvasRenderer:
@@ -14452,7 +14456,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Main Menu"
+  m_text: "Menu Utama"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -14537,7 +14541,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Prototype training measures · editable UI templates"
+  m_text: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -14580,7 +14584,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100269}
-  indonesian: "Ukuran latihan prototipe · template UI dapat diedit"
+  indonesian: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   english: "Prototype training measures · editable UI templates"
 --- !u!222 &100273
 CanvasRenderer:
@@ -15578,7 +15582,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Back"
+  m_text: "Kembali"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -15743,7 +15747,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Next"
+  m_text: "Berikutnya"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -15908,7 +15912,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Submit"
+  m_text: "Kumpulkan"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -16040,7 +16044,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Case Study Result"
+  m_text: "Hasil Studi Kasus"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -16083,7 +16087,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100382}
-  indonesian: "Hasil Case Study"
+  indonesian: "Hasil Studi Kasus"
   english: "Case Study Result"
 --- !u!222 &100386
 CanvasRenderer:
@@ -16109,7 +16113,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Prototype training measures · editable UI templates"
+  m_text: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -16152,7 +16156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100387}
-  indonesian: "Ukuran latihan prototipe · template UI dapat diedit"
+  indonesian: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   english: "Prototype training measures · editable UI templates"
 --- !u!222 &100391
 CanvasRenderer:
@@ -16550,7 +16554,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Previous"
+  m_text: "Sebelumnya"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -16715,7 +16719,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Next"
+  m_text: "Berikutnya"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -16880,7 +16884,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Retry Case Study"
+  m_text: "Ulangi Studi Kasus"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -16923,7 +16927,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100445}
-  indonesian: "Ulangi Case Study"
+  indonesian: "Ulangi Studi Kasus"
   english: "Retry Case Study"
 --- !u!114 &100447
 MonoBehaviour:
@@ -17045,7 +17049,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Continue"
+  m_text: "Lanjut"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -17177,7 +17181,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Patient Details"
+  m_text: "Detail Pasien"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -17326,7 +17330,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Main Menu"
+  m_text: "Menu Utama"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -17411,7 +17415,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Prototype training measures · editable UI templates"
+  m_text: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -17454,7 +17458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100485}
-  indonesian: "Ukuran latihan prototipe · template UI dapat diedit"
+  indonesian: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   english: "Prototype training measures · editable UI templates"
 --- !u!222 &100489
 CanvasRenderer:
@@ -17684,7 +17688,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Initial Assessment"
+  m_text: "Penilaian Awal"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -17787,7 +17791,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Blood Pressure"
+  m_text: "Tekanan Darah"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -17944,7 +17948,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Heart Rate"
+  m_text: "Denyut Jantung"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -18258,7 +18262,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Estimated Blood Loss"
+  m_text: "Estimasi Kehilangan Darah"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -18381,7 +18385,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Accident Background"
+  m_text: "Latar Kecelakaan"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -18538,7 +18542,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Clinical Summary"
+  m_text: "Ringkasan Klinis"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -18607,7 +18611,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Liver laceration\nSuspected"
+  m_text: "<b>Laserasi Hati Ringan</b>\n<size=75%><i>(Superficial Liver Laceration)</i></size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -18650,8 +18654,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100580}
-  indonesian: "Luka hati\nDicurigai"
-  english: "Liver laceration\nSuspected"
+  indonesian: "<b>Laserasi Hati Ringan</b>\n<size=75%><i>(Superficial Liver Laceration)</i></size>"
+  english: "<b>Superficial Liver Laceration</b>"
 --- !u!222 &100584
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -18810,7 +18814,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Start Procedure"
+  m_text: "Mulai Prosedur"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -18942,7 +18946,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Settings"
+  m_text: "Pengaturan"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -19091,7 +19095,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Main Menu"
+  m_text: "Menu Utama"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -19176,7 +19180,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Prototype training measures · editable UI templates"
+  m_text: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -19219,7 +19223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100623}
-  indonesian: "Ukuran latihan prototipe · template UI dapat diedit"
+  indonesian: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   english: "Prototype training measures · editable UI templates"
 --- !u!222 &100627
 CanvasRenderer:
@@ -19395,7 +19399,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Master"
+  m_text: "Volume Utama"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -19406,8 +19410,8 @@ MonoBehaviour:
     serializedVersion: 2
     rgba: 4294967295
   m_fontColor: {r: 0.96, g: 0.95, b: 0.94, a: 1}
-  m_fontSize: 38
-  m_fontSizeBase: 38
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 700
   m_enableAutoSizing: 0
   m_fontStyle: 1
@@ -19653,7 +19657,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "BGM"
+  m_text: "Musik Latar"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -19664,8 +19668,8 @@ MonoBehaviour:
     serializedVersion: 2
     rgba: 4294967295
   m_fontColor: {r: 0.96, g: 0.95, b: 0.94, a: 1}
-  m_fontSize: 38
-  m_fontSizeBase: 38
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 700
   m_enableAutoSizing: 0
   m_fontStyle: 1
@@ -19911,7 +19915,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "SFX"
+  m_text: "Efek Suara"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -19922,8 +19926,8 @@ MonoBehaviour:
     serializedVersion: 2
     rgba: 4294967295
   m_fontColor: {r: 0.96, g: 0.95, b: 0.94, a: 1}
-  m_fontSize: 38
-  m_fontSizeBase: 38
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 700
   m_enableAutoSizing: 0
   m_fontStyle: 1
@@ -20216,7 +20220,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Procedure"
+  m_text: "Prosedur"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -20285,7 +20289,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Prototype training measures · editable UI templates"
+  m_text: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -20328,7 +20332,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100733}
-  indonesian: "Ukuran latihan prototipe · template UI dapat diedit"
+  indonesian: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   english: "Prototype training measures · editable UI templates"
 --- !u!222 &100737
 CanvasRenderer:
@@ -20800,7 +20804,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Guidance"
+  m_text: "Petunjuk"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -20965,7 +20969,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Hint"
+  m_text: "Petunjuk"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -21008,7 +21012,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100785}
-  indonesian: "Hint"
+  indonesian: "Petunjuk"
   english: "Hint"
 --- !u!114 &100787
 MonoBehaviour:
@@ -21130,7 +21134,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Recover tools"
+  m_text: "Kembalikan alat"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -21295,7 +21299,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Pause / Resume"
+  m_text: "Jeda / Lanjut"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -21460,7 +21464,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Main Menu"
+  m_text: "Menu Utama"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -21625,7 +21629,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Check stage"
+  m_text: "Periksa tahap"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -21757,7 +21761,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Result Analysis"
+  m_text: "Analisis Hasil"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -21826,7 +21830,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Prototype training measures · editable UI templates"
+  m_text: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -21869,7 +21873,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 100849}
-  indonesian: "Ukuran latihan prototipe · template UI dapat diedit"
+  indonesian: "Ukuran latihan prototipe · templat antarmuka dapat diedit"
   english: "Prototype training measures · editable UI templates"
 --- !u!222 &100853
 CanvasRenderer:
@@ -22267,7 +22271,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Overview"
+  m_text: "Ringkasan"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -22432,7 +22436,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Penalty Analysis"
+  m_text: "Analisis Penalti"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -22597,7 +22601,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Recommendations"
+  m_text: "Rekomendasi"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -22762,7 +22766,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Additional Data"
+  m_text: "Data Tambahan"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -22881,7 +22885,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Your Time"
+  m_text: "Waktu Aktif"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -23092,7 +23096,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Safety Index"
+  m_text: "Indeks Keselamatan"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -23303,7 +23307,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Highest Penalty Occurrence"
+  m_text: "Penalti Berdampak Tertinggi"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -24076,7 +24080,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "No errors detected within the assessed categories."
+  m_text: "Tidak ada kesalahan terdeteksi dalam kategori yang dinilai."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -25321,7 +25325,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Back"
+  m_text: "Kembali"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -25364,7 +25368,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 101144}
-  indonesian: "Trước"
+  indonesian: "Kembali"
   english: "Back"
 --- !u!114 &101146
 MonoBehaviour:
@@ -25486,7 +25490,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Next"
+  m_text: "Lanjut"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -25651,7 +25655,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Previous"
+  m_text: "Sebelumnya"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -25816,7 +25820,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Next"
+  m_text: "Berikutnya"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -26157,7 +26161,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Retry"
+  m_text: "Ulangi"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -26322,7 +26326,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Main Menu"
+  m_text: "Menu Utama"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -26488,7 +26492,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Before you begin"
+  m_text: "Sebelum Memulai"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -26691,7 +26695,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Continue"
+  m_text: "Lanjut"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -26856,7 +26860,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Back"
+  m_text: "Kembali"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -27021,7 +27025,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Case Study"
+  m_text: "Studi Kasus"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -27172,7 +27176,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Simulation stopped"
+  m_text: "Simulasi Dihentikan"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -27375,7 +27379,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "View Results"
+  m_text: "Lihat Hasil"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -27540,7 +27544,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Main Menu"
+  m_text: "Menu Utama"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -27706,7 +27710,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "End this attempt?"
+  m_text: "Akhiri Percobaan?"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -27775,7 +27779,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Returning to the menu ends this attempt. Its partial results will be saved."
+  m_text: "Kembali ke menu mengakhiri percobaan. Hasil sementara akan disimpan."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -27924,7 +27928,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "End attempt"
+  m_text: "Akhiri"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -28089,7 +28093,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Continue procedure"
+  m_text: "Lanjutkan Prosedur"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -28706,7 +28710,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Opening labels"
+  m_text: "Label akses"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -28951,7 +28955,7 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_Maskable: 1
-  m_text: "Opening demonstration"
+  m_text: "Animasi asisten"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f22b3f2483be751429de12bdef600a98, type: 2}
   m_sharedMaterial: {fileID: 1945693256051370067, guid: f22b3f2483be751429de12bdef600a98, type: 2}
@@ -29768,3 +29772,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d080f42da7b4cb4a15a24a295f9dd6b, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Surgery.DclButtonFeedback
+--- !u!114 &1000639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcfaae69368b56c48655a4d304666a66, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 100639}
+  indonesian: "Volume Utama"
+  english: "Master Volume"
+--- !u!114 &1000667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcfaae69368b56c48655a4d304666a66, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 100667}
+  indonesian: "Musik Latar"
+  english: "Music"
+--- !u!114 &1000695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcfaae69368b56c48655a4d304666a66, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 100695}
+  indonesian: "Efek Suara"
+  english: "Sound Effects"
+--- !u!114 &1001274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 101271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcfaae69368b56c48655a4d304666a66, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 101274}
+  indonesian: "Studi Kasus"
+  english: "Case Study"

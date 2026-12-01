@@ -17,7 +17,7 @@ MonoBehaviour:
   questionEnText: "How are large clots handled in this exercise?"
   answersId:
   - "Ambil dan lepaskan di baki pembuangan"
-  - "Bekuan hilang saat suction dipegang"
+  - "Bekuan hilang saat alat pengisap dipegang"
   - "Taruh kembali pada kulit"
   - "Bekuan dihitung sebagai kasa"
   answersEn:

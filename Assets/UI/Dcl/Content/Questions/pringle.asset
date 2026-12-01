@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: "pringle"
   m_EditorClassIdentifier: 
   questionId: "pringle"
-  questionIdText: "Inflow apa yang dibatasi oleh manuver Pringle?"
+  questionIdText: "Aliran masuk apa yang dibatasi oleh manuver Pringle?"
   questionEnText: "Which inflow is restricted by a Pringle maneuver?"
   answersId:
-  - "Hanya outflow vena hepatika"
-  - "Inflow vena porta dan arteri hepatika"
+  - "Hanya aliran keluar vena hepatika"
+  - "Aliran masuk vena porta dan arteri hepatika"
   - "Hanya arkus aorta"
   - "Jalan napas"
   answersEn:
@@ -26,7 +26,7 @@ MonoBehaviour:
   - "Only the aortic arch"
   - "The airway"
   correctAnswer: 1
-  explanationId: "Pringle membatasi inflow di porta hepatis; manuver ini tidak mengontrol semua kemungkinan sumber darah."
+  explanationId: "Pringle membatasi aliran masuk di porta hepatis; manuver ini tidak mengontrol semua kemungkinan sumber darah."
   explanationEn: "Pringle is an inflow maneuver at the porta hepatis; it does not control every possible bleeding source."
   image: {fileID: 0}
   sourceUrl: "https://www.westerntrauma.org/western-trauma-association-algorithms/operative-management-of-adult-blunt-hepatic-trauma/note-d/"

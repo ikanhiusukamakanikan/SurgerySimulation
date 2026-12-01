@@ -1,0 +1,21 @@
+# Lokalisasi UI dan penunjuk alat
+
+Revisi 1 Desember 2026, Unity 6000.4.6f1. Pengujian menggunakan salinan proyek terisolasi di `Library/DclToolValidation/Project`, pasien dan prefab MainScene asli.
+
+Nama mode Indonesia: **Mode Belajar**, **Studi Kasus**, **Mode Latihan**, dan **Mode Ujian**. Judul halaman, dialog pengingat, tombol kuis, pengaturan audio, petunjuk klinis, materi belajar, soal, status hasil, nama fase, serta nama alat/sasaran yang dikenal pada detail penalti mengikuti pilihan bahasa. Istilah alat pengisap, aplikator klem, penanda transparan dan tamponade kasa digunakan dalam teks Indonesia. Nama anatomi Latin dan satuan pengukuran dipertahankan. Identitas internal dalam laporan tetap stabil.
+
+Diagnosis Indonesia menampilkan **Laserasi Hati Ringan** dan istilah miring *(Superficial Liver Laceration)*. Pilihan Inggris menampilkan **Superficial Liver Laceration**. Data pasien yang direkam memakai nama cedera yang sama; mengganti bahasa tidak mengacak ulang pasien.
+
+Penunjuk alat menggunakan `Assets/Resources/Dcl/Tool Waypoint.prefab`, RawImage dengan tekstur `Assets/Assets/ArrowPointer.png`, dan shader `Surgery/Tool Waypoint Billboard`. Shader membentuk billboard dalam ruang pandang masing-masing mata. `ZTest Always`, `ZWrite Off`, render queue 5000 dan canvas sorting order 32767 membuatnya tampil di atas mesh serta UI world-space proyek. Tidak ada collider/raycaster; gambar tidak menerima raycast atau pemotongan mask. Posisi mengikuti sasaran setiap frame dan sebelum render. Bantuan disembunyikan pada Mode Ujian, menu, jeda, sesi dihentikan, serta sasaran tidak tersedia. Material instance dibersihkan bersama sesi.
+
+Pemeriksaan tersedia melalui **Tools > Surgery > Run Authored UI Flow Checks**, termasuk `DclWaypointPlayChecks`. Uji layout mencakup kedua bahasa, semua halaman belajar dan soal, petunjuk/status klinis, pengaturan audio, hasil dan detail penalti. Uji penunjuk memeriksa sasaran skalpel, alat pengisap, tumpukan kasa dan aplikator, pembatasan mode, jeda, target hilang/nonaktif, serta pembacaan piksel hasil render pada tiga sudut kamera dengan empat kombinasi penghalang mesh/UI. Label yang terlalu panjang telah disesuaikan pada prefab.
+
+[Uji UI akhir](ui-checks.txt): **4.123 pemeriksaan lulus** pada Editor D3D11. Semua 29 checksum kode/aset dalam [source-sha256.json](source-sha256.json) cocok dengan salinan yang diuji. Log: `Library/DclToolValidation/unity-localization-waypoint-release.log`. Exception startup `UnityEditor.Search.SearchDatabase` berasal dari indexing Editor dan tidak menggagalkan pemeriksaan.
+
+[Uji Android](android-checks.txt): assemblies runtime berhasil dikompilasi; bundle khusus prefab, material, PNG dan shader penunjuk berhasil dibangun. Shader memiliki **6 varian terkompilasi untuk Vulkan dan 6 untuk OpenGLES3**, bukan seluruhnya terhapus oleh stripping. Fixture [WaypointAndroidCheckEntry.cs](WaypointAndroidCheckEntry.cs) disalin ke `Assets/Editor` pada proyek terisolasi dan dijalankan sebagai `WaypointAndroidCheckEntry.Run`; log `Library/DclToolValidation/unity-waypoint-android-targeted.log`. Pengujian mempertahankan varian shader penunjuk sementara dan memulihkan pengaturan setelah selesai. Bundle umum seluruh resource dihentikan karena persiapan varian URP/Lit yang sangat besar. Tidak ada APK yang dihasilkan. Fixture packing lama yang hanya ada di salinan validasi dibatasi dengan `UNITY_EDITOR` agar tidak ikut player build.
+
+Preview: [menu Indonesia](main-id.png), [menu Inggris](main-en.png), [diagnosis Indonesia](patient-id.png), [diagnosis Inggris](patient-en.png), [audio Inggris](settings-en.png), [hasil Indonesia](results-id.png), serta panah di depan mesh dan panel UI dari [depan](waypoint-overlay-front.png) dan [sudut lain](waypoint-overlay-orbit.png). Panel magenta pada uji penunjuk adalah penghalang UI yang sengaja dibuat buram; panah tetap terlihat di depannya.
+
+Preview merupakan render Unity desktop. Tampilan stereo dan performa pada headset fisik belum diuji.
+
+Referensi teknis: [dukungan shader stereo Unity](https://docs.unity3d.com/6000.0/Documentation/Manual/SinglePassInstancing.html) dan [pengurutan canvas](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/canvas/renderorder). Shader memakai macro stereo dan pengurutan world-space; screenshot tidak merupakan pengujian headset.

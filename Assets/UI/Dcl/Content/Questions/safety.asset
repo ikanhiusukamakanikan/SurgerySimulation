@@ -26,7 +26,7 @@ MonoBehaviour:
   - "It proves clinical competence"
   - "It erases the incident"
   correctAnswer: 1
-  explanationId: "Stopped dan Completed berbeda. Insiden keselamatan tetap tersimpan pada laporan operasi."
+  explanationId: "Stopped dan Selesai berbeda. Insiden keselamatan tetap tersimpan pada laporan operasi."
   explanationEn: "Stopped and Completed are distinct. Safety incidents remain in the operation report."
   image: {fileID: 0}
   sourceUrl: ""

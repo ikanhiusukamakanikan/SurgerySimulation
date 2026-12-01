@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: "suction"
   m_EditorClassIdentifier: 
   questionId: "suction"
-  questionIdText: "Apa yang dilakukan jika suction terus terhalang jaringan?"
+  questionIdText: "Apa yang dilakukan jika alat pengisap terus terhalang jaringan?"
   questionEnText: "What should you do when suction remains obstructed by tissue?"
   answersId:
   - "Tarik organ untuk membuka akses"
   - "Pertahankan posisi terhalang terus-menerus"
-  - "Pindahkan port suction ke cairan yang terjangkau"
+  - "Pindahkan lubang ujung alat pengisap ke cairan yang terjangkau"
   - "Nyatakan evakuasi selesai"
   answersEn:
   - "Increase exposure by pulling the organ"

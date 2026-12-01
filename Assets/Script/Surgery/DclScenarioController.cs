@@ -310,7 +310,7 @@ namespace Surgery
         {
             get
             {
-                if(Stopped)return T("stopped_warning")+"\n"+T(StopReason)+"\n"+StopTarget;
+                if(Stopped)return T("stopped_warning")+"\n"+T(StopReason)+"\n"+DclText.Entity(StopTarget,language);
                 if(restartPending)return T("release");
                 if(resumeBlocked)return T("release");
                 if(Phase==DclPhase.Briefing)return T(FourPhase?"brief4":"brief");if(Phase==DclPhase.Incision)return T("cut");
@@ -346,7 +346,7 @@ namespace Surgery
                 if(Phase==DclPhase.Incision&&Access!=null&&Access.Skin&&Access.Skin.LastCutResult==CutResult.GeometryLimit)
                     return language==DclLanguage.Indonesian?"Batas mesh tercapai. Ulangi percobaan; hindari menggores area yang sama berulang kali.":"Mesh limit reached. Restart the attempt; avoid repeatedly cutting the same area.";
                 if(Penalties!=null&&Penalties.OcclusionWarning)return T("occlusion_warning");
-                if(Penalties!=null&&Penalties.LastRule!=null&&Penalties.ActiveSeconds<Penalties.WarningUntil)return mode==DclMode.Training?DclPenaltyText.Name(Penalties.LastRule,language)+" • "+Penalties.LastTarget:T("safety_event");
+                if(Penalties!=null&&Penalties.LastRule!=null&&Penalties.ActiveSeconds<Penalties.WarningUntil)return mode==DclMode.Training?DclPenaltyText.Name(Penalties.LastRule,language)+" • "+DclText.Entity(Penalties.LastTarget,language):T("safety_event");
                 if(mode==DclMode.Assessment)return T("assessment_active");
                 if(hintKey!=null&&Time.unscaledTime<hintUntil)return T(hintKey);
                 if(Phase==DclPhase.Packing)return T(Trauma.StatusKey);

@@ -2,7 +2,7 @@ namespace Surgery
 {
     public static class DclPenaltyText
     {
-        static readonly string[] id={"Cedera pembuluh besar","Perforasi usus","Robekan organ padat","Cedera pembuluh lain","Struktur salah terjepit","Packing dalam robekan/zona terlarang","Pringle dilepas tanpa kontrol pengganti","Deklarasi kontrol yang belum tercapai","Packing efektif hilang","Oklusi melebihi waktu skenario","Posisi kasa tidak efektif","Kasa tambahan melebihi rentang","Kuadran belum efektif saat deklarasi","Percobaan klem ditolak","Suction terhalang terlalu lama","Bekuan dilepas di luar mangkuk","Insisi di luar koridor","Klem masih menjepit saat deklarasi","Inventaris belum sesuai","Cedera saluran empedu"};
+        static readonly string[] id={"Cedera pembuluh besar","Perforasi usus","Robekan organ padat","Cedera pembuluh lain","Struktur salah terjepit","Tamponade kasa dalam robekan/zona terlarang","Pringle dilepas tanpa kontrol pengganti","Deklarasi kontrol yang belum tercapai","Tamponade kasa efektif hilang","Oklusi melebihi waktu skenario","Posisi kasa tidak efektif","Kasa tambahan melebihi rentang","Kuadran belum efektif saat deklarasi","Percobaan klem ditolak","Alat pengisap terhalang terlalu lama","Bekuan dilepas di luar mangkuk","Insisi di luar koridor","Klem masih menjepit saat deklarasi","Inventaris belum sesuai","Cedera saluran empedu"};
         static readonly string[] en={"Major vessel injury","Bowel perforation","Solid-organ tear","Other vessel injury","Wrong structure clamped","Packing in laceration/exclusion zone","Pringle release without replacement control","Premature control declaration","Effective packing lost","Scenario occlusion time exceeded","Ineffective pad placement","Extra pad beyond scenario range","Quadrant incomplete at declaration","Rejected clamp attempt","Sustained obstructed suction","Clot released outside bowl","Incision outside corridor","Clamp closed at completion declaration","Inventory discrepancy","Bile duct injury"};
         static readonly string[] adviceId={
             "Cedera baru ini memerlukan penanganan di luar skenario; tinjau ulang jalur alat bersama pembimbing.",
@@ -10,20 +10,20 @@ namespace Surgery
             "Tinjau posisi ujung tajam dan hindari membuat luka baru saat mengakses organ.",
             "Tinjau jalur alat dan identitas pembuluh sebelum mengulangi latihan.",
             "Pastikan identitas target dan cakupan rahang sebelum aktuasi klem.",
-            "Gunakan zona kompresi yang disiapkan; packing ke dalam robekan bukan sasaran latihan.",
+            "Gunakan zona kompresi yang disiapkan; tamponade kasa ke dalam robekan bukan sasaran latihan.",
             "Nilai respons dan kontrol pengganti sebelum pelepasan pada kasus ini.",
             "Periksa sumber aktif dan efektivitas kontrol sebelum menyatakan tahap selesai.",
-            "Pertahankan kontrol pengganti selama penyesuaian packing.",
-            "Amati timer oklusi latihan dan ikuti urutan pelepasan. Ambang ini bukan batas aman klinis.",
+            "Pertahankan kontrol pengganti selama penyesuaian tamponade kasa.",
+            "Amati penghitung waktu oklusi latihan dan ikuti urutan pelepasan. Ambang ini bukan batas aman klinis.",
             "Periksa kontak, posisi dan orientasi kasa setelah akses asisten siap.",
             "Sesuaikan kasa dengan rentang skenario; jumlah prototipe bukan kuota klinis universal.",
             "Periksa cakupan tiap kuadran sebelum deklarasi selesai.",
             "Periksa pose rahang, cakupan pedikel dan jalur akses sebelum menutup klem.",
-            "Pindahkan ujung suction dari jaringan yang menghalanginya.",
+            "Pindahkan ujung alat pengisap dari jaringan yang menghalanginya.",
             "Pindahkan bekuan ke mangkuk logam dan lepaskan di dalamnya.",
             "Gunakan koridor insisi yang ditetapkan untuk pasien dalam skenario ini.",
             "Pada skenario ini, pertahankan kontrol sementara, lepaskan klem dan evaluasi ulang.",
-            "Cocokkan setiap kasa/klem dengan lokasi yang tercatat. Packing terencana tetap diperhitungkan.",
+            "Cocokkan setiap kasa/klem dengan lokasi yang tercatat. Tamponade kasa terencana tetap diperhitungkan.",
             "Cedera saluran empedu memerlukan penanganan di luar skenario; tinjau identifikasi struktur."
         };
         static readonly string[] adviceEn={

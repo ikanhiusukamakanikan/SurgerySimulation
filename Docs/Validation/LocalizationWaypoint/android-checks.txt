@@ -1,0 +1,1 @@
+PASS: Android runtime assemblies compiled. Waypoint prefab, material, supplied ArrowPointer.png and shader bundle built for Vulkan and OpenGLES3. Shader variants retained and compiled: Vulkan=6, OpenGLES3=6. No APK or physical-headset validation.
