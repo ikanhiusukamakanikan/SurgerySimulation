@@ -1,5 +1,7 @@
 # Lokalisasi UI dan penunjuk alat
 
+Catatan revisi 3 Desember 2026: perilaku overlay penunjuk pada validasi historis di bawah telah diganti dengan depth testing dan pengurutan transparan biasa. Penunjuk sekarang dapat tertutup mesh/UI. Lihat [validasi revisi penunjuk](../WaypointDepth/README.md).
+
 Revisi 1 Desember 2026, Unity 6000.4.6f1. Pengujian menggunakan salinan proyek terisolasi di `Library/DclToolValidation/Project`, pasien dan prefab MainScene asli.
 
 Nama mode Indonesia: **Mode Belajar**, **Studi Kasus**, **Mode Latihan**, dan **Mode Ujian**. Judul halaman, dialog pengingat, tombol kuis, pengaturan audio, petunjuk klinis, materi belajar, soal, status hasil, nama fase, serta nama alat/sasaran yang dikenal pada detail penalti mengikuti pilihan bahasa. Istilah alat pengisap, aplikator klem, penanda transparan dan tamponade kasa digunakan dalam teks Indonesia. Nama anatomi Latin dan satuan pengukuran dipertahankan. Identitas internal dalam laporan tetap stabil.

@@ -9,7 +9,7 @@ namespace Surgery
     {
         public static void Run(CavityBloodLiquid fluid,Action<bool,string> check)
         {
-            int count=fluid.ParticleCount,groups=0;float largest=0;
+            int count=fluid.ParticleCount,groups=0;float largest=0,smallest=float.PositiveInfinity;
             var visited=new bool[count];var queue=new int[count];
             float connection=fluid.ParticleRadius*3.5f;
             for(int start=0;start<count;start++)
@@ -26,10 +26,12 @@ namespace Surgery
                     }
                 }
                 largest=Mathf.Max(largest,amount);
+                smallest=Mathf.Min(smallest,amount);
             }
             check(groups>=24,"blood is scattered into at least 24 separate drops; actual="+groups);
             check(largest<fluid.RemainingAmount*0.18f,"no connected blood patch holds 18% of the liquid; largest="+largest);
-            Debug.Log($"Blood scatter: {groups} separate drops; largest contains {largest/Mathf.Max(fluid.RemainingAmount,0.000001f):P1} of the liquid.");
+            check(largest>=smallest*3,"isolated drops and merged patches have varied sizes rather than equal amounts");
+            Debug.Log($"Blood scatter: {groups} separate drops and merged patches; largest contains {largest/Mathf.Max(fluid.RemainingAmount,0.000001f):P1} of the liquid; largest/smallest={largest/Mathf.Max(smallest,0.000001f):F1}.");
         }
     }
 }

@@ -69,11 +69,20 @@ namespace Surgery
             for(int region=0;region<6;region++)
             {
                 var centres=ScatterDropCentres(region);
+                var weights=new float[centres.Count];float totalWeight=0;
+                for(int drop=0;drop<weights.Length;drop++){weights[drop]=0.35f+Mathf.Pow(Random01(),2)*3.5f;totalWeight+=weights[drop];}
                 for(int i=0;i<initialCount/6;i++)
                 {
-                    var centre=centres[i%centres.Count];
+                    int drop=Mathf.Min(i,centres.Count-1);
+                    if(i>=centres.Count)
+                    {
+                        float pick=Random01()*totalWeight;drop=0;
+                        while(drop<weights.Length-1&&pick>weights[drop]){pick-=weights[drop];drop++;}
+                    }
+                    var centre=centres[drop];
                     float angle=Random01()*Mathf.PI*2,spread=Mathf.Sqrt(Random01());
-                    var point=centre+new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle))*spread*radius*1.3f;
+                    float width=radius*Mathf.Lerp(0.8f,1.8f,Mathf.Clamp01(weights[drop]/3.85f));
+                    var point=centre+new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle)*0.8f)*spread*width;
                     float ground=anatomy.Sample(point.x,point.z,out _);
                     if(Mathf.Abs(ground-centre.y)>radius*3){point=centre;ground=anatomy.Sample(point.x,point.z,out _);}
                     // A shallow drop on the organ, with no stacked layers feeding a single pool.
@@ -104,21 +113,25 @@ namespace Surgery
                 centres.Add(new Vector3(pocket.center.x,anatomy.Sample(pocket.center.x,pocket.center.y,out _),pocket.center.y));
                 return centres;
             }
-            // Farthest-point sampling fills each anatomical region with gaps between drops.
-            // Distances use the organ footprint so a height change cannot hide a crowded patch.
-            int chosen=Mathf.Min(candidates.Count-1,(int)(Random01()*candidates.Count));
-            var distances=new float[candidates.Count];for(int i=0;i<distances.Length;i++)distances[i]=float.PositiveInfinity;
-            float separation=radius*8;
-            while(centres.Count<dropsPerRegion)
+            // Random bare gaps and satellites beside existing drops create a mix of isolated
+            // beads and overlapping lobes. No distance-maximizing pattern or equal drop mass.
+            int wanted=Mathf.Max(4,Mathf.RoundToInt(dropsPerRegion*Mathf.Lerp(0.75f,1.2f,Random01())));
+            for(int drop=0;drop<wanted;drop++)
             {
-                var centre=candidates[chosen];centres.Add(centre);float farthest=0;
-                for(int i=0;i<candidates.Count;i++)
+                var centre=candidates[Mathf.Min(candidates.Count-1,(int)(Random01()*candidates.Count))];
+                if(centres.Count>0&&Random01()<0.45f)
                 {
-                    var offset=candidates[i]-centre;float distance=offset.x*offset.x+offset.z*offset.z;
-                    distances[i]=Mathf.Min(distances[i],distance);
-                    if(distances[i]>farthest){chosen=i;farthest=distances[i];}
+                    var neighbour=centres[Mathf.Min(centres.Count-1,(int)(Random01()*centres.Count))];
+                    float angle=Random01()*Mathf.PI*2,offset=radius*Mathf.Lerp(2,5,Random01());
+                    var target=neighbour+new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle))*offset;
+                    float nearest=float.PositiveInfinity;
+                    foreach(var candidate in candidates)
+                    {
+                        var delta=candidate-target;float distance=delta.x*delta.x+delta.z*delta.z;
+                        if(distance<nearest){centre=candidate;nearest=distance;}
+                    }
                 }
-                if(farthest<separation*separation)break;
+                centres.Add(centre);
             }
             return centres;
         }

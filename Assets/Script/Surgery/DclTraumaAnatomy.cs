@@ -7,7 +7,7 @@ namespace Surgery
     /// <summary>Calibrated local access poses, not unrestricted organ physics. Owns no source anatomy assets.</summary>
     public sealed class DclTraumaAnatomy
     {
-        sealed class MovedOrgan {public Transform transform;public Pose home;public Vector3 homeScale,offset,start,startScale,endScale,end;public Quaternion startRotation,endRotation;public Mesh mesh;}
+        sealed class MovedOrgan {public Transform transform;public Pose home;public Vector3 homeScale,start,startScale,endScale,end;public Quaternion startRotation,endRotation;public Mesh mesh;}
         readonly AbdominalAccessController access;
         readonly DclScenarioProfile profile;
         readonly DclArt art;
@@ -23,6 +23,9 @@ namespace Surgery
         int requested=-1;
         bool pringleExposure;
         bool suspended;
+        const int MotionBoundsSamples=8;
+        const float MotionClearance=0.025f;
+        public bool PringleExposed=>pringleExposure;
         public Transform LeftHand=>leftHand;
         public Transform RightHand=>rightHand;
         public bool AssistantVisible=>assistant&&assistant.gameObject.activeInHierarchy;
@@ -152,20 +155,51 @@ namespace Surgery
             assistant.gameObject.SetActive(region>=0);proxy.SetActive(pringle);
             foreach(var organ in moved)
             {
-                organ.start=organ.transform.localPosition;organ.startRotation=organ.transform.localRotation;organ.endRotation=organ.home.rotation;organ.startScale=organ.transform.localScale;organ.offset=Vector3.zero;organ.endScale=organ.homeScale;
-                if(region<0)continue;
-                if(organ.transform.name=="Stomach")organ.offset=pringle?new Vector3(0.08f,0.015f,-0.035f):new Vector3(-0.055f,0.015f,0);
-                if(pringle&&organ.transform.name=="Lesser omentum")organ.offset=new Vector3(0.04f,0.025f,0.025f);
-                if(pringle&&organ.transform.name=="Duodenum")organ.offset=new Vector3(0.02f,-0.01f,-0.035f);
-                organ.end=organ.home.position+organ.transform.parent.InverseTransformVector(access.Frame.TransformVector(organ.offset));
-                if(pringle&&(organ.transform.name=="Liver"||organ.transform.name=="Gallbladder"))
-                {
-                    var parent=organ.transform.parent;var tilt=Quaternion.AngleAxis(profile.assistantLiverTilt,access.Frame.right);
-                    organ.end=parent.InverseTransformPoint(Pedicle.position+tilt*(parent.TransformPoint(organ.home.position)-Pedicle.position)+access.Frame.TransformVector(profile.assistantLiverOffset));
-                    organ.endRotation=Quaternion.Inverse(parent.rotation)*tilt*parent.rotation*organ.home.rotation;
-                }
+                organ.start=organ.transform.localPosition;organ.startRotation=organ.transform.localRotation;organ.startScale=organ.transform.localScale;organ.endScale=organ.homeScale;
+                var target=region<0?organ.home:AccessPose(organ,pringle);organ.end=target.position;organ.endRotation=target.rotation;
             }
             OmentumFade?.Apply();
+        }
+        Pose AccessPose(MovedOrgan organ,bool pringle)
+        {
+            var offset=Vector3.zero;
+            if(organ.transform.name=="Stomach")offset=pringle?new Vector3(0.08f,0.015f,-0.035f):new Vector3(-0.055f,0.015f,0);
+            if(pringle&&organ.transform.name=="Lesser omentum")offset=new Vector3(0.04f,0.025f,0.025f);
+            if(pringle&&organ.transform.name=="Duodenum")offset=new Vector3(0.02f,-0.01f,-0.035f);
+            var parent=organ.transform.parent;
+            var pose=new Pose(organ.home.position+parent.InverseTransformVector(access.Frame.TransformVector(offset)),organ.home.rotation);
+            if(pringle&&(organ.transform.name=="Liver"||organ.transform.name=="Gallbladder"))
+            {
+                var tilt=Quaternion.AngleAxis(profile.assistantLiverTilt,access.Frame.right);
+                pose.position=parent.InverseTransformPoint(Pedicle.position+tilt*(parent.TransformPoint(organ.home.position)-Pedicle.position)+access.Frame.TransformVector(profile.assistantLiverOffset));
+                pose.rotation=Quaternion.Inverse(parent.rotation)*tilt*parent.rotation*organ.home.rotation;
+            }
+            return pose;
+        }
+        public Bounds PringleMotionBounds
+        {
+            get
+            {
+                var bounds=new Bounds();bool first=true;
+                foreach(var organ in moved)
+                {
+                    if(!organ.transform||!organ.mesh)continue;
+                    var rest=AccessPose(organ,false);var lifted=AccessPose(organ,true);
+                    if(rest.position==lifted.position&&rest.rotation==lifted.rotation)continue;
+                    for(int sample=0;sample<=MotionBoundsSamples;sample++)
+                    {
+                        float t=sample/(float)MotionBoundsSamples;
+                        var matrix=organ.transform.parent.localToWorldMatrix*Matrix4x4.TRS(Vector3.Lerp(rest.position,lifted.position,t),Quaternion.Slerp(rest.rotation,lifted.rotation,t),organ.homeScale);
+                        for(int corner=0;corner<8;corner++)
+                        {
+                            var local=organ.mesh.bounds.center+Vector3.Scale(organ.mesh.bounds.extents,new Vector3((corner&1)==0?-1:1,(corner&2)==0?-1:1,(corner&4)==0?-1:1));
+                            var point=matrix.MultiplyPoint3x4(local);
+                            if(first){bounds=new Bounds(point,Vector3.zero);first=false;}else bounds.Encapsulate(point);
+                        }
+                    }
+                }
+                bounds.Expand(MotionClearance*2);return bounds;
+            }
         }
         public void BeginPacking(){Request(0);OmentumFade.Begin();}
         public void Tick(float dt)

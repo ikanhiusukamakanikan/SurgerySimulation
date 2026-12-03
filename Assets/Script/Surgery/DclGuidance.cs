@@ -51,6 +51,7 @@ namespace Surgery
             {
                 var trauma=scenario.Trauma;
                 if(trauma.Step==DclPringleStep.ResidualEvacuation){if(!scenario.Tools.Suction.IsHeld)target=scenario.Tools.Suction.transform;}
+                else if(trauma.WaitingForApplier)target=trauma.Tool.Tray;
                 else if(trauma.Step==DclPringleStep.Compression&&!trauma.Packing.AnyHeld)target=trauma.Packing.UsesSupply?trauma.Packing.SupplyPoint:trauma.Packing.Pads[trauma.Packing.Pads.Length-1].transform;
                 else if((trauma.Step==DclPringleStep.LoadAndApply||trauma.Step==DclPringleStep.Remove)&&!trauma.Tool.Applier.IsHeld)target=trauma.Tool.Applier.transform;
                 else if(trauma.Tool.Applier.IsHeld&&trauma.Tool.State==DclClampState.Tray)target=trauma.Tool.Clamp.transform;

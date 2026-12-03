@@ -16,6 +16,7 @@ namespace Surgery
             check(marker.arrow.texture&&UnityEditor.AssetDatabase.GetAssetPath(marker.arrow.texture)=="Assets/Assets/ArrowPointer.png","waypoint uses the supplied PNG");
             check(!marker.arrow.raycastTarget&&!marker.arrow.maskable&&!marker.GetComponent<Collider>()&&!marker.GetComponent<GraphicRaycaster>(),"waypoint cannot intercept UI or tool input");
             check(marker.arrow.material.shader.isSupported&&!UnityEditor.ShaderUtil.ShaderHasError(marker.arrow.material.shader),"waypoint shader compiles on the active graphics backend");
+            check(marker.arrow.material.renderQueue==(int)UnityEngine.Rendering.RenderQueue.Transparent&&!marker.GetComponent<Canvas>().overrideSorting&&marker.GetComponent<Canvas>().sortingOrder==0,"waypoint uses normal transparency and canvas sorting");
             scenario.guidance=false;scenario.RefreshPresentation();check(!marker.Visible,"guidance toggle hides the waypoint");scenario.guidance=true;
             scenario.mode=DclMode.Assessment;scenario.RefreshPresentation();check(!marker.Visible,"assessment never shows the waypoint");scenario.mode=DclMode.Training;
             scenario.HandleAction(6);scenario.RefreshPresentation();check(!marker.Visible,"pause hides the waypoint");scenario.HandleAction(6);scenario.RefreshPresentation();
@@ -38,7 +39,7 @@ namespace Surgery
             var blocker=GameObject.CreatePrimitive(PrimitiveType.Cube);blocker.transform.SetParent(host.transform);blocker.layer=30;
             var surface=new Material(Shader.Find("Universal Render Pipeline/Unlit"));surface.color=Color.green;blocker.GetComponent<Renderer>().sharedMaterial=surface;
             var panel=new GameObject("Opaque world UI occluder",typeof(RectTransform),typeof(Canvas),typeof(CanvasRenderer),typeof(RawImage));panel.transform.SetParent(host.transform);panel.layer=30;
-            var canvas=panel.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;canvas.overrideSorting=true;canvas.sortingOrder=32000;canvas.worldCamera=camera;
+            var canvas=panel.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;canvas.overrideSorting=true;canvas.sortingOrder=20;canvas.worldCamera=camera;
             panel.GetComponent<RawImage>().color=Color.magenta;((RectTransform)panel.transform).sizeDelta=Vector2.one;
             var rt=new RenderTexture(512,512,24);var pixels=new Texture2D(512,512,TextureFormat.RGBA32,false);
             try
@@ -58,9 +59,16 @@ namespace Surgery
                         blocker.SetActive((occlusion&1)!=0);panel.SetActive((occlusion&2)!=0);Canvas.ForceUpdateCanvases();camera.Render();
                         RenderTexture.active=rt;pixels.ReadPixels(new Rect(0,0,512,512),0,0);pixels.Apply();
                         Color pixel=pixels.GetPixel(256,256);int yellow=0;foreach(var p in pixels.GetPixels32())if(p.r>180&&p.g>140&&p.b<125)yellow++;
-                        check(pixel.r>.7f&&pixel.g>.55f&&pixel.b<.5f&&yellow>1000,"billboard remains visible at orbit "+angle+" with occlusion "+occlusion+"; center="+pixel+", yellow="+yellow);
-                        if(occlusion==3)File.WriteAllBytes("Library/dcl-waypoint-overlay-"+angle+".png",pixels.EncodeToPNG());
+                        bool visible=pixel.r>.7f&&pixel.g>.55f&&pixel.b<.5f&&yellow>1000;
+                        check(occlusion==0?visible:yellow==0,"billboard obeys mesh/UI occlusion at orbit "+angle+" with occlusion "+occlusion+"; center="+pixel+", yellow="+yellow);
+                        if(occlusion==0||occlusion==3)File.WriteAllBytes("Library/dcl-waypoint-"+(occlusion==0?"visible-":"occluded-")+angle+".png",pixels.EncodeToPNG());
                     }
+                    panel.SetActive(false);blocker.SetActive(true);
+                    blocker.transform.position=camera.transform.position+camera.transform.forward*1.5f;
+                    Canvas.ForceUpdateCanvases();camera.Render();RenderTexture.active=rt;
+                    pixels.ReadPixels(new Rect(0,0,512,512),0,0);pixels.Apply();
+                    var front=pixels.GetPixel(256,256);
+                    check(front.r>.7f&&front.g>.55f&&front.b<.5f,"waypoint stays visible when the mesh is behind it at orbit "+angle);
                 }
                 target.SetActive(false);test.Follow(scenario,target.transform);check(!test.Visible,"inactive target hides the waypoint");
                 target.SetActive(true);test.Follow(scenario,null);check(!test.Visible,"missing target hides the waypoint");

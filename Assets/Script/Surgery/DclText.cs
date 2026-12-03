@@ -61,6 +61,8 @@ namespace Surgery
             {"pack_position",("Kasa belum efektif. Tambah tumpang tindih dan pastikan kasa menyentuh zona target.","The pad is not effective yet. Increase its overlap and make contact with the target zone.")},
             {"pack_effective",("Tamponade kasa efektif. Kasa terkunci pada tempatnya.","Packing is effective. The pad is locked in place.")},
             {"assistant_access",("Asisten membantu paparan organ. Tunggu ruang akses siap.","The assistant is exposing the organs. Wait for prepared access.")},
+            {"clear_applier",("Jauhkan aplikator klem dari organ atau letakkan kembali di baki. Asisten menunggu sampai jalur gerakan bebas.","Move the applier away from the organs or return it to the tray. The assistant will wait until the movement path is clear.")},
+            {"organ_restore",("Asisten mengembalikan organ ke posisi semula. Jauhkan aplikator klem dari jalur gerakan.","The assistant is returning the organ to its original position. Keep the applier clear of its movement path.")},
             {"pringle_apply",("Sentuhkan aplikator klem ke klem agar menempel, lalu sentuhkan bagian klem ke penanda transparan pada pedikel. Sentuhan ringan pada tepi penanda transparan langsung memasang klem.","Touch the applier to the clamp, then touch any part of the clamp to the pedicle ghost. Even a light edge contact automatically seats the clamp.")},
             {"pringle_observe",("Amati aliran darah baru yang berkurang setelah oklusi. Darah lama tetap berada di lapangan.","Observe reduced new bleeding after occlusion. Existing blood remains in the field.")},
             {"pringle_compress",("Tempatkan kasa kompresi di zona perihepatik yang disiapkan. Kasa mendukung kompresi dari luar cedera.","Place the compression pad in the prepared perihepatic region to support external compression of the injury.")},
@@ -85,7 +87,7 @@ namespace Surgery
             {"score3",("Skor tamponade kasa","Packing score")},{"score4",("Skor Pringle","Pringle score")},{"task_time",("Waktu aktif","Active time")},{"occlusion",("Durasi oklusi simulasi","Simulated occlusion")},
             {"control_state",("Kontrol","Control")},{"inflow_restricted",("Aliran masuk tertekan","Inflow restricted")},{"packing_control",("Tamponade kasa sementara","Temporary packing")},{"inflow_active",("Aliran masuk aktif","Inflow active")},
             {"hint2pack",("Periksa kuadran yang belum memiliki cakupan dan jumlah kasa efektif.","Review quadrants missing effective pad coverage and count.")},
-            {"hint2pringle",("Ikuti urutan: klem, amati respons, kasa kompresi, pelepasan, evaluasi ulang, lalu sedot 50% sisa darah.","Follow the sequence: clamp, observe, compression packing, release, reassess, then suction 50% of the remaining blood.")}
+            {"hint2pringle",("Ikuti urutan: klem, jauhkan aplikator klem agar organ kembali, amati respons, kasa kompresi, pelepasan, lalu langsung sedot 50% sisa darah.","Follow the sequence: clamp, clear the applier for organ return, observe, compression packing, release, then suction 50% of the remaining blood.")}
         };
         public static string Get(string key,DclLanguage language)
         {return words.TryGetValue(key,out var value)?language==DclLanguage.Indonesian?value.id:value.en:key;}

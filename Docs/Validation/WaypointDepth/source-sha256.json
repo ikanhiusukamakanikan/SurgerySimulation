@@ -1,0 +1,22 @@
+[
+  {
+    "path": "Assets/Script/Surgery/DclToolWaypoint.shader",
+    "sha256": "2d69565010e24e3f2875bb55e82fe22e73145be697969840c63a84f7301258d0",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Resources/Dcl/Tool Waypoint.mat",
+    "sha256": "6f7227aca117d74c18f14fc8b0fb5deaaaefef774eadd585862d42c30a3d6e39",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Resources/Dcl/Tool Waypoint.prefab",
+    "sha256": "f2b83b2d86f816034a5829cd5fc015b9b60182cd5d0e01dde5a0087c8e9c998a",
+    "matchesTestedCopy": true
+  },
+  {
+    "path": "Assets/Script/Surgery/Tests/DclWaypointPlayChecks.cs",
+    "sha256": "0133c4f1e6dd8e31207b3675dfa87cec15fa55b5809eae056a13ec7f4375ad33",
+    "matchesTestedCopy": true
+  }
+]

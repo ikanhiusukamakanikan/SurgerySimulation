@@ -1,0 +1,12 @@
+﻿{
+    "Assets/Script/Surgery/CavityBloodLiquid.cs":  "ab6273ba3db4eebe727c591f55b91ca9d279d5a30c128fd87eb27a9b3f22d4a7",
+    "Assets/Script/Surgery/DclScenarioProfile.cs":  "1b2e2a653e0d1755145b382e83dd7713b7d722c09a8df3aabf04b7b863279f26",
+    "Assets/Script/Surgery/DclHemorrhageProcedure.cs":  "28fb600d458e4cf807942470f1bfd6bcef7f76f73c900a5b0d33de431474ea8b",
+    "Assets/Script/Surgery/DclPringleTool.cs":  "31614b6463ad87c5f4c0bc970c79b0201c5030ce39673c981624b5e53b918f91",
+    "Assets/Script/Surgery/DclTraumaAnatomy.cs":  "2cd62011323e1fa7fd311df92f7906d54a570f1b8c9e1364d4a01df59490e719",
+    "Assets/Script/Surgery/DclText.cs":  "59766735a517fedcf81d89b1d05360ca1c73ab0bdfb1bbcf133500d7108b618a",
+    "Assets/Script/Surgery/DclGuidance.cs":  "7af060670820a1d53b6e2cce759a3d9d8af112c11710c3f559cad411286b6df7",
+    "Assets/Script/Surgery/Tests/CavityBloodScatterChecks.cs":  "fd2004b84c6138a9339df232c8c415b5fbecc947d99bd7448989268e7faff68a",
+    "Assets/Script/Surgery/Tests/DclTraumaPlayChecks.cs":  "ac3fc99620cd82781c1ac8fb8145bfc75a4db93bd9e0943f30f00fb419f35fd1",
+    "Assets/Script/Surgery/Tests/DclUiPlayChecks.cs":  "c63fc32b920a6b3ccfbf0f86cd65960119b445f4ef0e19deb47f268f00350ebd"
+}

@@ -8,13 +8,13 @@ Shader "Surgery/Tool Waypoint Billboard"
     }
     SubShader
     {
-        Tags {"RenderPipeline"="UniversalPipeline" "Queue"="Overlay+1000" "RenderType"="Transparent" "IgnoreProjector"="True" "PreviewType"="Plane"}
+        Tags {"RenderPipeline"="UniversalPipeline" "Queue"="Transparent" "RenderType"="Transparent" "IgnoreProjector"="True" "PreviewType"="Plane"}
         Pass
         {
-            Name "Waypoint Overlay"
+            Name "Waypoint"
             Blend SrcAlpha OneMinusSrcAlpha
             ZWrite Off
-            ZTest Always
+            ZTest LEqual
             Cull Off
             HLSLPROGRAM
             #pragma vertex Vert

@@ -36,7 +36,7 @@ namespace Surgery
         void CheckClinicalCopy(DclProcedureUi ui)
         {
             var language=scenario.language;
-            string[] objectives={"cut","clear_blade","deep","retract","clean","pack_objective","pringle_apply","pringle_observe","pringle_compress","pringle_remove","pringle_recheck","pringle_suction","restore_packing","temporary_control"};
+            string[] objectives={"cut","clear_blade","clear_applier","organ_restore","deep","retract","clean","pack_objective","pringle_apply","pringle_observe","pringle_compress","pringle_remove","pringle_suction","temporary_control"};
             string[] statuses={"idle","air","fluid","blocked","pack_ready","pack_path","pack_blocked","pack_position","pack_effective","assistant_access","clamp_load","clamp_loaded","clamp_coupling","clamp_position","clamp_returned","clamp_closed","clamp_early","bleed_reduced","bleed_rebound","recheck_flow","residual_suction","hint1","hint2cut","hint2clean","hint2pack","hint2pringle"};
             for(int l=0;l<2;l++)
             {

@@ -53,7 +53,7 @@ namespace Surgery
         [Header("Particle blood simulation")]
         [Tooltip("Initial simulation particles distributed over the abdominal anatomy. Reinitialize after changing.")]
         [Range(384,3072)] public int bloodParticleCount=768;
-        [Tooltip("Separate drops spread across each of the six anatomical regions. Reinitialize after changing.")]
+        [Tooltip("Approximate drops per anatomical region. Uneven spacing, satellite drops and varied amounts create isolated beads and merged patches. Reinitialize after changing.")]
         [Range(4,32)] public int bloodDropsPerRegion=16;
         [Tooltip("Radius of a fluid particle in metres. Neighbours interact through density relaxation and cohesion.")]
         [Range(0.002f,0.005f)] public float bloodParticleRadius=0.0025f;

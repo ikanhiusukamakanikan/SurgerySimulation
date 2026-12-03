@@ -57,6 +57,16 @@ namespace Surgery
         public string Feedback {get;private set;}="clamp_load";
         public string LastObstruction {get;private set;}
         public bool AnyHeld=>Applier.IsHeld||Clamp.IsHeld;
+        public bool ClearOfOrganMotion
+        {
+            get
+            {
+                var path=anatomy.PringleMotionBounds;
+                foreach(var collider in applierColliders)
+                    if(collider&&collider.enabled&&collider.gameObject.activeInHierarchy&&path.Intersects(collider.bounds))return false;
+                return true;
+            }
+        }
         public Pose ReturnPose=>new Pose(returnGhost.transform.position,returnGhost.transform.rotation);
         public Pose Candidate
         {
@@ -167,6 +177,7 @@ namespace Surgery
         public bool SetActuator(bool pressed)
         {
             if(owner.Paused||owner.Stopped||owner.Phase!=DclPhase.Pringle||!anatomy.ReadyForPlacement)return false;
+            if(JawClosed&&!anatomy.PringleExposed)return false;
             if(pressed&&!Applier.IsHeld)return false;
             awaitingActuation=false;
             if(pressed==squeeze&&(!pressed||State==DclClampState.MountedOpen||State==DclClampState.RecapturedOpen))return true;
@@ -207,6 +218,7 @@ namespace Surgery
                 if(!explicitActuation&&!recaptureLeftGhost)return false;
             }
             if(State!=DclClampState.MountedOpen&&State!=DclClampState.RecapturedOpen)return false;
+            if(!anatomy.PringleExposed)return false;
             var ghostPose=new Pose(ghost.transform.position,ghost.transform.rotation);
             if(!TouchesVesselGhost())return false;
             PositionErrorMm=Vector3.Distance(Candidate.position,ghostPose.position)*1000;AngleError=Quaternion.Angle(Candidate.rotation,ghostPose.rotation);Quality=1;
@@ -227,7 +239,7 @@ namespace Surgery
             if(equipment)closureTarget=0;
             else{upper.localPosition=new Vector3(closedUpper.x,0.006f,closedUpper.z);lower.localPosition=new Vector3(closedLower.x,-0.006f,closedLower.z);}
         }
-        bool CanAttach=>!owner.Paused&&!owner.Stopped&&!returnClearanceRequired&&(!equipment||Applier.IsHeld)&&owner.Phase==DclPhase.Pringle&&Applier.gameObject.activeInHierarchy&&Clamp.gameObject.activeInHierarchy&&(State==DclClampState.Tray||State==DclClampState.ClosedOnPedicle&&withdrawn);
+        bool CanAttach=>!owner.Paused&&!owner.Stopped&&!returnClearanceRequired&&anatomy.ReadyForPlacement&&(!equipment||Applier.IsHeld)&&owner.Phase==DclPhase.Pringle&&Applier.gameObject.activeInHierarchy&&Clamp.gameObject.activeInHierarchy&&(State==DclClampState.Tray||State==DclClampState.ClosedOnPedicle&&withdrawn&&anatomy.PringleExposed);
         void OnClampContact(Collider other)
         {
             if(contactArmed&&CanAttach&&other&&other.transform.IsChildOf(Applier.transform))MountClamp(true);
