@@ -51,7 +51,7 @@ namespace Surgery
                 {
                     if (owner.Phase == DclPhase.Debrief && owner.Recorder.Report.complete)
                         DclAudio.Play(library.procedureComplete);
-                    else if (phase == DclPhase.Incision || phase == DclPhase.Evacuation || phase == DclPhase.Packing)
+                    else if (phase == DclPhase.Incision || owner.mode == DclMode.Training && (phase == DclPhase.Evacuation || phase == DclPhase.Packing))
                         DclAudio.Play(library.phaseComplete);
                 }
                 phase = owner.Phase;

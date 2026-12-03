@@ -6,7 +6,8 @@ namespace Surgery
     public sealed class DclScenarioProfile : ScriptableObject
     {
         public string rubricVersion="prototype-1";
-        [Header("Safety incidents (separate from task scores)")]
+        public string assessmentRubricVersion="prototype-3-free-assessment";
+        [Header("Safety incidents and assessment score deductions")]
         public DclPenaltyProfile penaltyProfile;
         [Header("Incision measures in metres; prototype values")]
         [Tooltip("Scored incision length in metres: 0.20 = 20 cm. Set 0 to use the full landmark-to-landmark span. Configure before starting Play.")]
@@ -91,6 +92,7 @@ namespace Surgery
         [Header("Optional replacement art (metres, visual prefabs only)")]
         public GameObject suctionVisualPrefab,clotVisualPrefab,assistantHandVisualPrefab,retractorVisualPrefab;
         public Material assistantGloveMaterial;
+        [Range(0,1)] public float assistantHandOpacity=0.5f;
         public Material suctionHoseMaterial;
         public Vector3 suctionPortsLocal=new Vector3(0,0,0.17f);
         [Header("Quest display preference, requested only when supported")]

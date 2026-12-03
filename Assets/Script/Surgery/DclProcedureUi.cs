@@ -29,6 +29,7 @@ namespace Surgery
         public TMP_Text clinicalTitle,clinicalObjective,clinicalMetrics,clinicalStatus;
         public GameObject clinicalGuidance;
         public DclUiAction[] practiceControls;
+        public DclUiAction finishProcedure;
         public TMP_Text resultScore,resultState,timeValue,timeFeedback,safetyValue,safetyFeedback;
         public GameObject[] resultPages,topRows;
         public DclUiAction[] resultTabs;
@@ -210,6 +211,11 @@ namespace Surgery
                 {
                     clinicalTitle.text=DclText.Get(Scenario.mode==DclMode.Training?"practice":"assessment",Language)+(Scenario.mode==DclMode.Training?L(" · Panduan aktif"," · Guided procedure"):L(" · Tanpa petunjuk"," · Unguided procedure"));
                     bool guided=Scenario.mode==DclMode.Training;clinicalGuidance.SetActive(guided);clinicalObjective.text=guided?Scenario.Objective:"";clinicalMetrics.text=guided?Scenario.Measures:Clock(Scenario.PlayerSeconds);clinicalStatus.text=Scenario.Status;foreach(var c in practiceControls)c.gameObject.SetActive(guided);
+                    if(finishProcedure)
+                    {
+                        finishProcedure.gameObject.SetActive(!guided);
+                        finishProcedure.SetInteractable(Scenario.FreeAssessment&&Scenario.ClinicalActive);
+                    }
                 }
                 if(stopWarning.activeSelf)stopText.text=Scenario.Objective;
                 if(Screen==DclUiScreen.Results)RefreshResults();
@@ -225,8 +231,8 @@ namespace Surgery
         void RefreshResults()
         {
             var r=Scenario.Recorder.Report;for(int i=0;i<resultPages.Length;i++){resultPages[i].SetActive(i==ResultTab);resultTabs[i].SetBaseColor(i==ResultTab?selectedColor:normalColor);}
-            resultScore.text=r.complete?r.combinedScore.ToString("0"):"—";resultState.text=r.complete?L("Selesai","Completed"):L("Dihentikan","Stopped");
-            timeValue.text=Clock(Scenario.PlayerSeconds);timeFeedback.text=!r.complete?L("Berhenti sebelum selesai","Stopped before completion"):Scenario.PlayerSeconds<=withinTargetSeconds?L("Dalam target waktu prototipe","Within prototype time target"):Scenario.PlayerSeconds<=reviewTargetSeconds?L("Alur kerja dapat lebih efisien","Workflow could be more efficient"):L("Tinjau kembali urutan prosedur","Review the procedure sequence");
+            resultScore.text=r.complete?r.combinedScore.ToString("0"):"—";resultState.text=r.complete?(r.submitted&&!r.allStepsComplete?L("Dikirim","Submitted"):L("Selesai","Completed")):L("Dihentikan","Stopped");
+            timeValue.text=Clock(Scenario.PlayerSeconds);timeFeedback.text=r.submitted&&!r.allStepsComplete?L("Tinjau langkah yang belum terlaksana","Review the missing procedure steps"):!r.complete?L("Berhenti sebelum selesai","Stopped before completion"):Scenario.PlayerSeconds<=withinTargetSeconds?L("Dalam target waktu prototipe","Within prototype time target"):Scenario.PlayerSeconds<=reviewTargetSeconds?L("Alur kerja dapat lebih efisien","Workflow could be more efficient"):L("Tinjau kembali urutan prosedur","Review the procedure sequence");
             safetyValue.text=r.safetyIndex<0?"N/A":r.safetyIndex+"/100";safetyFeedback.text=r.penaltyTotal+L(" poin penalti · ukuran prototipe"," penalty points · prototype measure");DclPenaltyChart.Refresh(Scenario,topRows,topFills,topNames,topValues);penaltyEmpty.gameObject.SetActive(Scenario.Penalties.Tracker.Aggregates.Count==0);
             if(ResultTab==1)RefreshAnalysis();if(ResultTab==2)recommendationText.text=DclPenaltyChart.Recommendations(Scenario);if(ResultTab==3)additionalText.text=AdditionalData();
         }
@@ -244,10 +250,34 @@ namespace Surgery
         }
         string AdditionalData()
         {
-            var r=Scenario.Recorder.Report;var s=new StringBuilder();string[] names={L("1 · Insisi","1 · Incision"),L("2 · Evakuasi","2 · Evacuation"),L("3 · Tamponade kasa","3 · Packing"),"4 · Pringle"};
+            var r=Scenario.Recorder.Report;if(r.submitted)return AssessmentData(r);var s=new StringBuilder();string[] names={L("1 · Insisi","1 · Incision"),L("2 · Evakuasi","2 · Evacuation"),L("3 · Tamponade kasa","3 · Packing"),"4 · Pringle"};
             for(int p=0;p<4;p++){int total=0,count=0;string phase=p==0?"Incision":p==1?"Evacuation":p==2?"Packing":"Pringle";foreach(var i in Scenario.Penalties.Tracker.Incidents)if(i.phase==phase){total+=i.points;count++;}s.AppendLine(names[p]+"  "+Clock(r.phaseActiveSeconds[p])+" · "+count+L(" kejadian / "," events / ")+total+"p");}
+            if(r.stopped){s.AppendLine();s.AppendLine(Scenario.StopExplanation);}
             s.AppendLine();s.AppendLine(L("Bantuan akses: ","Assisted access: ")+Clock(r.assistedAccessSeconds)+L(" · Jeda: "," · Paused: ")+Clock(r.pauseSeconds));s.AppendLine(L("Durasi prosedur termasuk jeda: ","Procedure duration including pauses: ")+Clock(r.procedureWallSeconds));s.AppendLine(L("Akurasi insisi: ","Incision: ")+r.incisionScore.ToString("0.0")+"/100 · "+r.deviationMm.ToString("0.0")+" mm · "+r.coverage.ToString("P0"));s.AppendLine(L("Skor evakuasi / tamponade kasa / Pringle: ","Evacuation / packing / Pringle scores: ")+r.evacuationScore.ToString("0")+" / "+r.packingScore.ToString("0")+" / "+r.pringleScore.ToString("0"));
             s.AppendLine(L("Oklusi kumulatif: ","Cumulative occlusion: ")+r.occlusionSeconds.ToString("0.0")+"s · "+r.clampErrorMm.ToString("0.0")+" mm / "+r.clampAngleDegrees.ToString("0.0")+"°");s.AppendLine(L("Cairan ditambah / dihisap: ","Liquid added / aspirated: ")+r.bloodAdded.ToString("0.00")+" / "+(r.bloodRemoved-r.autoClearedBlood).ToString("0.00")+L(" unit simulasi (bukan mL)"," simulation units (not mL)"));s.AppendLine(L("Bantuan diminta: ","Requested hints: ")+r.hints+" · "+DclText.Get(r.mode==nameof(DclMode.Training)?"practice":"assessment",Language));int active=0,unavailable=0;foreach(var c in Scenario.Penalties.Coverage){if(c.status=="active")active++;else unavailable++;}s.AppendLine(L("Kategori dinilai: ","Assessed categories: ")+active+L(" · Belum dinilai/nonaktif: "," · Unassessed/disabled: ")+unavailable);s.Append(L("Gaya jaringan dan fisiologi belum diukur.","Tissue forces and physiology are not measured."));return s.ToString();
+        }
+        string AssessmentData(DclSessionReport r)
+        {
+            var s=new StringBuilder();
+            s.AppendLine(L("Insisi: ","Incision: ")+r.incisionScore.ToString("0")+L(" | Evakuasi: "," | Evacuation: ")+r.evacuationScore.ToString("0"));
+            s.AppendLine(L("Packing: ","Packing: ")+r.packingScore.ToString("0")+" | Pringle: "+r.pringleScore.ToString("0"));
+            s.AppendLine(L("Waktu aktif: ","Active time: ")+Clock(r.playerActiveSeconds));
+            s.AppendLine(L("Skor dasar: ","Base score: ")+r.rawScore.ToString("0.0")+"/100");
+            s.AppendLine(L("Pengurangan urutan: ","Sequence deduction: ")+r.orderScoreDeduction.ToString("0")+L(" | Posisi: "," | Placement: ")+r.placementScoreDeduction.ToString("0"));
+            s.AppendLine(L("Skor akhir: ","Final score: ")+r.combinedScore.ToString("0.0")+"/100");
+            s.AppendLine(r.allStepsComplete?L("Seluruh langkah terlaksana.","All steps performed."):L("Langkah belum lengkap:","Missing steps:"));
+            foreach(var step in r.missingSteps)
+            {
+                string name=step=="evacuation"?L("Evakuasi darah dan bekuan","Blood and clot evacuation"):
+                    step=="packing"?L("Packing empat kuadran","Four-quadrant packing"):
+                    step=="pringle_apply"?L("Pemasangan klem efektif","Effective clamp application"):
+                    step=="pringle_observe"?L("Observasi respons klem","Clamp response observation"):
+                    step=="pringle_compress"?L("Kompresi sumber perdarahan","Bleeding-source compression"):
+                    step=="pringle_remove"?L("Pelepasan dan pengembalian klem","Clamp release and return"):
+                    L("Evakuasi darah sisa","Residual blood evacuation");
+                s.AppendLine("- "+name);
+            }
+            return s.ToString();
         }
         public static string Clock(float seconds){int n=Mathf.Max(0,Mathf.FloorToInt(seconds));return (n/60).ToString("00")+":"+(n%60).ToString("00");}
         public void Suspend(){canvas.enabled=false;GetComponent<DclUiInput>().enabled=false;}

@@ -1,0 +1,11 @@
+﻿set,name,objects,materials,maps,resolution,source_bump,requires_mesh
+Liver,Hati,Liver,Organ; Ligament,7,2048x2048,False,Liver/Liver_BakeUV.fbx
+Spleen,Limpa,Spleen,Organ,7,2048x2048,False,Spleen/Spleen_BakeUV.fbx
+Kidneys,Ginjal,Kidney.l; Kidney.r,Organ,7,2048x2048,False,Kidneys/Kidneys_BakeUV.fbx
+Stomach,Lambung,Stomach,Intestine,7,2048x2048,False,Stomach/Stomach_BakeUV.fbx
+SmallIntestine,Usus halus,Jejunum; Duodenum,Intestine,7,2048x2048,False,SmallIntestine/SmallIntestine_BakeUV.fbx
+LargeIntestine,Usus besar,Ascending colon; Transverse colon; Descending colon; Sigmoid colon,Intestine,7,2048x2048,False,LargeIntestine/LargeIntestine_BakeUV.fbx
+Omentum,Omentum,Greater omentum; Lesser omentum,Peritoneum,8,2048x2048,True,Omentum/Omentum_BakeUV.fbx
+AbdominalSkin,Kulit perut,Epigastric region.l; Epigastric region.r; Umbilical region.l; Umbilical region.r; Hypogastric region.l; Hypogastric region.r,Skin-7; Skin-in; Skin-2; Skin-1,7,2048x2048,False,AbdominalSkin/AbdominalSkin_BakeUV.fbx
+Gallbladder,Kantung empedu,Gallbladder,Gallbladder,7,2048x2048,False,Gallbladder/Gallbladder_BakeUV.fbx
+Pancreas,Pankreas,Pancreas,Gland,7,2048x2048,False,Pancreas/Pancreas_BakeUV.fbx

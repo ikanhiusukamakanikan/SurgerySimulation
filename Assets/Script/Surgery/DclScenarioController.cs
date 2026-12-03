@@ -26,6 +26,8 @@ namespace Surgery
         public DclHemorrhageProcedure Trauma {get;private set;}
         public DclPenaltyMonitor Penalties {get;private set;}
         public DclInjurySystem Injuries {get;private set;}
+        public DclAssessmentProcedure Assessment {get;private set;}
+        public bool FreeAssessment=>mode==DclMode.Assessment&&Assessment!=null&&Assessment.Opened&&Phase!=DclPhase.Briefing&&Phase!=DclPhase.Debrief;
         public bool Stopped {get;private set;}
         public string StopReason {get;private set;}
         public string StopTarget {get;private set;}
@@ -99,7 +101,7 @@ namespace Surgery
             previousAllow=cuttingSystem.allowCutting;previousExclusive=cuttingSystem.exclusiveTarget;previousTargetFilter=cuttingSystem.targetFilter;oldGrowth=cuttingSystem.maximumGrowthFactor;
             ownsSettings=true;
             cuttingSystem.allowCutting=false;cuttingSystem.maximumGrowthFactor=Mathf.Max(6,oldGrowth);
-            art=new DclArt(profile.assistantGloveMaterial);root=new GameObject("DCL Session");root.transform.SetParent(cuttingSystem.humanModel,true);
+            art=new DclArt(profile.assistantGloveMaterial,profile.assistantHandOpacity);root=new GameObject("DCL Session");root.transform.SetParent(cuttingSystem.humanModel,true);
             Access=new AbdominalAccessController(art,profile);Access.Build(cuttingSystem.humanModel,cuttingSystem,root.transform);
             cuttingSystem.exclusiveTarget=Access.Skin;
             Evaluator=new MidlineIncisionEvaluator(profile,Access.Reference);Access.Skin.CutCommitted+=OnCut;
@@ -115,6 +117,7 @@ namespace Surgery
             penaltySettings=profile.penaltyProfile?profile.penaltyProfile:Resources.Load<DclPenaltyProfile>("Dcl/Default Penalties");
             if(!penaltySettings){penaltySettings=ScriptableObject.CreateInstance<DclPenaltyProfile>();ownsPenaltySettings=true;}
             Penalties=new DclPenaltyMonitor(this,penaltySettings);Injuries=new DclInjurySystem(this,art,penaltySettings);
+            if(Trauma!=null)Assessment=new DclAssessmentProcedure(this);
             cuttingSystem.targetFilter=AllowedTissue;
             visualGuidance=new DclGuidance(this,art);ui=FindAnyObjectByType<DclProcedureUi>(FindObjectsInactive.Include);
             if(!ui)throw new InvalidOperationException("Place the authored Assets/UI/Dcl/Prefabs/DCL UI.prefab in the scene.");
@@ -150,7 +153,7 @@ namespace Surgery
             restartPending=false;cuttingSystem.allowCutting=false;cuttingSystem.ResetSession();cuttingSystem.exclusiveTarget=Access.Skin;
             Stopped=false;StopReason=StopTarget=null;Penalties?.Reset();Injuries?.Reset();Trauma?.Reset();Access.ReapplyMask();Access.SetExposureWidth(profile.openingHalfWidth);Access.SetOpening(0);Evaluator.Reset();Reservoir.Reset();Tools.Reset();DclArt.ResetBody(scalpel.transform,scalpelHome);
             IncisionSeconds=EvacuationSeconds=AspirationSeconds=openingTime=completionTime=pauseSeconds=liquidVisualTime=0;procedureStart=procedureEnd=-1;hintLevel=0;hintKey=null;hintUntil=0;manualPause=false;Phase=DclPhase.Briefing;
-            BeginRecording();Recorder.Log(Phase,"attempt_started");
+            Assessment?.Reset();RefreshAssistantVisibility();BeginRecording();Recorder.Log(Phase,"attempt_started");
             ui?.ResetReview();ui?.Refresh();
         }
         void BeginRecording()
@@ -174,8 +177,9 @@ namespace Surgery
             float dt=Time.unscaledDeltaTime;
             if(Paused&&!Stopped&&Phase!=DclPhase.Briefing&&Phase!=DclPhase.Debrief)pauseSeconds+=dt;
             if(dt>0.25f){if(Phase==DclPhase.Evacuation||Phase==DclPhase.Packing||Phase==DclPhase.Pringle)Recorder.Log(Phase,"system_stall","",dt.ToString("0.000"));dt=0;}
-            if(Paused||restartPending||Stopped)dt=0;
+            if(Paused||restartPending||Stopped||Phase==DclPhase.Briefing||Phase==DclPhase.Debrief)dt=0;
             if(mode==DclMode.Assessment)guidance=openingLabels=openingDemonstration=false;
+            if(FreeAssessment&&dt>0)Phase=Assessment.ActivePhase;
             if(Phase==DclPhase.Incision)IncisionSeconds+=dt;
             bool operative=Phase==DclPhase.Evacuation||Phase==DclPhase.Packing||Phase==DclPhase.Pringle;
             cuttingSystem.exclusiveTarget=operative?null:Access.Skin;
@@ -192,10 +196,10 @@ namespace Surgery
                 if(bladeClear)
                 {
                     openingTime+=dt;float duration=openingDemonstration?profile.openingSeconds:0.65f;Access.SetOpening(Mathf.SmoothStep(0,1,openingTime/Mathf.Max(0.1f,duration)));
-                    if(openingTime>=duration){Access.SetOpening(1);Phase=DclPhase.Evacuation;Reservoir.SetVisible(true);Tools.ShowClots(true);Recorder.Log(Phase,"phase_started");}
+                    if(openingTime>=duration){Access.SetOpening(1);Phase=DclPhase.Evacuation;Reservoir.SetVisible(true);Tools.ShowClots(true);if(mode==DclMode.Assessment)Assessment?.Open();Recorder.Log(Phase,"phase_started");}
                 }
             }
-            bool evacuating=Phase==DclPhase.Evacuation&&dt>0&&!restartPending;
+            bool evacuating=(Phase==DclPhase.Evacuation||FreeAssessment&&!Recorder.Report.evacuationComplete)&&dt>0&&!restartPending;
             bool active=(Phase==DclPhase.Evacuation||Phase==DclPhase.Packing||Phase==DclPhase.Pringle)&&dt>0&&!restartPending;
             float removed=Tools.Tick(active,dt,profile,toolLogger);
             Trauma?.Tick(dt);
@@ -203,20 +207,20 @@ namespace Surgery
             Injuries.Tick(operative?dt:0);Penalties.Tick(dt);
             if(evacuating&&!Stopped)
             {
-                EvacuationSeconds+=dt;if(removed>0)AspirationSeconds+=dt;
+                if(Phase==DclPhase.Evacuation)EvacuationSeconds+=dt;if(removed>0)AspirationSeconds+=dt;
                 if(Tools.State==SuctionState.Obstructed){protectedSeconds+=dt;if(protectedSeconds>1){Recorder.Log(Phase,"tip_obstructed");protectedSeconds=0;}}else protectedSeconds=0;
                 bool complete=profile.DrainageTargetMet(Reservoir.RemainingFraction)&&(!profile.requireEvacuationVisibility||Reservoir.MinimumVisibility>=profile.requiredVisibility)&&Tools.DisposedCount==4&&(Trauma!=null||!AnyToolHeld&&!cuttingSystem.HasPendingWork);
                 completionTime=complete?completionTime+dt:0;
-                if(completionTime>=profile.completionHold)CompleteEvacuation();
+                if(completionTime>=profile.completionHold&&!Recorder.Report.evacuationComplete)CompleteEvacuation();
             }
-            if(Trauma!=null&&dt>0)
+            if(Trauma!=null&&dt>0&&!FreeAssessment)
             {
                 if(Phase==DclPhase.Packing&&Trauma.Packing.Complete)
                 {Trauma.CapturePacking(Recorder.Report);Phase=DclPhase.Pringle;Trauma.BeginPringle();SaveReport();}
                 if(Phase==DclPhase.Pringle&&Trauma.Complete)
                 {Trauma.CaptureCompletion(Recorder.Report);FinishProcedure();Recorder.Report.complete=true;Recorder.Report.combinedScore=(Recorder.Report.incisionScore+Recorder.Report.evacuationScore+Recorder.Report.packingScore+Recorder.Report.pringleScore)*0.25f;Recorder.Log(Phase,"segment_complete");SaveReport();}
             }
-            Access.UpdateMask();
+            RefreshAssistantVisibility();Access.UpdateMask();
             liquidVisualTime+=(active||Phase==DclPhase.Incision||Phase==DclPhase.AssistedOpening)?dt:0;
             if(Time.unscaledTime>=nextVisualUpdate){Reservoir.Tick(liquidVisualTime);liquidVisualTime=0;visualGuidance.Tick();nextVisualUpdate=Time.unscaledTime+1f/30;}
             ui.Tick();
@@ -274,12 +278,27 @@ namespace Surgery
         {
             var r=Recorder.Report;r.evacuationComplete=true;r.evacuationSeconds=EvacuationSeconds;r.aspirationSeconds=AspirationSeconds;r.removedFraction=1-Reservoir.RemainingFraction;r.disposedClots=Tools.DisposedCount;
             r.evacuationScore=profile.TimeScore(EvacuationSeconds);
-            if(Trauma!=null){Phase=DclPhase.Packing;Trauma.BeginPacking();Recorder.Log(Phase,"evacuation_complete");}
+            if(FreeAssessment){Recorder.Log(Phase,"evacuation_complete");}
+            else if(Trauma!=null){Phase=DclPhase.Packing;Trauma.BeginPacking();Recorder.Log(Phase,"evacuation_complete");}
             else{FinishProcedure();r.complete=true;r.combinedScore=(r.incisionScore+r.evacuationScore)*0.5f;Recorder.Log(Phase,"segment_complete");}SaveReport();
         }
         public void SaveReport()
-        {try{if(Ready&&Access.Frame){CaptureIncision();var r=Recorder.Report;if(!r.evacuationComplete){r.evacuationSeconds=EvacuationSeconds;r.aspirationSeconds=AspirationSeconds;r.removedFraction=1-Reservoir.RemainingFraction;r.disposedClots=Tools.DisposedCount;}Trauma?.Capture(r);Penalties?.Capture(r);r.phaseActiveSeconds=new[]{IncisionSeconds,EvacuationSeconds,Trauma?.PackingSeconds??0,Trauma?.PringleSeconds??0};r.playerActiveSeconds=PlayerSeconds;r.assistedAccessSeconds=openingTime+(Trauma?.AccessSeconds??0);r.pauseSeconds=pauseSeconds;r.procedureWallSeconds=procedureStart<0?0:(procedureEnd>=0?procedureEnd:Time.realtimeSinceStartup)-procedureStart;}LastReportPath=Recorder.Save();}catch(Exception e){Debug.LogWarning("DCL could not save session report: "+e.Message,this);}}
-        public void RefreshPresentation(){if(!Ready)return;Reservoir.Tick(0);visualGuidance.Tick();ui.Refresh();}
+        {try{if(Ready&&Access.Frame){CaptureIncision();var r=Recorder.Report;if(!r.evacuationComplete){r.evacuationSeconds=EvacuationSeconds;r.aspirationSeconds=AspirationSeconds;r.removedFraction=1-Reservoir.RemainingFraction;r.disposedClots=Tools.DisposedCount;}Trauma?.Capture(r);Penalties?.Capture(r);Assessment?.Capture(r);r.phaseActiveSeconds=new[]{IncisionSeconds,EvacuationSeconds,Trauma?.PackingSeconds??0,Trauma?.PringleSeconds??0};r.playerActiveSeconds=PlayerSeconds;r.assistedAccessSeconds=openingTime+(Trauma?.AccessSeconds??0);r.pauseSeconds=pauseSeconds;r.procedureWallSeconds=procedureStart<0?0:(procedureEnd>=0?procedureEnd:Time.realtimeSinceStartup)-procedureStart;}LastReportPath=Recorder.Save();}catch(Exception e){Debug.LogWarning("DCL could not save session report: "+e.Message,this);}}
+        public void RefreshPresentation(){if(!Ready)return;RefreshAssistantVisibility();Reservoir.Tick(0);visualGuidance.Tick();ui.Refresh();}
+        void RefreshAssistantVisibility()
+        {
+            bool show=Phase!=DclPhase.Packing;
+            if(Access?.OpeningAssistance!=null)foreach(var hand in Access.OpeningAssistance.Hands)if(hand)hand.gameObject.SetActive(show);
+            Trauma?.Anatomy.SetAssistantVisible(show);
+        }
+        public void FinishAssessment()
+        {
+            if(!FreeAssessment||!ClinicalActive)return;
+            if(!Recorder.Report.evacuationComplete&&profile.DrainageTargetMet(Reservoir.RemainingFraction)&&(!profile.requireEvacuationVisibility||Reservoir.MinimumVisibility>=profile.requiredVisibility)&&Tools.DisposedCount==4)CompleteEvacuation();
+            Penalties.ConfirmStage();Recorder.Report.submitted=true;Recorder.Report.complete=true;
+            Recorder.Log(Phase,"assessment_submitted");cuttingSystem.allowCutting=false;cuttingSystem.SuspendPendingCuts();
+            FinishProcedure();SaveReport();ui?.Tick();
+        }
         public void HandleAction(int action)
         {
             if(!Ready)return;
@@ -302,15 +321,26 @@ namespace Surgery
                 case 13:ui.PenaltyPage(1);break;
                 case 14:ui.PenaltyPage(-1);break;
                 case 15:ui.ClosePenaltyDetail();break;
+                case 16:FinishAssessment();break;
                 default:if(action>=100&&action<105)ui.OpenPenaltyDetail(action-100);break;
             }
             ui.Refresh();
+        }
+        public string StopExplanation
+        {
+            get
+            {
+                string cause="";
+                if(Recorder?.Report!=null)foreach(var incident in Recorder.Report.penaltyIncidents)
+                    if(incident.id==Recorder.Report.stopIncident){cause=DclPenaltyText.Name(incident.rule,language)+"\n";break;}
+                return cause+T(StopReason)+"\n"+DclText.Entity(StopTarget,language);
+            }
         }
         public string Objective
         {
             get
             {
-                if(Stopped)return T("stopped_warning")+"\n"+T(StopReason)+"\n"+DclText.Entity(StopTarget,language);
+                if(Stopped)return T("stopped_warning")+"\n"+StopExplanation;
                 if(restartPending)return T("release");
                 if(resumeBlocked)return T("release");
                 if(Phase==DclPhase.Briefing)return T(FourPhase?"brief4":"brief");if(Phase==DclPhase.Incision)return T("cut");
@@ -357,8 +387,8 @@ namespace Surgery
                 return "";
             }
         }
-        void OnApplicationFocus(bool value){focused=Application.isEditor&&Application.isBatchMode||value;if(Ready)Recorder.Log(Phase,value?"focus_restored":"focus_lost");}
-        void OnApplicationPause(bool value){focused=!value;if(Ready){Recorder.Log(Phase,value?"app_paused":"app_resumed");if(value)SaveReport();}}
+        void OnApplicationFocus(bool value){focused=Application.isEditor&&(Application.isBatchMode||bypassUiForChecks)||value;if(Ready)Recorder.Log(Phase,value?"focus_restored":"focus_lost");}
+        void OnApplicationPause(bool value){focused=Application.isEditor&&bypassUiForChecks||!value;if(Ready){Recorder.Log(Phase,value?"app_paused":"app_resumed");if(value)SaveReport();}}
         void OnDisable()
         {if(!Ready)return;Recorder.Log(Phase,"scenario_disabled");if(ui)ui.Suspend();Tools.Suspend();Tools.Equipment?.SetVisible(false);Injuries?.Suspend();Trauma?.Suspend();Access.Restore();if(root)root.SetActive(false);if(cuttingSystem){cuttingSystem.allowCutting=false;cuttingSystem.SuspendPendingCuts();cuttingSystem.exclusiveTarget=previousExclusive;}}
         void OnEnable()
@@ -367,7 +397,7 @@ namespace Surgery
         {
             if(Ready&&Recorder?.Report!=null)SaveReport();
             if(Access?.Skin)Access.Skin.CutCommitted-=OnCut;
-            Penalties?.Dispose();Injuries?.Dispose();Trauma?.Dispose();Reservoir?.Dispose();Access?.Restore(true);Tools?.Dispose();ui?.Dispose();
+            Assessment?.Dispose();Penalties?.Dispose();Injuries?.Dispose();Trauma?.Dispose();Reservoir?.Dispose();Access?.Restore(true);Tools?.Dispose();ui?.Dispose();
             if(cuttingSystem&&ownsSettings){cuttingSystem.allowCutting=previousAllow;cuttingSystem.exclusiveTarget=previousExclusive;cuttingSystem.targetFilter=previousTargetFilter;cuttingSystem.maximumGrowthFactor=oldGrowth;}
             if(ownsPenaltySettings&&penaltySettings)Destroy(penaltySettings);
             RestoreDisplayRate();

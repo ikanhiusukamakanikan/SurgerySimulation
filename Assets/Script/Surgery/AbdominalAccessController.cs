@@ -62,8 +62,10 @@ namespace Surgery
             foreach(var f in patient.GetComponentsInChildren<MeshFilter>(false))
             {
                 var r=f.GetComponent<MeshRenderer>();if(!f.sharedMesh||!f.sharedMesh.isReadable||!r||!r.enabled||!r.bounds.Intersects(query))continue;
-                bool skin=false;foreach(var m in r.sharedMaterials)if(m&&m.name.StartsWith("Skin",StringComparison.OrdinalIgnoreCase))skin=true;
-                if(skin&&!skinTemplate)foreach(var m in r.sharedMaterials)if(m&&m.name.StartsWith("Skin-",StringComparison.OrdinalIgnoreCase)&&!m.name.StartsWith("Skin-in",StringComparison.OrdinalIgnoreCase)){skinTemplate=m;break;}
+                bool skin=false;foreach(var m in r.sharedMaterials)if(DclArt.IsSkin(m))skin=true;
+                // The fitted incision patch owns a different UV layout from the
+                // anatomy atlas. Preserve its matching untextured skin tint.
+                if(skin&&!skinTemplate)foreach(var m in r.sharedMaterials)if(m&&m.name.StartsWith("Skin-",StringComparison.OrdinalIgnoreCase)&&!m.name.StartsWith("Skin-in",StringComparison.OrdinalIgnoreCase)&&(!m.HasProperty("_BaseMap")||!m.GetTexture("_BaseMap"))){skinTemplate=m;break;}
                 var local=Frame.InverseTransformPoint(r.bounds.center);
                 if(Mathf.Abs(local.x)>HalfWidth+r.bounds.extents.magnitude||Mathf.Abs(local.z)>HalfLength+r.bounds.extents.magnitude)continue;
                 string name=f.name.ToLowerInvariant();
@@ -74,6 +76,13 @@ namespace Surgery
                 projectors.Add(collider);
             }
             if(projectors.Count==0)throw new InvalidOperationException("DCL could not find readable abdominal skin. Prepare MainScene and verify skin materials.");
+            if(!skinTemplate)
+                foreach(var renderer in patient.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    foreach(var material in renderer.sharedMaterials)
+                        if(material&&material.name.StartsWith("Skin-",StringComparison.OrdinalIgnoreCase)&&!material.name.StartsWith("Skin-in",StringComparison.OrdinalIgnoreCase)&&(!material.HasProperty("_BaseMap")||!material.GetTexture("_BaseMap"))){skinTemplate=material;break;}
+                    if(skinTemplate)break;
+                }
             if(!Project(Vector3.zero,out var center))throw new InvalidOperationException("DCL midline landmarks did not project onto active skin.");
             if(skinTemplate){art.skin.SetColor("_BaseColor",skinTemplate.GetColor("_BaseColor"));if(skinTemplate.HasProperty("_Smoothness"))art.skin.SetFloat("_Smoothness",skinTemplate.GetFloat("_Smoothness"));}
             Frame.position=Frame.TransformPoint(center);
@@ -115,9 +124,7 @@ namespace Surgery
                     if(!masks.TryGetValue(original,out var mask))
                     {
                         mask=art.Own(new Material(maskSource){name=original.name+" (DCL access window)"});
-                        if(original.HasProperty("_BaseMap"))mask.SetTexture("_BaseMap",original.GetTexture("_BaseMap"));
-                        mask.SetColor("_BaseColor",original.HasProperty("_BaseColor")?original.GetColor("_BaseColor"):original.color);masks.Add(original,mask);
-                        if(original.HasProperty("_Smoothness"))mask.SetFloat("_Smoothness",original.GetFloat("_Smoothness"));
+                        DclArt.CopySurface(original,mask);masks.Add(original,mask);
                     }
                     replacement[i]=mask;
                 }
@@ -134,7 +141,7 @@ namespace Surgery
         static bool IsInternalBloodSurface(string name,Material[] materials)
         {
             if(name.EndsWith(".j",StringComparison.Ordinal)||name.EndsWith(".t",StringComparison.Ordinal)||name.Contains("nerve")||name.Contains("arter")||name.Contains("vein")||name.Contains("duct"))return false;
-            foreach(var material in materials)if(material&&material.name.StartsWith("Skin",StringComparison.OrdinalIgnoreCase))return false;
+            foreach(var material in materials)if(DclArt.IsSkin(material))return false;
             if(DclPatientColliders.IsMainAnatomy(name,materials)||name.Contains("omentum")||name.Contains("mesenter")||name.Contains("mesocolon"))return true;
             // Also accept segmented organs and replacement anatomy with different object names.
             foreach(var material in materials)

@@ -20,7 +20,7 @@ namespace Surgery
         public static void CoreChecks(Action<bool,string> check)
         {
             var profile=ScriptableObject.CreateInstance<DclPenaltyProfile>();var tracker=new DclPenaltyTracker(profile);
-            check(profile.rules.Length==20,"all 20 safety rules have authored defaults");
+            check(profile.rules.Length==23,"all 23 safety and sequence rules have authored defaults");
             var saved=Resources.Load<DclPenaltyProfile>("Dcl/Default Penalties");
             check(saved&&saved.version==profile.version&&saved.rules.Length==profile.rules.Length,"saved penalty profile loads the current rubric version and all rules");
             foreach(var rule in profile.rules)check(saved.Rule(rule.kind)!=null&&saved.Rule(rule.kind).points==rule.points,"saved penalty weight matches the C# default: "+rule.kind);
@@ -71,10 +71,11 @@ namespace Surgery
             owner.Access.Skin.Stroke(skinBlade,skinBlade.center,frame.up,frame.forward*0.02f,owner.cuttingSystem.skin);
             verify(Count(owner,"P17")==1,"retrace and subdivided surfaces cannot duplicate an incision penalty");
             ForceStage(owner,DclPhase.Packing);yield return null;
+            float activeDeadline=Time.realtimeSinceStartup+3;while(!owner.ClinicalActive&&Time.realtimeSinceStartup<activeDeadline)yield return null;
             verify(Count(owner,"P13")==0,"empty quadrants at phase start are not premature completion errors");
             owner.HandleAction(11);int total=owner.Penalties.Tracker.Total;owner.HandleAction(11);
-            verify(Count(owner,"P13")==4&&owner.Penalties.Tracker.Total==total&&Aggregate(owner.Penalties.Tracker,"P13").points==8,"explicit packing declaration charges each missing quadrant two points once");
-            var pad=owner.Trauma.Packing.Pads[0];pad.item.simulateHeld=true;yield return null;pad.item.simulateHeld=false;yield return null;owner.HandleAction(11);
+            verify(Count(owner,"P13")==4&&owner.Penalties.Tracker.Total==total&&Aggregate(owner.Penalties.Tracker,"P13").points==8,"explicit packing declaration charges each missing quadrant two points once; count="+Count(owner,"P13")+" total="+owner.Penalties.Tracker.Total+" first="+total+" active="+owner.ClinicalActive+" paused="+owner.Paused+" dt="+Time.unscaledDeltaTime);
+            DclPackingPad pad=null;var issue=DclTraumaPlayChecks.Issue(owner,p=>pad=p);while(issue.MoveNext())yield return issue.Current;owner.Trauma.Anatomy.Tick(2);pad.item.simulateHeld=true;yield return null;pad.item.simulateHeld=false;yield return null;owner.HandleAction(11);
             verify(Count(owner,"P13")==4,"unrelated grab/release does not repeat unresolved quadrant declarations");
             verify(Count(owner,"P11")==0,"returning a pad to the clean tray is not bad packing");
             pad.item.simulateHeld=true;yield return null;
@@ -87,11 +88,11 @@ namespace Surgery
             var packing=owner.Trauma.Packing;
             for(int i=0;i<2;i++)
             {
-                var filled=packing.Pads[i];var slot=owner.Trauma.Anatomy.PackingTargets[i];DclArt.ResetBody(filled.transform,new Pose(slot.anchor.position,slot.anchor.rotation));filled.EnteredField=filled.WasHeld=true;
+                DclPackingPad filled=null;issue=DclTraumaPlayChecks.Issue(owner,p=>filled=p);while(issue.MoveNext())yield return issue.Current;var slot=owner.Trauma.Anatomy.PackingTargets[i];DclArt.ResetBody(filled.transform,new Pose(slot.anchor.position,slot.anchor.rotation));filled.EnteredField=filled.WasHeld=true;
                 packing.Tick(0.6f,true,false,false,(action,targetName)=>owner.Recorder.Log(owner.Phase,action,targetName));
             }
             verify(packing.Effectiveness(0)==1,"quantity check starts with effective physical quadrant contacts");
-            var extra=packing.Pads[8];extra.item.simulateHeld=true;packing.Tick(0.02f,true,false,false,(action,targetName)=>owner.Recorder.Log(owner.Phase,action,targetName));
+            DclPackingPad extra=null;issue=DclTraumaPlayChecks.Issue(owner,p=>extra=p);while(issue.MoveNext())yield return issue.Current;extra.item.simulateHeld=true;packing.Tick(0.02f,true,false,false,(action,targetName)=>owner.Recorder.Log(owner.Phase,action,targetName));
             var occupied=owner.Trauma.Anatomy.PackingTargets[0].anchor;DclArt.ResetBody(extra.transform,new Pose(occupied.position,occupied.rotation));extra.EnteredField=true;extra.item.simulateHeld=false;
             packing.Tick(0.02f,true,false,false,(action,targetName)=>owner.Recorder.Log(owner.Phase,action,targetName));
             verify(Count(owner,"P12")==1&&Count(owner,"P11")==0,"extra pad on occupied valid contact produces quantity penalty without duplicate pose penalty");
@@ -108,19 +109,19 @@ namespace Surgery
             suction.simulateHeld=false;owner.HandleAction(6);yield return null;profile.suctionGraceSeconds=grace;
             ForceStage(owner,DclPhase.Pringle);yield return null;
             var tool=owner.Trauma.Tool;
-            Set(tool,"State",DclClampState.ClosedOnPedicle);
+            Set(tool,"State",DclClampState.ClosedOnPedicle);typeof(DclPringleTool).GetField("closure",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(tool,1f);
             for(int i=0;i<1200;i++)owner.Penalties.Tick(0.1f);
             verify(Count(owner,"P10")==1&&Aggregate(owner.Penalties.Tracker,"P10").points==5,"simulated 120-second threshold charges first occlusion step");
             for(int i=0;i<920;i++)owner.Penalties.Tick(0.1f);
             verify(Aggregate(owner.Penalties.Tracker,"P10").points==20&&Aggregate(owner.Penalties.Tracker,"P10").count==1,"prolonged occlusion caps at 20 in one continuous episode");
             owner.Penalties.ConfirmStage();verify(Count(owner,"P18")==1&&Aggregate(owner.Penalties.Tracker,"P18").points==2,"explicit final declaration with a closed clamp deducts two points");
-            Set(tool,"State",DclClampState.Tray);owner.Recorder.Log(owner.Phase,"early_clamp_release");owner.Trauma.Bleeding.Tick(0.01f,true,false,false);owner.Penalties.Tick(0.1f);
+            Set(tool,"State",DclClampState.Tray);typeof(DclPringleTool).GetField("closure",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(tool,0f);owner.Recorder.Log(owner.Phase,"early_clamp_release");owner.Trauma.Bleeding.Tick(0.01f,true,false,false);owner.Penalties.Tick(0.1f);
             verify(Count(owner,"P07")==1,"early release requires actual rebound and absent substitute control");
             for(int i=0;i<7;i++)owner.Penalties.Tick(0.1f);
-            Set(tool,"State",DclClampState.ClosedOnPedicle);for(int i=0;i<1201;i++)owner.Penalties.Tick(0.1f);
+            Set(tool,"State",DclClampState.ClosedOnPedicle);typeof(DclPringleTool).GetField("closure",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(tool,1f);for(int i=0;i<1201;i++)owner.Penalties.Tick(0.1f);
             verify(Count(owner,"P10")==2,"legitimate open interval starts a distinct occlusion episode");
-            Set(tool,"State",DclClampState.Tray);owner.Recorder.Log(owner.Phase,"clamp_rejected","pose/span");verify(Count(owner,"P14")==1&&Count(owner,"P05")==0,"rejected clamp attempts are distinct from actual wrong-structure clamping");
-            var lost=owner.Trauma.Packing.Pads[0];lost.evidence.effective=true;lost.evidence.quadrant=1;owner.Recorder.Log(owner.Phase,"pad_removed","0");lost.evidence.effective=false;
+            Set(tool,"State",DclClampState.Tray);typeof(DclPringleTool).GetField("closure",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(tool,0f);owner.Recorder.Log(owner.Phase,"clamp_rejected","pose/span");verify(Count(owner,"P14")==1&&Count(owner,"P05")==0,"rejected clamp attempts are distinct from actual wrong-structure clamping");
+            var lost=owner.Trauma.Packing.Pads[0];lost.Issued=true;lost.gameObject.SetActive(true);lost.evidence.effective=true;lost.evidence.quadrant=1;owner.Recorder.Log(owner.Phase,"pad_removed","0");lost.evidence.effective=false;
             for(int i=0;i<40;i++)owner.Penalties.Tick(0.1f);
             verify(Count(owner,"P09")==1,"loss of effective packing is charged after reposition grace");
             owner.Penalties.ConfirmStage();verify(Count(owner,"P08")==1,"uncontrolled completion declaration is detected");
@@ -130,31 +131,32 @@ namespace Surgery
             // Actual finite cut on the patient's liver, rather than invoking the injury event directly.
             ForceStage(owner,DclPhase.Packing);owner.Trauma.Anatomy.Request(0);owner.Trauma.Anatomy.Tick(2);yield return null;
             DclInjuryReceiver liver=null;foreach(var r in owner.cuttingSystem.humanModel.GetComponentsInChildren<DclInjuryReceiver>())if(r.name=="Liver")liver=r;
-            verify(liver!=null,"real liver receiver exists");var tissue=owner.Injuries.PrepareReceiver(liver);owner.cuttingSystem.backgroundGeometry=false;
+            verify(liver!=null,"real liver receiver exists");float receiverDeadline=Time.realtimeSinceStartup+3;while(!owner.ClinicalActive&&Time.realtimeSinceStartup<receiverDeadline)yield return null;var tissue=owner.Injuries.PrepareReceiver(liver);owner.cuttingSystem.backgroundGeometry=false;
             float deadline=Time.realtimeSinceStartup+10;while(!tissue.Prepare()&&Time.realtimeSinceStartup<deadline)yield return null;
             var target=owner.Trauma.Anatomy.LiverWound;var point=target.position-target.up*0.008f;
             var blade=new BladeVolume{center=point,x=target.right,y=target.up,z=target.forward,extents=new Vector3(0.004f,0.01f,0.012f),bounds=new Bounds(point,Vector3.one*0.05f)};
             float added=owner.Reservoir.Added;bool changed=tissue.Stroke(blade,point,target.up,target.forward*0.02f,tissue.Profile(0));
             verify(changed&&owner.Injuries.WoundCount==1&&Count(owner,"P03")==1,"committed real liver cut creates one new wound and organ injury penalty");
             verify(owner.Stopped&&!owner.Recorder.Report.complete&&owner.Recorder.Report.stopped&&owner.Reservoir.Added>added,"unsupported new injury adds blood then stops the incomplete simulation");
+            verify(owner.Objective.Contains(DclPenaltyText.Name("P03",owner.language))&&!string.IsNullOrEmpty(owner.StopTarget),"terminal warning identifies both injury category and affected structure");
             var phase=owner.Phase;time=owner.Penalties.ActiveSeconds;liquid=owner.Reservoir.Added;yield return new WaitForSecondsRealtime(0.15f);
             verify(owner.Phase==phase&&owner.Penalties.ActiveSeconds==time&&owner.Reservoir.Added==liquid&&!owner.cuttingSystem.allowCutting,"stopped session freezes phase, safety time, blood and cutting");
             owner.HandleAction(6);yield return null;verify(owner.Stopped,"pause/resume cannot resume a terminally stopped attempt");owner.HandleAction(0);yield return null;
             verify(!owner.Stopped&&owner.Phase==DclPhase.Briefing&&owner.Injuries.WoundCount==0&&owner.Penalties.Tracker.Total==0,"restart clears stop, injuries and incident ledger");
             ForceStage(owner,DclPhase.Pringle);yield return null;
-            tool=owner.Trauma.Tool;tool.Applier.simulateHeld=true;var joint=Quaternion.Euler(-65,0,0);var clampRotation=tool.Clamp.transform.rotation;var gripRotation=clampRotation*Quaternion.Inverse(joint);
-            DclArt.ResetBody(tool.Applier.transform,new Pose(tool.Clamp.transform.TransformPoint(new Vector3(-0.035f,0,0))-gripRotation*new Vector3(0,0,0.32f),gripRotation));
+            tool=owner.Trauma.Tool;tool.Applier.simulateHeld=true;var equipment=owner.GetComponent<DclPhase34Equipment>();var joint=equipment?equipment.MountRotation:Quaternion.Euler(-65,0,0);var offset=equipment?equipment.ClampMountOffset:new Vector3(-.035f,0,0);var coupling=equipment?equipment.CouplingPosition:new Vector3(0,0,.32f);var clampRotation=tool.Clamp.transform.rotation;var gripRotation=clampRotation*Quaternion.Inverse(joint);
+            var loadMotion=DclTraumaPlayChecks.Move(tool.Applier,new Pose(tool.Clamp.transform.TransformPoint(offset)-gripRotation*coupling,gripRotation));while(loadMotion.MoveNext())yield return loadMotion.Current;
             verify(tool.SetActuator(true)&&tool.State==DclClampState.MountedOpen,"safety check mechanically loads independent clamp");
-            int rejectedBefore=Count(owner,"P14");clampRotation=frame.rotation;gripRotation=clampRotation*Quaternion.Inverse(joint);var airPosition=frame.TransformPoint(new Vector3(0,0.3f,0));DclArt.ResetBody(tool.Applier.transform,new Pose(airPosition+clampRotation*new Vector3(-0.035f,0,0)-gripRotation*new Vector3(0,0,0.32f),gripRotation));tool.SetActuator(false);
+            int rejectedBefore=Count(owner,"P14");clampRotation=frame.rotation;gripRotation=clampRotation*Quaternion.Inverse(joint);var airPosition=frame.TransformPoint(new Vector3(0,0.3f,0));DclArt.ResetBody(tool.Applier.transform,new Pose(airPosition+clampRotation*offset-gripRotation*coupling,gripRotation));tool.SetActuator(false);
             verify(!owner.Stopped&&Count(owner,"P14")==rejectedBefore&&tool.State==DclClampState.MountedOpen,"actuating in air keeps the clamp locked without a wrong-placement penalty");
             var wrongTarget=owner.Trauma.Anatomy.LiverWound;var wrongPosition=wrongTarget.position-wrongTarget.up*0.006f;
             for(int approach=0;approach<12&&!owner.Stopped;approach++)
             {
                 if(tool.State==DclClampState.Tray)
                 {
-                    clampRotation=tool.Clamp.transform.rotation;gripRotation=clampRotation*Quaternion.Inverse(joint);DclArt.ResetBody(tool.Applier.transform,new Pose(tool.Clamp.transform.TransformPoint(new Vector3(-0.035f,0,0))-gripRotation*new Vector3(0,0,0.32f),gripRotation));tool.SetActuator(true);
+                    clampRotation=tool.Clamp.transform.rotation;gripRotation=clampRotation*Quaternion.Inverse(joint);DclArt.ResetBody(tool.Applier.transform,new Pose(tool.Clamp.transform.TransformPoint(offset)-gripRotation*coupling,gripRotation));tool.SetActuator(true);
                 }
-                clampRotation=wrongTarget.rotation*Quaternion.Euler(0,approach*30,0);gripRotation=clampRotation*Quaternion.Inverse(joint);DclArt.ResetBody(tool.Applier.transform,new Pose(wrongPosition+clampRotation*new Vector3(-0.035f,0,0)-gripRotation*new Vector3(0,0,0.32f),gripRotation));Physics.SyncTransforms();tool.SetActuator(false);
+                clampRotation=wrongTarget.rotation*Quaternion.Euler(0,approach*30,0);gripRotation=clampRotation*Quaternion.Inverse(joint);DclArt.ResetBody(tool.Applier.transform,new Pose(wrongPosition+clampRotation*offset-gripRotation*coupling,gripRotation));Physics.SyncTransforms();tool.SetActuator(false);
             }
             verify(!owner.Stopped&&tool.State==DclClampState.MountedOpen&&Count(owner,"P05")==0,"ghost interlock prevents wrong-structure closure and keeps the clamp on the applier");
             tool.Applier.simulateHeld=false;
@@ -166,7 +168,7 @@ namespace Surgery
             verify(GameObject.Find("Highest Penalty Occurrence")!=null,"stopped session exposes the result chart without a lose screen");
             owner.HandleAction(100);owner.RefreshPresentation();yield return null;CapturePanel("Library/dcl-penalty-detail-preview.png");owner.HandleAction(15);
             // Create enough independent incidents to verify actual UI paging and global bar scales.
-            owner.BeginAttempt();Set(owner,"Phase",DclPhase.Packing);
+            owner.BeginAttempt();Set(owner,"Phase",DclPhase.Packing);yield return null;float chartDeadline=Time.realtimeSinceStartup+3;while(!owner.ClinicalActive&&Time.realtimeSinceStartup<chartDeadline)yield return null;
             foreach(var r in profile.rules)owner.Penalties.Record("chart:"+r.kind,r.kind,"preview","tool","preview");
             owner.StopSimulation("stop_unsupported_injury","preview","preview");owner.HandleAction(12);owner.RefreshPresentation();yield return null;CapturePanel("Library/dcl-penalty-chart-preview.png");
             var view=owner.View;verify(view.topRows.Length==4&&view.topRows[3].activeSelf,"overview has four authored weighted bar slots");

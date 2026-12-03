@@ -134,7 +134,7 @@ namespace Surgery
             string n=material?material.name.ToLowerInvariant():"";
             TissueProfile p=defaultTissue;
             if(n.StartsWith("bone")||n.StartsWith("teeth")||n.StartsWith("dentine")||n.StartsWith("suture"))p=bone;
-            else if(n.StartsWith("skin")||n=="nail"||n=="black")p=skin;
+            else if(DclArt.IsSkin(material)||n=="nail"||n=="black")p=skin;
             else if(n.StartsWith("cartilage"))p=cartilage;
             else if(n.StartsWith("arter")||n.StartsWith("aorta")||n.StartsWith("vein")||n.StartsWith("vena")||n.StartsWith("venous")||n.StartsWith("pulmonary")||n.StartsWith("vessel")||n.StartsWith("blood vessel"))p=vessel;
             else if(n.StartsWith("nerve")||n.StartsWith("brain")||n.StartsWith("nucleus")||n.StartsWith("white matter")||n.Contains("lobe")||n=="cerebellum")p=nerve;

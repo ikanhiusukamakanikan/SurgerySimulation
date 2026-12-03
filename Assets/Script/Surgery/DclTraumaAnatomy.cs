@@ -23,6 +23,9 @@ namespace Surgery
         int requested=-1;
         bool pringleExposure;
         bool suspended;
+        bool showAssistant=true;
+        public void SetAssistantVisible(bool visible){showAssistant=visible;RefreshAssistant();}
+        void RefreshAssistant(){if(assistant)assistant.gameObject.SetActive(showAssistant&&!suspended&&requested>=0);}
         const int MotionBoundsSamples=8;
         const float MotionClearance=0.025f;
         public bool PringleExposed=>pringleExposure;
@@ -152,7 +155,7 @@ namespace Surgery
             if(requested==region&&pringleExposure==pringle)return;
             requested=region;pringleExposure=pringle;exposure=0;
             foreach(var c in owned)if(c)c.enabled=region>=0;
-            assistant.gameObject.SetActive(region>=0);proxy.SetActive(pringle);
+            RefreshAssistant();proxy.SetActive(pringle);
             foreach(var organ in moved)
             {
                 organ.start=organ.transform.localPosition;organ.startRotation=organ.transform.localRotation;organ.startScale=organ.transform.localScale;organ.endScale=organ.homeScale;
@@ -205,7 +208,7 @@ namespace Surgery
         public void Tick(float dt)
         {
             if(requested<0||suspended)return;
-            if(!assistant.gameObject.activeSelf)assistant.gameObject.SetActive(true);
+            RefreshAssistant();
             if(dt<=0)return;
             OmentumFade?.Tick(dt);
             exposure=Mathf.MoveTowards(exposure,1,dt/Mathf.Max(0.1f,profile.assistantOpeningSeconds));ApplyPose();
@@ -232,7 +235,7 @@ namespace Surgery
         }
         public void Suspend()
         {suspended=true;OmentumFade?.Suspend();if(assistant)assistant.gameObject.SetActive(false);if(proxy)proxy.SetActive(false);foreach(var c in owned)if(c)c.enabled=false;foreach(var organ in moved)if(organ.transform){organ.transform.localPosition=organ.home.position;organ.transform.localRotation=organ.home.rotation;organ.transform.localScale=organ.homeScale;}}
-        public void Resume(){suspended=false;OmentumFade?.Resume();if(requested<0)return;foreach(var c in owned)if(c)c.enabled=true;OmentumFade?.Apply();assistant.gameObject.SetActive(true);proxy.SetActive(pringleExposure);ApplyPose();}
+        public void Resume(){suspended=false;OmentumFade?.Resume();if(requested<0)return;foreach(var c in owned)if(c)c.enabled=true;OmentumFade?.Apply();RefreshAssistant();proxy.SetActive(pringleExposure);ApplyPose();}
         public void Reset()
         {
             requested=-1;exposure=0;pringleExposure=suspended=false;if(assistant)assistant.gameObject.SetActive(false);if(proxy)proxy.SetActive(false);

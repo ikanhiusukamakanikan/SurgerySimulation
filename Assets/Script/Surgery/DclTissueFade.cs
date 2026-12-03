@@ -22,9 +22,7 @@ namespace Surgery
             for(int i=0;i<originals.Length;i++)
             {
                 var source=originals[i];var copy=art.Own(new Material(template){name=source.name+" (temporary exposure fade)"});
-                if(source.HasProperty("_BaseColor"))copy.SetColor("_BaseColor",source.GetColor("_BaseColor"));
-                if(source.HasProperty("_BaseMap")){copy.SetTexture("_BaseMap",source.GetTexture("_BaseMap"));copy.SetTextureScale("_BaseMap",source.GetTextureScale("_BaseMap"));copy.SetTextureOffset("_BaseMap",source.GetTextureOffset("_BaseMap"));}
-                foreach(string property in new[]{"_Smoothness","_Metallic"})if(source.HasProperty(property))copy.SetFloat(property,source.GetFloat(property));copies[i]=copy;
+                DclArt.CopySurface(source,copy);copies[i]=copy;
             }
             colliders=target.GetComponents<Collider>();colliderStates=new bool[colliders.Length];for(int i=0;i<colliders.Length;i++)colliderStates[i]=colliders[i].enabled;
         }

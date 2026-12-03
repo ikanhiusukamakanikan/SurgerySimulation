@@ -9,7 +9,8 @@ namespace Surgery
         ForbiddenPacking=6, EarlyRelease=7, UncontrolledDeclaration=8, LostPacking=9,
         ProlongedOcclusion=10, PadPlacement=11, ExcessPad=12, MissingQuadrant=13,
         RejectedClamp=14, ObstructedSuction=15, ClotDisposal=16, OffCorridor=17,
-        ClampLeftClosed=18, InventoryMismatch=19, BileDuctInjury=20
+        ClampLeftClosed=18, InventoryMismatch=19, BileDuctInjury=20,
+        PackingBeforeEvacuation=21, ClampBeforePacking=22, ClampBeforeEvacuation=23
     }
     [Serializable] public sealed class DclPenaltyRule
     {
@@ -21,8 +22,10 @@ namespace Surgery
     [CreateAssetMenu(menuName="Surgery/DCL Penalty Profile")]
     public sealed class DclPenaltyProfile : ScriptableObject
     {
-        public string version="prototype-penalties-2";
+        public string version="prototype-penalties-3";
         public bool enabled=true;
+        [Header("Assessment sequence deductions from final task score")]
+        [Min(0)] public float packingOrderScoreDeduction=10,clampPackingScoreDeduction=20,clampEvacuationScoreDeduction=30;
         [Tooltip("Scenario time, NOT a clinical safe ischemia limit.")]
         [Min(1)] public float occlusionWarningSeconds=90,occlusionPenaltySeconds=120,occlusionStepSeconds=30;
         [Min(0)] public int maximumOcclusionPoints=20;
@@ -40,9 +43,9 @@ namespace Surgery
         {if(rules!=null)foreach(var r in rules)if(r!=null&&r.kind==kind)return r;return null;}
         public static DclPenaltyRule[] Defaults()
         {
-            int[] points={40,35,25,20,25,20,15,2,10,5,1,1,2,1,1,1,2,2,2,30};
-            int[] severity={4,4,3,3,4,3,3,3,3,2,1,1,2,2,1,1,2,3,2,4};
-            var result=new DclPenaltyRule[20];
+            int[] points={40,35,25,20,25,20,15,2,10,5,1,1,2,1,1,1,2,2,2,30,5,15,25};
+            int[] severity={4,4,3,3,4,3,3,3,3,2,1,1,2,2,1,1,2,3,2,4,2,3,4};
+            var result=new DclPenaltyRule[points.Length];
             for(int i=0;i<result.Length;i++)result[i]=new DclPenaltyRule{kind=(DclPenaltyKind)(i+1),points=points[i],severity=severity[i]};
             return result;
         }

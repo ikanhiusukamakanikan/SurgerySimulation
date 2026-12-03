@@ -2,8 +2,8 @@ namespace Surgery
 {
     public static class DclPenaltyText
     {
-        static readonly string[] id={"Cedera pembuluh besar","Perforasi usus","Robekan organ padat","Cedera pembuluh lain","Struktur salah terjepit","Tamponade kasa dalam robekan/zona terlarang","Pringle dilepas tanpa kontrol pengganti","Deklarasi kontrol yang belum tercapai","Tamponade kasa efektif hilang","Oklusi melebihi waktu skenario","Posisi kasa tidak efektif","Kasa tambahan melebihi rentang","Kuadran belum efektif saat deklarasi","Percobaan klem ditolak","Alat pengisap terhalang terlalu lama","Bekuan dilepas di luar mangkuk","Insisi di luar koridor","Klem masih menjepit saat deklarasi","Inventaris belum sesuai","Cedera saluran empedu"};
-        static readonly string[] en={"Major vessel injury","Bowel perforation","Solid-organ tear","Other vessel injury","Wrong structure clamped","Packing in laceration/exclusion zone","Pringle release without replacement control","Premature control declaration","Effective packing lost","Scenario occlusion time exceeded","Ineffective pad placement","Extra pad beyond scenario range","Quadrant incomplete at declaration","Rejected clamp attempt","Sustained obstructed suction","Clot released outside bowl","Incision outside corridor","Clamp closed at completion declaration","Inventory discrepancy","Bile duct injury"};
+        static readonly string[] id={"Cedera pembuluh besar","Perforasi usus","Robekan organ padat","Cedera pembuluh lain","Struktur salah terjepit","Tamponade kasa dalam robekan/zona terlarang","Pringle dilepas tanpa kontrol pengganti","Deklarasi kontrol yang belum tercapai","Tamponade kasa efektif hilang","Oklusi melebihi waktu skenario","Posisi kasa tidak efektif","Kasa tambahan melebihi rentang","Kuadran belum efektif saat deklarasi","Percobaan klem ditolak","Alat pengisap terhalang terlalu lama","Bekuan dilepas di luar mangkuk","Insisi di luar koridor","Klem masih menjepit saat deklarasi","Inventaris belum sesuai","Cedera saluran empedu","Packing sebelum evakuasi selesai","Klem sebelum packing selesai","Klem sebelum evakuasi selesai"};
+        static readonly string[] en={"Major vessel injury","Bowel perforation","Solid-organ tear","Other vessel injury","Wrong structure clamped","Packing in laceration/exclusion zone","Pringle release without replacement control","Premature control declaration","Effective packing lost","Scenario occlusion time exceeded","Ineffective pad placement","Extra pad beyond scenario range","Quadrant incomplete at declaration","Rejected clamp attempt","Sustained obstructed suction","Clot released outside bowl","Incision outside corridor","Clamp closed at completion declaration","Inventory discrepancy","Bile duct injury","Packing before evacuation","Clamp before packing","Clamp before evacuation"};
         static readonly string[] adviceId={
             "Cedera baru ini memerlukan penanganan di luar skenario; tinjau ulang jalur alat bersama pembimbing.",
             "Defek usus memerlukan penilaian dan penanganan khusus di luar empat fase ini.",
@@ -24,7 +24,10 @@ namespace Surgery
             "Gunakan koridor insisi yang ditetapkan untuk pasien dalam skenario ini.",
             "Pada skenario ini, pertahankan kontrol sementara, lepaskan klem dan evaluasi ulang.",
             "Cocokkan setiap kasa/klem dengan lokasi yang tercatat. Tamponade kasa terencana tetap diperhitungkan.",
-            "Cedera saluran empedu memerlukan penanganan di luar skenario; tinjau identifikasi struktur."
+            "Cedera saluran empedu memerlukan penanganan di luar skenario; tinjau identifikasi struktur.",
+            "Selesaikan evakuasi darah dan bekuan sebelum memulai packing pada skenario ini.",
+            "Selesaikan packing setiap kuadran sebelum prosedur klem pada skenario ini.",
+            "Selesaikan evakuasi dan packing sebelum prosedur klem pada skenario ini."
         };
         static readonly string[] adviceEn={
             "This additional injury needs treatment outside the case; review the instrument path with an instructor.",
@@ -46,7 +49,10 @@ namespace Surgery
             "Follow the incision corridor approved for this patient scenario.",
             "In this case maintain temporary control, release the clamp and reassess.",
             "Reconcile every pad/clamp with its recorded location, including planned packing.",
-            "Bile duct injury needs treatment outside this case; review structure identification."
+            "Bile duct injury needs treatment outside this case; review structure identification.",
+            "Complete blood and clot evacuation before packing in this exercise.",
+            "Complete quadrant packing before clamping in this exercise.",
+            "Complete evacuation and packing before clamping in this exercise."
         };
         static int Index(string rule)=>rule!=null&&rule.Length>1&&int.TryParse(rule.Substring(1),out var n)?n-1:-1;
         public static string Name(string rule,DclLanguage language)

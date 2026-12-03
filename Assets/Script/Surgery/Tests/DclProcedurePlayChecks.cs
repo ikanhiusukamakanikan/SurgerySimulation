@@ -10,14 +10,15 @@ namespace Surgery
     public sealed class DclProcedurePlayChecks : MonoBehaviour
     {
         public DclScenarioController scenario;
-        public bool fullSequence,penaltyChecks;
+        public bool fullSequence,penaltyChecks,assessmentChecks,assessmentOnly,bakedAnatomyChecks;
         const float BloodSettleSeconds=2.25f;
         int assertions;
         void Check(bool value,string message){assertions++;if(!value)throw new Exception("DCL check failed: "+message);}
         IEnumerator Start()
         {
             scenario.bypassUiForChecks=true;
-            var routine=Run();
+            while(!scenario.Ready&&string.IsNullOrEmpty(scenario.SetupError))yield return null;
+            var routine=assessmentOnly?DclAssessmentPlayChecks.Run(scenario,Check):Run();
             while(true)
             {
                 object current;
@@ -29,7 +30,7 @@ namespace Surgery
             Debug.Log("DCL PROCEDURE CHECKS PASSED: "+assertions);
             if(Application.isBatchMode)UnityEditor.EditorApplication.Exit(0);else UnityEditor.EditorApplication.isPlaying=false;
         }
-        static BladeVolume Box(Transform frame,Vector3 point,Vector3 size)
+        internal static BladeVolume Box(Transform frame,Vector3 point,Vector3 size)
         {
             var center=frame.TransformPoint(point);var b=new Bounds(center,Vector3.zero);
             for(int x=-1;x<=1;x+=2)for(int y=-1;y<=1;y+=2)for(int z=-1;z<=1;z+=2)b.Encapsulate(frame.TransformPoint(point+Vector3.Scale(size,new Vector3(x,y,z))*0.5f));
@@ -40,6 +41,7 @@ namespace Surgery
             float deadline=Time.realtimeSinceStartup+60;
             while(!scenario.Ready&&Time.realtimeSinceStartup<deadline&&string.IsNullOrEmpty(scenario.SetupError))yield return null;
             Check(scenario.Ready,"actual patient initializes: "+scenario.SetupError);
+            if(bakedAnatomyChecks)DclBakedAnatomyPlayChecks.Run(scenario,Check);
             var cutting=scenario.cuttingSystem;var access=scenario.Access;var frame=access.Frame;
             Check(cutting.RegisteredTissues<10,"scenario avoids registering thousands of idle anatomical meshes");
             Check(access.Reference.Length>20&&access.HalfLength>0.1f,"reference fitted to anatomical landmarks");
@@ -82,6 +84,7 @@ namespace Surgery
             Check(!cutting.targetFilter(access.Skin),"phase 2 prevents further scored skin cuts while injury receivers remain guarded");
             Check(scenario.Tools.Clots.Length==4&&scenario.Tools.Suction.GetComponent<Oculus.Interaction.GrabInteractable>()&&scenario.Tools.Suction.GetComponent<Oculus.Interaction.HandGrab.HandGrabInteractable>(),"suction and clots support hands and controllers");
             scenario.RefreshPresentation();Capture("Library/dcl-open-preview.png");CaptureField("Library/dcl-open-field.png",frame);
+            if(bakedAnatomyChecks)CaptureField("outputs/AnatomyBake/MainSceneBinding/open-field.png",frame);
             var reservoir=scenario.Reservoir;float before=reservoir.RemainingFraction;
             var fluid=reservoir.Liquid;float particleAmount=0;
             CavityBloodScatterChecks.Run(fluid,Check);
@@ -179,6 +182,7 @@ namespace Surgery
             scenario.enabled=false;yield return null;scenario.enabled=true;yield return null;
             Check(scenario.Ready&&cutting.exclusiveTarget==access.Skin,"disable/enable restores the operative target");
             if(penaltyChecks){var safety=DclPenaltyPlayChecks.Run(scenario,Check);while(safety.MoveNext())yield return safety.Current;}
+            if(assessmentChecks){var assessment=DclAssessmentPlayChecks.Run(scenario,Check);while(assessment.MoveNext())yield return assessment.Current;}
         }
         internal static void CaptureField(string path,Transform frame)
         {

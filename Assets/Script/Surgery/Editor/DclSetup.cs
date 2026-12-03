@@ -64,6 +64,11 @@ namespace Surgery.Editor
             try{SurgeryGeometryChecks.Run();BloodEffectCheckRunner.RunGeometry();DclGeometryChecks.Run();RunChecks();}
             catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}
         }
+        public static void RunAssessmentOnlyBatch()
+        {try{RunSceneChecks(true);var checks=UnityEngine.Object.FindAnyObjectByType<DclProcedurePlayChecks>();if(checks)checks.assessmentOnly=true;}catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}}
+        [MenuItem("Tools/Surgery/Run Assessment Procedure Checks")]
+        public static void RunAssessmentBatch()
+        {try{DclPenaltyPlayChecks.CoreChecks((v,m)=>{if(!v)throw new Exception(m);});RunSceneChecks(true,true);var checks=UnityEngine.Object.FindAnyObjectByType<DclProcedurePlayChecks>();if(checks)checks.assessmentChecks=true;}catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}}
         public static void RunFourBatch()
         {try{SurgeryGeometryChecks.Run();DclGeometryChecks.Run();DclTraumaGeometryChecks.Run();RunFourPhaseChecks();}catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}}
         public static void RunSafetyBatch()

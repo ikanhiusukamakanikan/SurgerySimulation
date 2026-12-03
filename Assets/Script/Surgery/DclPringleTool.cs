@@ -156,7 +156,7 @@ namespace Surgery
         public void Show(){Applier.gameObject.SetActive(true);Clamp.gameObject.SetActive(true);ParkAtHome(Applier);ParkAtHome(Clamp);clampBody.useGravity=false;}
         public void ToggleHandLever()
         {
-            if(!Applier.IsHeld||owner.Paused||owner.Stopped||owner.Phase!=DclPhase.Pringle)return;
+            if(!Applier.IsHeld||owner.Paused||owner.Stopped||(!owner.FreeAssessment&&owner.Phase!=DclPhase.Pringle))return;
             if(Applier.InputKind=="controller"&&!Application.isEditor)return;
             handSqueeze=!squeeze;SetActuator(handSqueeze);
         }
@@ -176,7 +176,7 @@ namespace Surgery
         }
         public bool SetActuator(bool pressed)
         {
-            if(owner.Paused||owner.Stopped||owner.Phase!=DclPhase.Pringle||!anatomy.ReadyForPlacement)return false;
+            if(owner.Paused||owner.Stopped||(!owner.FreeAssessment&&owner.Phase!=DclPhase.Pringle)||!anatomy.ReadyForPlacement)return false;
             if(JawClosed&&!anatomy.PringleExposed)return false;
             if(pressed&&!Applier.IsHeld)return false;
             awaitingActuation=false;
@@ -206,7 +206,7 @@ namespace Surgery
         }
         bool TryMountedPlacement(bool explicitActuation)
         {
-            if(owner.Paused||owner.Stopped||owner.Phase!=DclPhase.Pringle||!anatomy.ReadyForPlacement)return false;
+            if(owner.Paused||owner.Stopped||(!owner.FreeAssessment&&owner.Phase!=DclPhase.Pringle)||!anatomy.ReadyForPlacement)return false;
             if(State==DclClampState.RecapturedOpen)
             {
                 var target=ReturnPose;
@@ -220,9 +220,28 @@ namespace Surgery
             if(State!=DclClampState.MountedOpen&&State!=DclClampState.RecapturedOpen)return false;
             if(!anatomy.PringleExposed)return false;
             var ghostPose=new Pose(ghost.transform.position,ghost.transform.rotation);
-            if(!TouchesVesselGhost())return false;
-            PositionErrorMm=Vector3.Distance(Candidate.position,ghostPose.position)*1000;AngleError=Quaternion.Angle(Candidate.rotation,ghostPose.rotation);Quality=1;
-            FinishMount(ghostPose,anatomy.Pedicle);State=DclClampState.ClosedOnPedicle;closureTarget=1;returned=false;withdrawn=false;detachStable=0;Feedback="clamp_closed";
+            if(owner.FreeAssessment&&!explicitActuation)return false;
+            if(!TouchesVesselGhost())
+            {
+                if(owner.FreeAssessment&&explicitActuation&&owner.Injuries.TryWrongClamp(Candidate,out var receiver))
+                {
+                    var wrongPose=Candidate;Quality=0;FinishMount(wrongPose,receiver.transform);
+                    State=DclClampState.ClosedOnWrongStructure;closure=closureTarget=1;if(equipment)equipment.SetClosure(1);
+                    owner.Recorder.Log(owner.Phase,"clamp_wrong_structure",receiver.name);
+                    string incidentId="";foreach(var incident in owner.Penalties.Tracker.Incidents)if(incident.rule=="P05")incidentId=incident.id;
+                    owner.StopSimulation("stop_wrong_clamp",incidentId,receiver.name);
+                    return true;
+                }
+                return false;
+            }
+            var actual=Candidate;
+            PositionErrorMm=Vector3.Distance(actual.position,ghostPose.position)*1000;AngleError=Quaternion.Angle(actual.rotation,ghostPose.rotation);Quality=1;
+            if(owner.FreeAssessment)
+            {
+                bool valid=ValidPose(actual,ghostPose,profile,out _,out _,out float measuredQuality);Quality=valid?measuredQuality:0;
+            }
+            FinishMount(owner.FreeAssessment?actual:ghostPose,anatomy.Pedicle);State=DclClampState.ClosedOnPedicle;closureTarget=1;returned=false;withdrawn=false;detachStable=0;Feedback="clamp_closed";
+            if(owner.FreeAssessment&&Quality<=0)owner.Recorder.Log(owner.Phase,"clamp_misplaced","pedicle pose");
             owner.Recorder.Log(owner.Phase,"clamp_closed",value:$"mm={PositionErrorMm:0.000};degrees={AngleError:0.000}");return true;
         }
         public bool TouchesVesselGhost()=>TouchesGhost(ghostContact);
@@ -239,7 +258,7 @@ namespace Surgery
             if(equipment)closureTarget=0;
             else{upper.localPosition=new Vector3(closedUpper.x,0.006f,closedUpper.z);lower.localPosition=new Vector3(closedLower.x,-0.006f,closedLower.z);}
         }
-        bool CanAttach=>!owner.Paused&&!owner.Stopped&&!returnClearanceRequired&&anatomy.ReadyForPlacement&&(!equipment||Applier.IsHeld)&&owner.Phase==DclPhase.Pringle&&Applier.gameObject.activeInHierarchy&&Clamp.gameObject.activeInHierarchy&&(State==DclClampState.Tray||State==DclClampState.ClosedOnPedicle&&withdrawn&&anatomy.PringleExposed);
+        bool CanAttach=>!owner.Paused&&!owner.Stopped&&!returnClearanceRequired&&anatomy.ReadyForPlacement&&(!equipment||Applier.IsHeld)&&(owner.FreeAssessment||owner.Phase==DclPhase.Pringle)&&Applier.gameObject.activeInHierarchy&&Clamp.gameObject.activeInHierarchy&&(State==DclClampState.Tray||State==DclClampState.ClosedOnPedicle&&withdrawn&&anatomy.PringleExposed);
         void OnClampContact(Collider other)
         {
             if(contactArmed&&CanAttach&&other&&other.transform.IsChildOf(Applier.transform))MountClamp(true);

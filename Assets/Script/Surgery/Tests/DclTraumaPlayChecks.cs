@@ -7,13 +7,13 @@ namespace Surgery
 {
     public static class DclTraumaPlayChecks
     {
-        static IEnumerator Move(DclGrabItem item,Pose target,int frames=25)
+        internal static IEnumerator Move(DclGrabItem item,Pose target,int frames=25)
         {
             var start=new Pose(item.transform.position,item.transform.rotation);var body=item.GetComponent<Rigidbody>();body.isKinematic=true;body.interpolation=RigidbodyInterpolation.None;
             for(int i=1;i<=frames;i++){float t=i/(float)frames;DclArt.ResetBody(item.transform,new Pose(Vector3.Lerp(start.position,target.position,t),Quaternion.Slerp(start.rotation,target.rotation,t)));yield return null;}
         }
         static IEnumerator Relay(IEnumerator sequence){while(sequence.MoveNext())yield return sequence.Current;}
-        static IEnumerator Issue(DclScenarioController owner,Action<DclPackingPad> receive)
+        internal static IEnumerator Issue(DclScenarioController owner,Action<DclPackingPad> receive)
         {
             var packing=owner.Trauma.Packing;
             if(!packing.UsesSupply){foreach(var pad in packing.Pads)if(!pad.evidence.everUsed&&!pad.reservedForCompression){receive(pad);yield break;}throw new Exception("No unused pad available.");}
@@ -27,6 +27,8 @@ namespace Surgery
             var liver=trauma.Anatomy.LiverWound.parent;var liverHome=new Pose(liver.localPosition,liver.localRotation);
             check(trauma!=null&&trauma.Anatomy.UsesXrHands,"full scenario uses actual XR hand meshes");
             check(trauma.Anatomy.PackingTargets.Length==8,"authored four quadrants have two distinct targets each");
+            owner.RefreshPresentation();check(!trauma.Anatomy.AssistantVisible,"training packing hides organ assistance hands");
+            foreach(var hand in owner.Access.OpeningAssistance.Hands)check(!hand.gameObject.activeInHierarchy,"training packing also hides retractor hands");
             DclPackingPad pausedPad=null;var issuing=Issue(owner,p=>pausedPad=p);while(issuing.MoveNext())yield return issuing.Current;
             pausedPad.item.simulateHeld=true;owner.HandleAction(6);yield return null;
             // Pause is latched by the scenario Update; physics may finish a step before that boundary.

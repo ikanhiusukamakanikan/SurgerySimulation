@@ -47,9 +47,9 @@ namespace Surgery
             foreach(var material in materials)
             {
                 if(!material)continue;string m=material.name;
-                if(m.StartsWith("Skin",StringComparison.OrdinalIgnoreCase)||m.StartsWith("Lung",StringComparison.OrdinalIgnoreCase)||m.Equals("Intestine",StringComparison.OrdinalIgnoreCase)||m.StartsWith("Myocard",StringComparison.OrdinalIgnoreCase))return true;
+                if(DclArt.IsSkin(material)||m.StartsWith("Lung",StringComparison.OrdinalIgnoreCase)||m.Equals("Intestine",StringComparison.OrdinalIgnoreCase)||m.StartsWith("Myocard",StringComparison.OrdinalIgnoreCase))return true;
             }
-            return n=="liver"||n=="spleen"||n=="stomach"||n=="pancreas"||n=="gallbladder"||n=="urinary bladder"||n=="rectum"||n=="caecum"||n=="cecum"||n=="oesophagus"||n=="esophagus"||n=="heart"||n.StartsWith("kidney",StringComparison.Ordinal)||n.StartsWith("suprarenal gland",StringComparison.Ordinal)||n=="left atrium"||n=="right atrium"||n=="left ventricle"||n=="right ventricle";
+            return n=="liver"||n=="spleen"||n=="stomach"||n=="duodenum"||n=="jejunum"||n=="ileum"||n.Contains("colon")||n=="pancreas"||n=="gallbladder"||n=="urinary bladder"||n=="rectum"||n=="caecum"||n=="cecum"||n=="oesophagus"||n=="esophagus"||n=="heart"||n.StartsWith("kidney",StringComparison.Ordinal)||n.StartsWith("suprarenal gland",StringComparison.Ordinal)||n=="left atrium"||n=="right atrium"||n=="left ventricle"||n=="right ventricle";
         }
         public void SetWindow(bool active)
         {

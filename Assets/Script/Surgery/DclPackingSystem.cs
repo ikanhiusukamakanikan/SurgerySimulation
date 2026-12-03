@@ -109,7 +109,7 @@ namespace Surgery
         public void RefreshSupply()
         {
             if(!UsesSupply)return;
-            bool active=supplyEnabled&&owner.ClinicalActive&&(owner.Phase==DclPhase.Packing||owner.Phase==DclPhase.Pringle);
+            bool active=supplyEnabled&&owner.ClinicalActive&&(owner.FreeAssessment||owner.Phase==DclPhase.Packing||owner.Phase==DclPhase.Pringle);
             if(!ReadyPad&&active)foreach(var pad in Pads)if(!pad.Issued&&!pad.IsSupply)
             {
                 ReadyPad=pad;pad.IsSupply=true;pad.gameObject.name="Bandage supply (grab here)";pad.gameObject.SetActive(true);

@@ -20,6 +20,7 @@ namespace Surgery
         readonly HashSet<string> declarations=new HashSet<string>();
         static readonly string[] quadrantKeys={"quadrant:0","quadrant:1","quadrant:2","quadrant:3"};
         public DclPenaltyTracker Tracker {get;private set;}
+        public DclPenaltyProfile Profile=>profile;
         public float ActiveSeconds {get;private set;}
         public float ContinuousOcclusion {get;private set;}
         public bool OcclusionWarning=>ContinuousOcclusion>=profile.occlusionWarningSeconds;
@@ -51,7 +52,7 @@ namespace Surgery
         {
             if(!Active)return;
             if(e.action=="early_clamp_release"){pendingEarlyRelease=true;return;}
-            if(e.action=="clamp_rejected")Record(Next("clamp-attempt"),DclPenaltyKind.RejectedClamp,e.target,"applier",e.value);
+            if(e.action=="clamp_rejected"||e.action=="clamp_misplaced")Record(Next("clamp-attempt"),DclPenaltyKind.RejectedClamp,e.target,"applier",e.value);
             if(e.action=="clamp_wrong_structure")Record(Next("wrong-clamp"),DclPenaltyKind.WrongClamp,e.target,"bulldog",e.value);
             if(e.action=="clot_wrong_release")Record(Next("clot-release"),DclPenaltyKind.ClotDisposal,e.target,"hand","Clot released outside disposal tray");
             if(owner.Trauma==null||!int.TryParse(e.target,out int id)||id<0||id>=owner.Trauma.Packing.Pads.Length)return;
@@ -152,11 +153,11 @@ namespace Surgery
             if(!Active)return;
             owner.Recorder.Log(owner.Phase,"stage_completion_declared");
             var t=owner.Trauma;if(t==null)return;
-            if(owner.Phase==DclPhase.Packing)
+            if(owner.Phase==DclPhase.Packing||owner.FreeAssessment)
             {
                 for(int q=0;q<4;q++)if(t.Packing.Effectiveness(q)<1&&declarations.Add(quadrantKeys[q]))Record(Next("declaration:"+quadrantKeys[q]),DclPenaltyKind.MissingQuadrant,q.ToString(),"confirmation","Required quadrant not effective at explicit completion declaration");
             }
-            if(owner.Phase!=DclPhase.Pringle)return;
+            if(owner.Phase!=DclPhase.Pringle&&!owner.FreeAssessment)return;
             if((t.Bleeding.LiverFraction>0.2f||!t.Packing.Complete||!owner.Injuries.ControlAchieved)&&declarations.Add("control"))Record(Next("declaration:control"),DclPenaltyKind.UncontrolledDeclaration,"hemorrhage control","confirmation","Uncontrolled bleeding at explicit completion declaration");
             if(t.Tool.Closed&&declarations.Add("clamp"))Record(Next("declaration:clamp"),DclPenaltyKind.ClampLeftClosed,"bulldog","confirmation","This scenario requires clamp release before completion");
             if(InventoryMismatch()&&declarations.Add("inventory"))Record(Next("declaration:inventory"),DclPenaltyKind.InventoryMismatch,"inventory","confirmation","At least one instrument or pad has no reconciled location");
@@ -200,6 +201,8 @@ namespace Surgery
                     case DclPenaltyKind.BowelPerforation:available=owner.Injuries.HasType(DclInjuryType.Bowel);detail="Committed cut through configured representative wall thickness";break;
                     case DclPenaltyKind.OrganTear:available=owner.Injuries.HasType(DclInjuryType.SolidOrgan);break;
                     case DclPenaltyKind.VesselInjury:available=owner.Injuries.HasType(DclInjuryType.Vessel);break;
+                    case DclPenaltyKind.PackingBeforeEvacuation:case DclPenaltyKind.ClampBeforePacking:case DclPenaltyKind.ClampBeforeEvacuation:
+                        available=owner.Trauma!=null&&owner.mode==DclMode.Assessment;detail="Assessment procedure order, once per unresolved prerequisite";break;
                     case DclPenaltyKind.BileDuctInjury:available=owner.Injuries.HasType(DclInjuryType.BileDuct);break;
                     case DclPenaltyKind.OffCorridor:case DclPenaltyKind.ObstructedSuction:case DclPenaltyKind.ClotDisposal:break;
                     default:available=owner.Trauma!=null;break;

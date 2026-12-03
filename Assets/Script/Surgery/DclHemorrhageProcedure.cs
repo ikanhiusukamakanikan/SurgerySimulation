@@ -52,6 +52,7 @@ namespace Surgery
         }
         public void Tick(float dt)
         {
+            if(owner.FreeAssessment){owner.Assessment.Tick(dt);return;}
             bool packing=owner.Phase==DclPhase.Packing,pringle=owner.Phase==DclPhase.Pringle;
             if(packing&&dt>0)
             {
@@ -106,6 +107,11 @@ namespace Surgery
             }
             bool visible=owner.Phase==DclPhase.Evacuation||packing||pringle;
             Bleeding.Tick(dt,visible,owner.Phase==DclPhase.Evacuation,Tool.Closed);
+        }
+        public void AddAssessmentTime(float dt)
+        {
+            if(owner.Phase==DclPhase.Packing)PackingSeconds+=dt;
+            if(owner.Phase==DclPhase.Pringle)PringleSeconds+=dt;
         }
         void SetStep(DclPringleStep step)
         {
