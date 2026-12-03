@@ -1,0 +1,29 @@
+KATALOG TEKSTUR GRATIS - HumanTexture
+Diverifikasi 2026-12-03. Hanya mengunduh dan menyalin gambar asli dari sumber; tidak membuat tekstur/map baru.
+
+Paket baru: 13 set, termasuk 8 variasi kulit, 1 jaringan organ generik, dan 4 kandidat dari model organ/pencernaan.
+Folder Skin/ yang Anda berikan tetap utuh.
+
+MULAI DARI SINI
+- Skin_Variations/ShareTextures_HumanSkin_01_2K sampai 05_2K: 5 variasi 2K, Base Color + Normal + AO + Height + Smoothness, juga Metallic dan Edge.
+- Skin_Variations/TextureCan_Skin_0001_2K: kulit 2K lengkap, tambahan Subsurface, Normal OpenGL dan DirectX.
+- Organ_Candidates/Generic_Tissue/TextureCan_Others_0001_2K: jaringan berdarah/lipatan generik 2K, Base Color + Normal GL/DX + AO + Height + Roughness. Sumber menyebut pemakaian untuk organ/monster; bukan tekstur spesifik organ sehat.
+
+KANDIDAT YANG PERLU DITINJAU
+- Skin_Variations/human_skin_001: 1K, memiliki SPEC, tanpa Roughness/Smoothness yang tegas.
+- Skin_Variations/human_skin_002: file publik yang diunduh 2K. Halaman menyebut Roughness, nama file SPEC; konvensi reflektansi perlu dicek.
+- Organ_Candidates/Optional_SourceModel_Textures/Liver_Grab3D_4K, Lungs_Grab3D_4K, Stomach_Grab3D_4K: Base Color + Normal + Roughness + Metallic, TANPA AO dan Height. Pembuat mengungkapkan asal AI-assisted. Ini aset yang sudah ada dari penyedia, bukan dibuat oleh asisten.
+- Organ_Candidates/Optional_SourceModel_Textures/DigestiveSystem_Grab3D_2K: set pencernaan bersama untuk peninjauan usus halus/besar. Dibuat prosedural oleh penyedia (kode dibantu AI), bukan gambar/mesh generatif. TANPA AO dan Height. Bukan dua paket terpisah khusus usus halus dan usus besar.
+- Peta dari model organ memerlukan pemeriksaan kecocokan UV/tiling sebelum dipakai pada mesh proyek. Model 3D sumber tidak dipasang/diimpor ke scene.
+
+LISENSI
+- TextureCan, 3DTextures.me dan Grab3D menyatakan CC0 1.0; tautan sumber dan lisensi ada di SOURCE.txt setiap set.
+- ShareTextures memakai lisensi Custom CC0-based: gratis untuk proyek pribadi, pendidikan dan komersial, tetapi redistribusi file mentah di situs/plugin/koleksi dibatasi. Periksa SOURCE.txt sebelum menerbitkan ulang berkas mentah.
+
+INVENTARIS
+- texture_catalog.csv: tabel set, map, lisensi, sumber dan kekurangan.
+- texture_manifest.json: dimensi aktual, ukuran file dan SHA-256 setiap gambar.
+- SOURCE.txt tiap set: sumber unduh dan catatan pemakaian.
+- PROVIDER_LICENSE.txt dan PROVIDER_MANIFEST.json: keterangan asli penyedia untuk kandidat Grab3D.
+
+Batas hasil: belum ditemukan paket gratis spesifik tiap organ sehat dengan SEMUA Base Color/Normal/Roughness/AO/Height yang dapat diverifikasi dan diunduh. Kandidat tidak lengkap tidak disamarkan sebagai paket lengkap. Jangan menganggap material organ telah siap diterapkan otomatis.

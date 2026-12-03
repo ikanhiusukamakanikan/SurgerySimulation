@@ -1,0 +1,21 @@
+{
+  "source_sha256": "84e27208a721e7963c301a80b318a7e054706ea92de554f9fa100f38bd0fd689",
+  "sets": [
+    "Liver",
+    "Spleen",
+    "Kidneys",
+    "Stomach",
+    "SmallIntestine",
+    "LargeIntestine",
+    "Omentum",
+    "AbdominalSkin",
+    "Gallbladder",
+    "Pancreas"
+  ],
+  "elapsed_seconds": 289.73,
+  "source_not_saved": true,
+  "resolution": [
+    2048,
+    2048
+  ]
+}

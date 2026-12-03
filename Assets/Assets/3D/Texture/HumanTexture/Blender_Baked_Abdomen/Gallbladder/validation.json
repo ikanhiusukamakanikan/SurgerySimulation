@@ -1,0 +1,178 @@
+{
+  "set": "Gallbladder",
+  "png_count": 7,
+  "all_png_hashes_verified": true,
+  "uv": {
+    "uv_faces": 722,
+    "uv_vertices": 2166,
+    "uv_area": 0.4851705234520909,
+    "degenerate_uv_faces": 0,
+    "coverage_test_resolution": 256,
+    "covered_samples": 31805,
+    "overlapping_samples": 0
+  },
+  "base_color_interior_mean_rgb": [
+    109.0,
+    152.0,
+    78.0
+  ],
+  "packed_channels_verified": true,
+  "fbx_binary_verified": true,
+  "preview_render_verified": true,
+  "preview_path": "outputs/AnatomyBake/Previews/Gallbladder.png",
+  "unity_import_settings_authored": true,
+  "unity_editor_validation_run": true,
+  "images": [
+    {
+      "file": "Gallbladder_BaseColor.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          109
+        ],
+        [
+          0,
+          152
+        ],
+        [
+          0,
+          78
+        ]
+      ],
+      "bytes": 104890,
+      "sha256_verified": true
+    },
+    {
+      "file": "Gallbladder_Roughness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          89,
+          128
+        ],
+        [
+          89,
+          128
+        ],
+        [
+          89,
+          128
+        ]
+      ],
+      "bytes": 104455,
+      "sha256_verified": true
+    },
+    {
+      "file": "Gallbladder_Metallic.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 55235,
+      "sha256_verified": true
+    },
+    {
+      "file": "Gallbladder_NormalGL.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          124,
+          133
+        ],
+        [
+          125,
+          131
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "bytes": 70515,
+      "sha256_verified": true
+    },
+    {
+      "file": "Gallbladder_AO.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "bytes": 414558,
+      "sha256_verified": true
+    },
+    {
+      "file": "Gallbladder_Smoothness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          127,
+          166
+        ],
+        [
+          127,
+          166
+        ],
+        [
+          127,
+          166
+        ]
+      ],
+      "bytes": 104455,
+      "sha256_verified": true
+    },
+    {
+      "file": "Gallbladder_MetallicSmoothness.png",
+      "mode": "RGBA",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          127,
+          166
+        ]
+      ],
+      "bytes": 123766,
+      "sha256_verified": true
+    }
+  ],
+  "unity_material_import_passed": true,
+  "material_path": "Assets/Assets/3D/Material/HumanModel/Baked/Gallbladder_Baked.mat",
+  "material_guid": "9668bc6ffc394cdd8506fdeddbf2f3c0",
+  "main_scene_applied": true,
+  "main_scene_mesh_assets": [
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Gallbladder.asset"
+  ]
+}

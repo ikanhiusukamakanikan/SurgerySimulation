@@ -1,0 +1,179 @@
+{
+  "set": "Kidneys",
+  "png_count": 7,
+  "all_png_hashes_verified": true,
+  "uv": {
+    "uv_faces": 5304,
+    "uv_vertices": 15912,
+    "uv_area": 0.575298885438476,
+    "degenerate_uv_faces": 0,
+    "coverage_test_resolution": 256,
+    "covered_samples": 37701,
+    "overlapping_samples": 0
+  },
+  "base_color_interior_mean_rgb": [
+    87.0,
+    41.0,
+    0.0
+  ],
+  "packed_channels_verified": true,
+  "fbx_binary_verified": true,
+  "preview_render_verified": true,
+  "preview_path": "outputs/AnatomyBake/Previews/Kidneys.png",
+  "unity_import_settings_authored": true,
+  "unity_editor_validation_run": true,
+  "images": [
+    {
+      "file": "Kidneys_BaseColor.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          87
+        ],
+        [
+          0,
+          41
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 119509,
+      "sha256_verified": true
+    },
+    {
+      "file": "Kidneys_Roughness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "bytes": 59578,
+      "sha256_verified": true
+    },
+    {
+      "file": "Kidneys_Metallic.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 55235,
+      "sha256_verified": true
+    },
+    {
+      "file": "Kidneys_NormalGL.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          121,
+          138
+        ],
+        [
+          123,
+          133
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "bytes": 105567,
+      "sha256_verified": true
+    },
+    {
+      "file": "Kidneys_AO.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          16,
+          255
+        ],
+        [
+          16,
+          255
+        ],
+        [
+          16,
+          255
+        ]
+      ],
+      "bytes": 1388668,
+      "sha256_verified": true
+    },
+    {
+      "file": "Kidneys_Smoothness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ]
+      ],
+      "bytes": 59578,
+      "sha256_verified": true
+    },
+    {
+      "file": "Kidneys_MetallicSmoothness.png",
+      "mode": "RGBA",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          127,
+          127
+        ]
+      ],
+      "bytes": 78303,
+      "sha256_verified": true
+    }
+  ],
+  "unity_material_import_passed": true,
+  "material_path": "Assets/Assets/3D/Material/HumanModel/Baked/Kidneys_Baked.mat",
+  "material_guid": "8bba0e9abb1941f19f749fa82053fc74",
+  "main_scene_applied": true,
+  "main_scene_mesh_assets": [
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Kidney.l.asset",
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Kidney.r.asset"
+  ]
+}

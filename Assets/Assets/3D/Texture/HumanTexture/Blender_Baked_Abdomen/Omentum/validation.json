@@ -1,0 +1,199 @@
+{
+  "set": "Omentum",
+  "png_count": 8,
+  "all_png_hashes_verified": true,
+  "uv": {
+    "uv_faces": 5384,
+    "uv_vertices": 16152,
+    "uv_area": 0.5005778809457133,
+    "degenerate_uv_faces": 0,
+    "coverage_test_resolution": 256,
+    "covered_samples": 32803,
+    "overlapping_samples": 0
+  },
+  "base_color_interior_mean_rgb": [
+    231.0,
+    159.0,
+    78.0
+  ],
+  "packed_channels_verified": true,
+  "fbx_binary_verified": true,
+  "preview_render_verified": true,
+  "preview_path": "outputs/AnatomyBake/Previews/Omentum.png",
+  "unity_import_settings_authored": true,
+  "unity_editor_validation_run": true,
+  "images": [
+    {
+      "file": "Omentum_BaseColor.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          231
+        ],
+        [
+          0,
+          159
+        ],
+        [
+          0,
+          78
+        ]
+      ],
+      "bytes": 128807,
+      "sha256_verified": true
+    },
+    {
+      "file": "Omentum_Roughness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          81,
+          128
+        ],
+        [
+          81,
+          128
+        ],
+        [
+          81,
+          128
+        ]
+      ],
+      "bytes": 128686,
+      "sha256_verified": true
+    },
+    {
+      "file": "Omentum_Metallic.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 55235,
+      "sha256_verified": true
+    },
+    {
+      "file": "Omentum_NormalGL.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          250
+        ],
+        [
+          0,
+          254
+        ],
+        [
+          1,
+          255
+        ]
+      ],
+      "bytes": 2902812,
+      "sha256_verified": true
+    },
+    {
+      "file": "Omentum_AO.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "bytes": 1963750,
+      "sha256_verified": true
+    },
+    {
+      "file": "Omentum_BumpHeight.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          225
+        ],
+        [
+          0,
+          225
+        ],
+        [
+          0,
+          225
+        ]
+      ],
+      "bytes": 1433778,
+      "sha256_verified": true
+    },
+    {
+      "file": "Omentum_Smoothness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          127,
+          174
+        ],
+        [
+          127,
+          174
+        ],
+        [
+          127,
+          174
+        ]
+      ],
+      "bytes": 128686,
+      "sha256_verified": true
+    },
+    {
+      "file": "Omentum_MetallicSmoothness.png",
+      "mode": "RGBA",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          127,
+          174
+        ]
+      ],
+      "bytes": 148705,
+      "sha256_verified": true
+    }
+  ],
+  "unity_material_import_passed": true,
+  "material_path": "Assets/Assets/3D/Material/HumanModel/Baked/Omentum_Baked.mat",
+  "material_guid": "c8137d732cb2456983fdc8cc82d4e3a4",
+  "main_scene_applied": true,
+  "main_scene_mesh_assets": [
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Greater omentum.asset",
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Lesser omentum.asset"
+  ]
+}

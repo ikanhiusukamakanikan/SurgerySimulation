@@ -1,0 +1,51 @@
+{
+ "slug": "human-lungs",
+ "triangles": 410556,
+ "texture_px": 4096,
+ "triangles_light": 205278,
+ "texture_px_light": 1024,
+ "files": {
+  "glb": {
+   "name": "human-lungs.glb",
+   "bytes": 15591948
+  },
+  "blend": {
+   "name": "human-lungs.blend",
+   "bytes": 19293665
+  },
+  "fbx": {
+   "name": "human-lungs.fbx",
+   "bytes": 26181980
+  },
+  "obj": {
+   "name": "human-lungs-obj.zip",
+   "bytes": 12036960
+  },
+  "usdz": {
+   "name": "human-lungs.usdz",
+   "bytes": 24136472
+  },
+  "glb_light": {
+   "name": "human-lungs-light.glb",
+   "bytes": 6448096
+  },
+  "fbx_light": {
+   "name": "human-lungs-light.fbx",
+   "bytes": 12602028
+  }
+ },
+ "extras": {
+  "license": "CC0-1.0",
+  "source": "grab3d.com",
+  "dimensions_m": "0.235 x 0.147 x 0.300",
+  "triangles": 410556,
+  "variant": "download",
+  "generator": "Created by grab3d",
+  "created": "2026-09-28"
+ },
+ "origin": {
+  "method": "ai-assisted",
+  "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender.",
+  "ai_content": true
+ }
+}

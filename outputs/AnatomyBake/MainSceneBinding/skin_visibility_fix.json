@@ -1,0 +1,11 @@
+{
+  "fixed": true,
+  "root_cause": "Baked skin recognition depended on a material name Unity synchronized to its filename; the fitted incision surface could project onto other skin instead of the baked anterior abdomen.",
+  "fix": "Explicit DclTissue=Skin material tag and shared filename-aware skin classification used by calibration, masking, collision and tissue profile resolution.",
+  "material_file": "Assets/Assets/3D/Material/HumanModel/Baked/AbdominalSkin_Baked.mat",
+  "filename_preserved": true,
+  "material_reimport_verified": true,
+  "six_baked_skin_regions_verified": true,
+  "fitted_surface_projection_verified": true,
+  "four_phase_checks_passed": 362
+}

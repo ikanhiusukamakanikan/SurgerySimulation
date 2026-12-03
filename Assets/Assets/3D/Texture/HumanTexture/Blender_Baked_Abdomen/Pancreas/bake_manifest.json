@@ -1,0 +1,131 @@
+{
+  "key": "Pancreas",
+  "label": "Pankreas",
+  "source_blend": "Assets/Assets/3D/Blender/HumanModel.blend",
+  "source_sha256": "84e27208a721e7963c301a80b318a7e054706ea92de554f9fa100f38bd0fd689",
+  "blender": "5.3.0",
+  "resolution": [
+    2048,
+    2048
+  ],
+  "source_objects": [
+    {
+      "object": "Pancreas",
+      "type": "MESH",
+      "evaluated_vertices": 866,
+      "evaluated_faces": 1696,
+      "materials": [
+        "Gland"
+      ],
+      "source_uv": []
+    }
+  ],
+  "source_materials": [
+    {
+      "material": "Gland",
+      "pbr_group_path": [],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.8000000715255737,
+            0.263947069644928,
+            0.13236472010612488,
+            1.0
+          ],
+          "linked": true
+        },
+        "Roughness": {
+          "value": 0.21474356949329376,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": false
+        },
+        "Subsurface Weight": {
+          "value": 1.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.5,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      }
+    }
+  ],
+  "maps": [
+    {
+      "file": "Pancreas_BaseColor.png",
+      "color_space": "sRGB",
+      "sha256": "ab44b39628b49b2eaca92017fb7722d6cd40964e498790f6fb4f8e9816e97353"
+    },
+    {
+      "file": "Pancreas_Roughness.png",
+      "color_space": "Non-Color",
+      "sha256": "866e328d8797640326df06959e7c93a086ba5535fc07d2e9bacb1308feefb373"
+    },
+    {
+      "file": "Pancreas_Metallic.png",
+      "color_space": "Non-Color",
+      "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+    },
+    {
+      "file": "Pancreas_NormalGL.png",
+      "color_space": "Non-Color",
+      "sha256": "1c143fb18e97b4e79acb5c34206280f68225a2536efb1b843f6d92ae6f0faf4b"
+    },
+    {
+      "file": "Pancreas_AO.png",
+      "color_space": "Non-Color",
+      "sha256": "0cc1d89b5887e52c275b1540116631df42e8a503cb879e39c156f0635850b655"
+    },
+    {
+      "file": "Pancreas_Smoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "de7b8f5b3b670f644d4bbf8c6bb9374fef16b0f984d86a583b9a7db96dbb14e2"
+    },
+    {
+      "file": "Pancreas_MetallicSmoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "41bde68a2b52c551f721726f95d7c7eb4a1fe246336c93ef9ca36f22a3636f24"
+    }
+  ],
+  "ao_samples": 128,
+  "other_samples": 16,
+  "padding_pixels": 16,
+  "uv_method": "Multi-object Smart UV Project on evaluated mesh copies",
+  "uv_angle_degrees": 45,
+  "pre_bake_uv_validation": {
+    "resolution": 512,
+    "covered_samples": 87483,
+    "overlapping_samples": 0,
+    "overlap_fraction": 0.0,
+    "uv_area": 0.33368959189526326,
+    "degenerate_triangles": 0
+  },
+  "ao_context": "Self occlusion plus other meshes in this organ set; other anatomy excluded",
+  "base_color_method": "Original Principled Base Color input, EMIT bake without lighting",
+  "normal_method": "Original PBR closure, tangent +Y, includes linked bump if present",
+  "procedural_bump_preserved": false,
+  "bump_height_note": null,
+  "original_mesh_compatible": false,
+  "requires_mesh": "Pancreas_BakeUV.fbx",
+  "not_transferred": [
+    "comic / rim / lighting effects",
+    "cross-section clipping",
+    "subsurface scattering and transmission shader behavior"
+  ],
+  "preview": "outputs/AnatomyBake/Previews/Pancreas.png"
+}

@@ -1,0 +1,187 @@
+{
+  "set": "AbdominalSkin",
+  "png_count": 7,
+  "all_png_hashes_verified": true,
+  "uv": {
+    "uv_faces": 1424,
+    "uv_vertices": 4272,
+    "uv_area": 0.6100781392548529,
+    "degenerate_uv_faces": 0,
+    "coverage_test_resolution": 256,
+    "covered_samples": 39967,
+    "overlapping_samples": 0
+  },
+  "base_color_interior_mean_rgb": [
+    212.03790627267495,
+    150.52831085645659,
+    128.92466284684866
+  ],
+  "packed_channels_verified": true,
+  "fbx_binary_verified": true,
+  "preview_render_verified": true,
+  "preview_path": "outputs/AnatomyBake/Previews/AbdominalSkin.png",
+  "unity_import_settings_authored": true,
+  "unity_editor_validation_run": true,
+  "images": [
+    {
+      "file": "AbdominalSkin_BaseColor.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          221
+        ],
+        [
+          0,
+          151
+        ],
+        [
+          0,
+          136
+        ]
+      ],
+      "bytes": 92927,
+      "sha256_verified": true
+    },
+    {
+      "file": "AbdominalSkin_Roughness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          124,
+          128
+        ],
+        [
+          124,
+          128
+        ],
+        [
+          124,
+          128
+        ]
+      ],
+      "bytes": 91572,
+      "sha256_verified": true
+    },
+    {
+      "file": "AbdominalSkin_Metallic.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 55235,
+      "sha256_verified": true
+    },
+    {
+      "file": "AbdominalSkin_NormalGL.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          126,
+          129
+        ],
+        [
+          123,
+          129
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "bytes": 66743,
+      "sha256_verified": true
+    },
+    {
+      "file": "AbdominalSkin_AO.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "bytes": 1635158,
+      "sha256_verified": true
+    },
+    {
+      "file": "AbdominalSkin_Smoothness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          127,
+          131
+        ],
+        [
+          127,
+          131
+        ],
+        [
+          127,
+          131
+        ]
+      ],
+      "bytes": 91578,
+      "sha256_verified": true
+    },
+    {
+      "file": "AbdominalSkin_MetallicSmoothness.png",
+      "mode": "RGBA",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          127,
+          131
+        ]
+      ],
+      "bytes": 110220,
+      "sha256_verified": true
+    }
+  ],
+  "unity_material_import_passed": true,
+  "material_path": "Assets/Assets/3D/Material/HumanModel/Baked/AbdominalSkin_Baked.mat",
+  "material_guid": "4f947be03113437baa6146dd543fc8a9",
+  "main_scene_applied": true,
+  "main_scene_mesh_assets": [
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Epigastric region.l.asset",
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Epigastric region.r.asset",
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Hypogastric region.l.asset",
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Hypogastric region.r.asset",
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Umbilical region.l.asset",
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Umbilical region.r.asset"
+  ],
+  "runtime_skin_visibility_passed": true,
+  "classification_tag": "DclTissue=Skin",
+  "render_before_incision": "outputs/AnatomyBake/MainSceneBinding/closed-field.png",
+  "render_after_incision": "outputs/AnatomyBake/MainSceneBinding/open-field.png"
+}

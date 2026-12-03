@@ -1,0 +1,62 @@
+[
+  {
+    "group": "human_skin_001",
+    "id": "19S5VjX3zebMnIN_fi1Gn5MrBsOTuobqH",
+    "filename": "Human_skin_001_COLOR.jpg"
+  },
+  {
+    "group": "human_skin_001",
+    "id": "1a8GJWCnsDpzLC5vwopB5tBkfSbJGczl2",
+    "filename": "Human_skin_001_DISP.jpg"
+  },
+  {
+    "group": "human_skin_001",
+    "id": "1NGVMKqoZFSBDC9OmH7I6LQXTerqr3Fx2",
+    "filename": "Human_skin_001_NRM.jpg"
+  },
+  {
+    "group": "human_skin_001",
+    "id": "1JrrKnijJEMD4zhRul-yuKogeYI4OwYXj",
+    "filename": "Human_skin_001_OCC.jpg"
+  },
+  {
+    "group": "human_skin_001",
+    "id": "1qz6B-_SKd9bWscMlBRAEuqZ7YDlQekGZ",
+    "filename": "Human_skin_001_render.jpg"
+  },
+  {
+    "group": "human_skin_001",
+    "id": "1LKoJHgxNTcVYkB8jLDMgaINjPRDRdQFD",
+    "filename": "Human_skin_001_SPEC.jpg"
+  },
+  {
+    "group": "human_skin_002",
+    "id": "1NvAqRtopHsYAgjACRxJGlg3PWWw-KYMn",
+    "filename": "Material_692.png"
+  },
+  {
+    "group": "human_skin_002",
+    "id": "108LHJUJ6pyl4aNmKts87g-seGSWbUUO6",
+    "filename": "Skin_Human_002_COLOR.png"
+  },
+  {
+    "group": "human_skin_002",
+    "id": "1xbv68namYl4PHCsjdg77vFIgFWji7w2l",
+    "filename": "Skin_Human_002_DISP.png"
+  },
+  {
+    "group": "human_skin_002",
+    "id": "1R6ZojmZaLstnF15PzSfpOFoUk63ciS3S",
+    "filename": "Skin_Human_002_NRM.png"
+  },
+  {
+    "group": "human_skin_002",
+    "id": "1-ppXKoAN-avbKmfV8dDUgcWDzAFxulFu",
+    "filename": "Skin_Human_002_OCC.png"
+  },
+  {
+    "group": "human_skin_002",
+    "id": "1nZb_n3eqJRQ9jakh-I5qsFabfrk6X3X_",
+    "filename": "Skin_Human_002_SPEC.png"
+  }
+]

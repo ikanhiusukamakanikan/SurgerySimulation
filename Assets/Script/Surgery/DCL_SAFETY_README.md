@@ -4,9 +4,9 @@ The four-phase scene loads `Resources/Dcl/Default Penalties.asset` through its s
 
 ## Player behavior
 
-- Task scores keep their existing formulas. The separate prototype safety index is `max(0, 100 - unique incident points)`. The raw penalty total and bars may exceed 100.
+- Training task scores keep their existing formulas. The prototype safety index is `max(0, 100 - unique incident points)`. Assessment additionally deducts sequence mistakes and recorded placement mistakes from its final task score, clamped to 0?100. The raw safety penalty total and bars may exceed 100.
 - Results open Overview with four **Highest Penalty Occurrence** bars on a common scale, sorted by total impact / severity / count / rule ID. **Penalty Analysis** pages every category and its individual incidents. Recommendations and Additional Data are separate tabs. See [authored UI assets](DCL_UI_README.md). Spatial incision evidence remains in the exported report.
-- **Check/Complete stage** is an explicit declaration. It checks required packing, control, final clamp release and inventory. Correct phase completion retains its automatic gates. Repeated declaration of an unchanged unresolved condition is charged once; moving an unrelated pad does not create another missing-quadrant error.
+- **Check/Complete stage** is an explicit declaration. It checks required packing, control, final clamp release and inventory. Training phase completion retains its automatic gates. Assessment exposes packing, suction and clamp work together after mandatory incision and is submitted explicitly with **Selesaikan Ujian / Finish Assessment** on the Clinical HUD; missing work receives partial or zero task credit and is listed in results. Repeated declaration of an unchanged unresolved condition is charged once; moving an unrelated pad does not create another missing-quadrant error.
 - Training displays the incident type immediately; Assessment records the same points and provides a generic safety message until debrief. Hints and ghost toggles are not safety penalties. Occlusion warnings remain visible in both modes.
 - **Simulation stopped** is a terminal clinical state. The current phase remains visible, the attempt is incomplete, cutting/aspiration/placement/actuation, blood generation and all scored clocks stop. The warning explains the reason. Menu interaction, releasing instruments, result review and restart remain available. Pause/resume cannot resume a stopped attempt. Restart waits for tool release and clears the previous clinical state after saving its report.
 
@@ -20,7 +20,7 @@ Wrong pad pose, extra pads, insufficient packing, rejected clamp attempts, prema
 
 ## Default rules
 
-Rubric **prototype-penalties-2** uses 1 point for recoverable interaction mistakes and 2 points for incomplete stage declarations or off-corridor incision strokes. Each distinct incident is charged once; completing the required correction still gates phase progression. The exported rubric version/configuration distinguishes these weights from older attempts.
+Rubric **prototype-penalties-3** uses 1 point for recoverable interaction mistakes and 2 points for incomplete stage declarations or off-corridor incision strokes. Each distinct incident is charged once; completing the required correction still gates phase progression. The exported rubric version/configuration distinguishes these weights from older attempts.
 
 | ID | Incident | Points |
 | --- | --- | ---: |
@@ -44,6 +44,9 @@ Rubric **prototype-penalties-2** uses 1 point for recoverable interaction mistak
 | P18 | Final declaration with clamp still closed | 2 |
 | P19 | Unreconciled inventory at final declaration | 2 per unresolved audit |
 | P20 | New bile-duct injury | 30 |
+| P21 | Assessment pad release in patient before evacuation completes | 5 |
+| P22 | Assessment clamp closure after evacuation but before packing completes | 15 |
+| P23 | Assessment clamp closure before evacuation completes | 25 |
 
 P20 distinguishes bile-duct damage from vascular bleeding; its weight is another editable prototype value. Bowel and duct injuries have a distinct defect marker with limited surface oozing rather than an arterial jet. Contamination and bile transport are not fluid simulations.
 
@@ -63,11 +66,26 @@ P12 concerns an extra pad placed at a valid contact already occupied by effectiv
 
 Coverage is exported per rule as active / not available / disabled. The UI calls the safety index **prototype**, lists active detector coverage and uses N/A when no detector is active. It never claims measured traction, clamp force or comprehensive clinical safety. Candidate truncation is recorded in coverage details.
 
+
+## Assessment flow and final score
+
+Incision must open the abdomen first. Afterward phase labels follow the instrument being used; they do not grant or revoke access to another task. Picking up the applier lifts the liver; releasing it returns the liver, with an applied clamp parented to its anatomical target. Picking up an instrument alone is not a sequence error. Actual pad release in the patient and actual clamp closure trigger the order rules. Air/tray releases and subsequent corrective work are exempt.
+
+Default final-score deductions are 10 for early packing, 20 for clamping after evacuation while packing is incomplete, and 30 for clamping before evacuation. A clamp closure receives its single applicable category, and repeated closures with the same unmet prerequisites do not multiply the sequence deduction. Packing and clamp mistakes are distinct actions. These are editable simulation rubric weights, not validated clinical risk estimates. The penalty profile stores the separate final-score deductions and safety weights.
+
+Assessment scores reflect evacuation progress and clot disposal, effective quadrant coverage, and evidenced clamp application/observation/compression/release/return/residual suction. Untouched tasks receive zero, including their time component. P06/P11/P12/P14 placement incident points also reduce the final assessment task score. Other existing safety rules retain their safety-index role. A submitted attempt can have unfinished tasks; `submitted`, `allStepsComplete`, `missingSteps`, `rawScore`, `orderScoreDeduction`, and `placementScoreDeduction` make that distinction explicit in JSON and the summary CSV. Submitting freezes the procedure without requiring a successful automatic final phase.
+
+New unsupported injuries and actual wrong-structure clamping still stop the procedure. The warning includes the incident category, affected structure and stopping reason. The incident ID and target remain in the session report.
+
+Assistant gloves use a separate runtime material with 50% opacity (editable on the scenario profile). All assistant hand meshes, including retractor hands, are hidden during packing in both modes while organ-access motion remains functional. Training retains its guided sequence.
+
 ## Reports and checks
 
 `Application.persistentDataPath/DclSessions` contains the existing task JSON/CSV plus `-penalties.csv` and `-safety.csv`. JSON includes incidents, sorted aggregates, active simulation time, coverage, inventory, penalty configuration and stopping details. Event history is bounded at 20,000 entries; semantic detectors continue running after that cap and `eventsTruncated` is set.
 
-Run **Tools > Surgery > Run DCL Safety and Stop Checks**. The suite runs the real four-phase MainScene regression and additional incident, timer, pause, injury, terminal-state, chart and export checks. It produces `Library/dcl-penalty-checks.txt` and chart/warning screenshots. Android compilation and headset testing remain separate checks.
+Run **Tools > Surgery > Run DCL Safety and Stop Checks**. Assessment regression is available through `Surgery.Editor.DclAssessmentChecks.RunBatch` (Unity batch mode); it prepares the authored HUD, runs the real four-phase training and safety regressions, then exercises real incision, early pad/clamp procedures, grab-driven liver return, manual submission, weighted deductions and reset. It writes `Library/dcl-assessment-checks.txt` and assessment HUD/results captures.
+
+The safety suite runs the real four-phase MainScene regression and additional incident, timer, pause, injury, terminal-state, chart and export checks. It produces `Library/dcl-penalty-checks.txt` and chart/warning screenshots. Android compilation and headset testing remain separate checks.
 
 ## Clinical interpretation
 

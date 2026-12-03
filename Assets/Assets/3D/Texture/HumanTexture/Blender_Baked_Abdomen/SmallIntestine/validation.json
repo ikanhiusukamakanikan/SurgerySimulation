@@ -1,0 +1,179 @@
+{
+  "set": "SmallIntestine",
+  "png_count": 7,
+  "all_png_hashes_verified": true,
+  "uv": {
+    "uv_faces": 4514,
+    "uv_vertices": 13542,
+    "uv_area": 0.022309580210798464,
+    "degenerate_uv_faces": 0,
+    "coverage_test_resolution": 256,
+    "covered_samples": 1302,
+    "overlapping_samples": 0
+  },
+  "base_color_interior_mean_rgb": [
+    231.0,
+    140.0,
+    140.0
+  ],
+  "packed_channels_verified": true,
+  "fbx_binary_verified": true,
+  "preview_render_verified": true,
+  "preview_path": "outputs/AnatomyBake/Previews/SmallIntestine.png",
+  "unity_import_settings_authored": true,
+  "unity_editor_validation_run": true,
+  "images": [
+    {
+      "file": "SmallIntestine_BaseColor.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          231
+        ],
+        [
+          0,
+          140
+        ],
+        [
+          0,
+          140
+        ]
+      ],
+      "bytes": 522657,
+      "sha256_verified": true
+    },
+    {
+      "file": "SmallIntestine_Roughness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "bytes": 59578,
+      "sha256_verified": true
+    },
+    {
+      "file": "SmallIntestine_Metallic.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 55235,
+      "sha256_verified": true
+    },
+    {
+      "file": "SmallIntestine_NormalGL.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          35,
+          209
+        ],
+        [
+          24,
+          249
+        ],
+        [
+          145,
+          255
+        ]
+      ],
+      "bytes": 1294513,
+      "sha256_verified": true
+    },
+    {
+      "file": "SmallIntestine_AO.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "bytes": 1881580,
+      "sha256_verified": true
+    },
+    {
+      "file": "SmallIntestine_Smoothness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ]
+      ],
+      "bytes": 59578,
+      "sha256_verified": true
+    },
+    {
+      "file": "SmallIntestine_MetallicSmoothness.png",
+      "mode": "RGBA",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          127,
+          127
+        ]
+      ],
+      "bytes": 78303,
+      "sha256_verified": true
+    }
+  ],
+  "unity_material_import_passed": true,
+  "material_path": "Assets/Assets/3D/Material/HumanModel/Baked/SmallIntestine_Baked.mat",
+  "material_guid": "087441f3f4ee48cb9dd10ab1e09f62a3",
+  "main_scene_applied": true,
+  "main_scene_mesh_assets": [
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Duodenum.asset",
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Jejunum.asset"
+  ]
+}

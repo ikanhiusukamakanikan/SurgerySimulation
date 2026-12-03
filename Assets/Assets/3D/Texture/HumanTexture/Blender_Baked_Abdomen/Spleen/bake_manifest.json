@@ -1,0 +1,124 @@
+{
+  "key": "Spleen",
+  "label": "Limpa",
+  "source_blend": "Assets/Assets/3D/Blender/HumanModel.blend",
+  "source_sha256": "84e27208a721e7963c301a80b318a7e054706ea92de554f9fa100f38bd0fd689",
+  "blender": "5.3.0",
+  "resolution": [
+    2048,
+    2048
+  ],
+  "source_objects": [
+    {
+      "object": "Spleen",
+      "type": "MESH",
+      "evaluated_vertices": 68,
+      "evaluated_faces": 132,
+      "materials": [
+        "Organ"
+      ],
+      "source_uv": []
+    }
+  ],
+  "source_materials": [
+    {
+      "material": "Organ",
+      "pbr_group_path": [
+        "Organ"
+      ],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.09637333452701569,
+            0.025592945516109467,
+            0.004004873335361481,
+            1.0
+          ],
+          "linked": true
+        },
+        "Roughness": {
+          "value": 0.5,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": false
+        },
+        "Subsurface Weight": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.5,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      }
+    }
+  ],
+  "maps": [
+    {
+      "file": "Spleen_BaseColor.png",
+      "color_space": "sRGB",
+      "sha256": "8b96badf580eefbc2ace84ac8d722f21ac484f24e981ab53e490546e2d2e14c5"
+    },
+    {
+      "file": "Spleen_Roughness.png",
+      "color_space": "Non-Color",
+      "sha256": "762586d74e2de4c830d49562b8d9341dd3b42dd72bd7fa744ff43558772f46f6"
+    },
+    {
+      "file": "Spleen_Metallic.png",
+      "color_space": "Non-Color",
+      "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+    },
+    {
+      "file": "Spleen_NormalGL.png",
+      "color_space": "Non-Color",
+      "sha256": "c9f4ce3c0cacac123d2b3f9b89c224f188b4c945a99e94c6688dca0d4ecb8ffc"
+    },
+    {
+      "file": "Spleen_AO.png",
+      "color_space": "Non-Color",
+      "sha256": "abd925ce667ff0d20145cd3a75aba24e0f331e126f66b4e6ddc079c0691bb88f"
+    },
+    {
+      "file": "Spleen_Smoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "32e5f77f9805a4011038b8ae32bd5bb400a247a221a4b551f5671e0cea9e72d7"
+    },
+    {
+      "file": "Spleen_MetallicSmoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "82f270d6d8b7ab4f81fb2464afcdbc7e2985bc6f4e85bffcc0262d800b3d88cc"
+    }
+  ],
+  "ao_samples": 128,
+  "other_samples": 16,
+  "padding_pixels": 16,
+  "uv_method": "Multi-object Smart UV Project on evaluated mesh copies",
+  "ao_context": "Self occlusion plus other meshes in this organ set; other anatomy excluded",
+  "base_color_method": "Original Principled Base Color input, EMIT bake without lighting",
+  "normal_method": "Original PBR closure, tangent +Y, includes linked bump if present",
+  "procedural_bump_preserved": false,
+  "bump_height_note": null,
+  "original_mesh_compatible": false,
+  "requires_mesh": "Spleen_BakeUV.fbx",
+  "not_transferred": [
+    "comic / rim / lighting effects",
+    "cross-section clipping",
+    "subsurface scattering and transmission shader behavior"
+  ],
+  "preview": "outputs/AnatomyBake/Previews/Spleen.png"
+}

@@ -1,0 +1,146 @@
+{
+  "key": "SmallIntestine",
+  "label": "Usus halus",
+  "source_blend": "Assets/Assets/3D/Blender/HumanModel.blend",
+  "source_sha256": "84e27208a721e7963c301a80b318a7e054706ea92de554f9fa100f38bd0fd689",
+  "blender": "5.3.0",
+  "resolution": [
+    2048,
+    2048
+  ],
+  "source_objects": [
+    {
+      "object": "Jejunum",
+      "type": "CURVE",
+      "evaluated_vertices": 1388,
+      "evaluated_faces": 2437,
+      "materials": [
+        "Intestine"
+      ],
+      "source_uv": [
+        {
+          "name": "UVMap",
+          "nonzero_loops": 7638
+        }
+      ]
+    },
+    {
+      "object": "Duodenum",
+      "type": "MESH",
+      "evaluated_vertices": 887,
+      "evaluated_faces": 1737,
+      "materials": [
+        "Intestine"
+      ],
+      "source_uv": []
+    }
+  ],
+  "source_materials": [
+    {
+      "material": "Intestine",
+      "pbr_group_path": [],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.8000000715255737,
+            0.26120463013648987,
+            0.26120463013648987,
+            1.0
+          ],
+          "linked": true
+        },
+        "Roughness": {
+          "value": 0.5,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": false
+        },
+        "Subsurface Weight": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.5,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      }
+    }
+  ],
+  "maps": [
+    {
+      "file": "SmallIntestine_BaseColor.png",
+      "color_space": "sRGB",
+      "sha256": "9f05bdd0f2f4f44e4b62fae91bfbb5f7cd42f7c98fbdb84d86cb183fc6ddd989"
+    },
+    {
+      "file": "SmallIntestine_Roughness.png",
+      "color_space": "Non-Color",
+      "sha256": "762586d74e2de4c830d49562b8d9341dd3b42dd72bd7fa744ff43558772f46f6"
+    },
+    {
+      "file": "SmallIntestine_Metallic.png",
+      "color_space": "Non-Color",
+      "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+    },
+    {
+      "file": "SmallIntestine_NormalGL.png",
+      "color_space": "Non-Color",
+      "sha256": "0347b86b2eed103fc2956389437bd9ef18481e8b5901ae935f796e30b72f8dea"
+    },
+    {
+      "file": "SmallIntestine_AO.png",
+      "color_space": "Non-Color",
+      "sha256": "c07fb383f1152d948b9d5ae9c7830fa6ee7733a637fd771f63ab9094ee0507a8"
+    },
+    {
+      "file": "SmallIntestine_Smoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "32e5f77f9805a4011038b8ae32bd5bb400a247a221a4b551f5671e0cea9e72d7"
+    },
+    {
+      "file": "SmallIntestine_MetallicSmoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "82f270d6d8b7ab4f81fb2464afcdbc7e2985bc6f4e85bffcc0262d800b3d88cc"
+    }
+  ],
+  "ao_samples": 128,
+  "other_samples": 16,
+  "padding_pixels": 16,
+  "uv_method": "Multi-object Smart UV Project on evaluated mesh copies",
+  "uv_angle_degrees": 15,
+  "pre_bake_uv_validation": {
+    "resolution": 512,
+    "covered_samples": 5913,
+    "overlapping_samples": 0,
+    "overlap_fraction": 0.0,
+    "uv_area": 0.022309580210798458,
+    "degenerate_triangles": 0
+  },
+  "ao_context": "Self occlusion plus other meshes in this organ set; other anatomy excluded",
+  "base_color_method": "Original Principled Base Color input, EMIT bake without lighting",
+  "normal_method": "Original PBR closure, tangent +Y, includes linked bump if present",
+  "procedural_bump_preserved": false,
+  "bump_height_note": null,
+  "original_mesh_compatible": false,
+  "requires_mesh": "SmallIntestine_BakeUV.fbx",
+  "not_transferred": [
+    "comic / rim / lighting effects",
+    "cross-section clipping",
+    "subsurface scattering and transmission shader behavior"
+  ],
+  "preview": "outputs/AnatomyBake/Previews/SmallIntestine.png"
+}

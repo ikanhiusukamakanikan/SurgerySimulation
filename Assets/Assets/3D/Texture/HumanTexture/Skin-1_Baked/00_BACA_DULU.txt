@@ -1,0 +1,48 @@
+PERCOBAAN BAKE MATERIAL SKIN-1 DARI HUMANMODEL.BLEND
+
+Sumber: Assets/Assets/3D/Blender/HumanModel.blend, material Blender Skin-1.
+Skin-1.mat di Unity adalah acuan nama material; node shader diambil dari .blend.
+Model Blender, FBX utama, material Skin-1.mat, dan scene asli tidak diubah.
+
+ISI
+- Skin-1_BaseColor.png: warna dasar sRGB, tanpa pencahayaan yang dibekukan.
+- Skin-1_NormalGL.png: normal tangent +Y, linear/Non-Color.
+- Skin-1_AO.png: ambient occlusion dari permukaan salinan Skin-1, linear.
+- Skin-1_Roughness.png: roughness asli shader, linear.
+- Skin-1_Metallic.png: metallic asli shader, linear.
+- Skin-1_Smoothness.png: 1 - roughness, linear.
+- Skin-1_MetallicSmoothness.png: R metallic, A smoothness untuk Unity URP.
+- Skin-1_UVSample.obj: salinan bagian mesh bermaterial Skin-1 dengan UV atlas baru.
+- Skin-1_Baked_UVSample.mat: material URP terpisah untuk mencoba hasil bake.
+- bake_manifest.json: sumber, metode, parameter bake, dan hash tiap PNG.
+- validation.json: pemeriksaan gambar, channel packing, UV, dan keutuhan sumber.
+
+BATASAN HASIL
+Semua PNG berukuran 2048 x 2048. Ini percobaan memindahkan material yang ada,
+bukan menambahkan tekstur kulit realistis. Shader sumber tidak mempunyai gambar
+pori, bump, normal detail, maupun displacement. Karena itu warna dasarnya relatif
+rata, roughness dan metallic konstan pada area kulit, serta normal hampir datar.
+Tidak ada height map karena sumber tidak menyediakan informasi ketinggian.
+
+Shader Blender juga memiliki efek comic, clipping penampang, dan kontrol bayangan
+yang bergantung pada tampilan. Efek tersebut tidak dibekukan ke BaseColor dan tidak
+dipindahkan ke shader URP Lit. Hasil ini mewakili input material PBR-nya.
+AO hanya menghitung geometri salinan yang memakai Skin-1. Organ dan material kulit
+lain di luar Skin-1 tidak dipakai sebagai penghalang AO.
+
+PENTING: UV pada seluruh 68 objek Skin-1 sumber masih di titik (0,0).
+Atlas ini menggunakan UV baru pada salinan mesh. Jangan mengharapkan AO/normal
+atlas langsung cocok dengan HumanModel/FBX asli tanpa perbaikan UV pada model itu.
+OBJ contoh berisi bagian-bagian Skin-1 saja, bukan seluruh tubuh lengkap.
+
+MENCOBA DI UNITY
+1. Impor folder ini. Pengaturan .meta sudah disediakan: BaseColor sRGB,
+   NormalGL sebagai Normal Map (+Y, tanpa flip hijau), map lainnya linear.
+2. Tarik Skin-1_UVSample.obj ke scene percobaan, lalu pasang material terpisah
+   Skin-1_Baked_UVSample pada renderer-nya. Sesuaikan ukuran OBJ bila diperlukan.
+3. Material sudah menunjuk BaseColor, NormalGL, AO, serta MetallicSmoothness.
+   Jangan masukkan Roughness ke slot Smoothness tanpa konversi.
+
+Tidak ada material yang dipasang otomatis ke model atau scene utama.
+Proses dapat diulang dengan outputs/SkinBake/bake_skin1.py melalui Blender.
+Salinan Blender untuk memeriksa hasil: outputs/SkinBake/Skin-1_BakePreview.blend.

@@ -1,0 +1,1061 @@
+{
+  "verified_date": "2026-12-03",
+  "asset_count": 13,
+  "image_file_count": 77,
+  "assets": [
+    {
+      "id": "sharetextures-human-skin-1",
+      "name": "Human Skin 1",
+      "target": "Kulit",
+      "author": "M. Tolga Arslan / ShareTextures",
+      "source_url": "https://www.sharetextures.com/textures/animals/human-skin-1",
+      "download_url": "https://files.sharetextures.com/file/Share-Textures/human_skin_1-2K.zip",
+      "license": "Custom CC0-based ShareTextures license",
+      "license_url": "https://www.sharetextures.com/p/license",
+      "license_note": "Free for personal, educational and commercial projects. Provider restricts redistribution of raw assets on other websites, in plugins or collections without written permission; retain this notice.",
+      "source_creation": "Existing provider textures; no textures generated or edited by the agent.",
+      "missing_maps": [],
+      "compatibility": "Seamlessness/UV scale must be checked on the existing body mesh. Smoothness is supplied directly.",
+      "review_status": "PBR_CORE_PLUS_HEIGHT_COMPLETE",
+      "folder": "Skin_Variations/ShareTextures_HumanSkin_01_2K",
+      "files": [
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_01_2K/2K-human_skin_1_ao.jpg",
+          "bytes": 2056741,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "48a6ae4b6071d9ba22962a01485e37b50f298fec08a2a7cd03db0f0d1d18842e"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_01_2K/2K-human_skin_1_diffuseOriginal.jpg",
+          "bytes": 2000439,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "83b29f273d768187b2552f90fb84b5833a3fba674fcf9dad558b406ace3e9bc1"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_01_2K/2K-human_skin_1_edge.jpg",
+          "bytes": 1017779,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "c6ea014761a15d4a9d0c719b7415ee85537f50204e8c03c8d7dec0cf10de79e9"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_01_2K/2K-human_skin_1_height.jpg",
+          "bytes": 1059485,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "bddc5df2067b6ab746fe47da613f47c7ff2db25e3ce92a3815901510f7ae3132"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_01_2K/2K-human_skin_1_metallic.jpg",
+          "bytes": 1150272,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "ba06d14cdcab62e80fdf1b52cb1643eacde066ebecd0d13483438aa1025eeb6e"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_01_2K/2K-human_skin_1_normal.jpg",
+          "bytes": 1881923,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "5729bc94254af9b4ba00878178f29aae0279d59e17c3217fe5c75d4ae0a36b41"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_01_2K/2K-human_skin_1_smoothness.jpg",
+          "bytes": 1705242,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "31cb2f9e760ebaf1dfc6ae0644ded2924b6ac89d4faca40bda0067da7559ebe5"
+        }
+      ],
+      "maps": {
+        "basecolor": "2K-human_skin_1_diffuseOriginal.jpg",
+        "normal": "2K-human_skin_1_normal.jpg",
+        "ao": "2K-human_skin_1_ao.jpg",
+        "height": "2K-human_skin_1_height.jpg",
+        "smoothness": "2K-human_skin_1_smoothness.jpg",
+        "metallic": "2K-human_skin_1_metallic.jpg",
+        "edge": "2K-human_skin_1_edge.jpg"
+      },
+      "archive_sha256": "aff3e67ae74f6753aa6d3c0cf76a56e520eb9b577c4499f15efb1bd935d99219"
+    },
+    {
+      "id": "sharetextures-human-skin-2",
+      "name": "Human Skin 2",
+      "target": "Kulit",
+      "author": "M. Tolga Arslan / ShareTextures",
+      "source_url": "https://www.sharetextures.com/textures/animals/human-skin-2",
+      "download_url": "https://files.sharetextures.com/file/Share-Textures/human_skin_2-2K.zip",
+      "license": "Custom CC0-based ShareTextures license",
+      "license_url": "https://www.sharetextures.com/p/license",
+      "license_note": "Free for personal, educational and commercial projects. Provider restricts redistribution of raw assets on other websites, in plugins or collections without written permission; retain this notice.",
+      "source_creation": "Existing provider textures; no textures generated or edited by the agent.",
+      "missing_maps": [],
+      "compatibility": "Seamlessness/UV scale must be checked on the existing body mesh. Smoothness is supplied directly.",
+      "review_status": "PBR_CORE_PLUS_HEIGHT_COMPLETE",
+      "folder": "Skin_Variations/ShareTextures_HumanSkin_02_2K",
+      "files": [
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_02_2K/2K-human_skin_2_ao.jpg",
+          "bytes": 2220740,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "4a5f0e4bfdad6a205344d3aa3a96eec642229dbb771082639e260d6ac3492750"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_02_2K/2K-human_skin_2_diffuseOriginal.jpg",
+          "bytes": 2556171,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "ebe8ade2fb47b07f073280091562647bcf11bb30ce2c4aad7cd99019a9d9dddf"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_02_2K/2K-human_skin_2_edge.jpg",
+          "bytes": 1094866,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "3074136afde708d8fba9e45e9dab90ada0ba6ba4390d1e61c07af3cbd51fe810"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_02_2K/2K-human_skin_2_height.jpg",
+          "bytes": 1151589,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "faf891dcc9a8f6a780ab1e3ca6d9ef47a29dd40e4584309075492181c12acf7d"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_02_2K/2K-human_skin_2_metallic.jpg",
+          "bytes": 1216273,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "d8c1e0845b0fff6fca293c13c76beb54dcd1b2d07dcceefcb2012abe6d8d317f"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_02_2K/2K-human_skin_2_normal.jpg",
+          "bytes": 2213862,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "b43d5779395c8459efb91217b2285943a38d485c6ab671188b3fb362b756c9ed"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_02_2K/2K-human_skin_2_smoothness.jpg",
+          "bytes": 1652124,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "1a35245b344c9bb309411e874f1bfaec76d65e376842834f8d7a5b4800cfe80d"
+        }
+      ],
+      "maps": {
+        "basecolor": "2K-human_skin_2_diffuseOriginal.jpg",
+        "normal": "2K-human_skin_2_normal.jpg",
+        "ao": "2K-human_skin_2_ao.jpg",
+        "height": "2K-human_skin_2_height.jpg",
+        "smoothness": "2K-human_skin_2_smoothness.jpg",
+        "metallic": "2K-human_skin_2_metallic.jpg",
+        "edge": "2K-human_skin_2_edge.jpg"
+      },
+      "archive_sha256": "6191f6aaa16247b543867fda04e2b2ac303f0b850978353bd191ea52e2727bd0"
+    },
+    {
+      "id": "sharetextures-human-skin-3",
+      "name": "Human Skin 3",
+      "target": "Kulit",
+      "author": "M. Tolga Arslan / ShareTextures",
+      "source_url": "https://www.sharetextures.com/textures/animals/human-skin-3",
+      "download_url": "https://files.sharetextures.com/file/Share-Textures/human_skin_3-2K.zip",
+      "license": "Custom CC0-based ShareTextures license",
+      "license_url": "https://www.sharetextures.com/p/license",
+      "license_note": "Free for personal, educational and commercial projects. Provider restricts redistribution of raw assets on other websites, in plugins or collections without written permission; retain this notice.",
+      "source_creation": "Existing provider textures; no textures generated or edited by the agent.",
+      "missing_maps": [],
+      "compatibility": "Seamlessness/UV scale must be checked on the existing body mesh. Smoothness is supplied directly.",
+      "review_status": "PBR_CORE_PLUS_HEIGHT_COMPLETE",
+      "folder": "Skin_Variations/ShareTextures_HumanSkin_03_2K",
+      "files": [
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_03_2K/2K-human_skin_3_ao.jpg",
+          "bytes": 2714373,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "b0ac8ee7caedb1b518922b77dde271fdc495bf669c5411221e46e56c9cd739eb"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_03_2K/2K-human_skin_3_diffuseOriginal.jpg",
+          "bytes": 3093776,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "2ed5d9357a5cb7041f6051ce0f6bf064b35d401534ce11bafe57cf5cde7b546b"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_03_2K/2K-human_skin_3_edge.jpg",
+          "bytes": 1136557,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "9aa6eb4cf38dfc1ec0be517ee48a2064eb2aa2bb2d47e3ec74fe0db3971b5422"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_03_2K/2K-human_skin_3_height.jpg",
+          "bytes": 1276773,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "45206daf86c43185af0cfc73484b9d1c8b6d9cc33f1b91a7e5ede10004458741"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_03_2K/2K-human_skin_3_metallic.jpg",
+          "bytes": 1502715,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "3784a5370cc11fde8ec3b4396efbde21bedceb1b994fa57d347db1c59c308c2b"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_03_2K/2K-human_skin_3_normal.jpg",
+          "bytes": 2663544,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "6fd2f2d1fead4ea6cabc3401ab02c953d35f33b4f1e52e07a810017aedf41880"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_03_2K/2K-human_skin_3_smoothness.jpg",
+          "bytes": 2068683,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "a7074c28764fa8fda2569000da5abc77c8c9a3f2d7d3108c6206c0227d4b0022"
+        }
+      ],
+      "maps": {
+        "basecolor": "2K-human_skin_3_diffuseOriginal.jpg",
+        "normal": "2K-human_skin_3_normal.jpg",
+        "ao": "2K-human_skin_3_ao.jpg",
+        "height": "2K-human_skin_3_height.jpg",
+        "smoothness": "2K-human_skin_3_smoothness.jpg",
+        "metallic": "2K-human_skin_3_metallic.jpg",
+        "edge": "2K-human_skin_3_edge.jpg"
+      },
+      "archive_sha256": "744526ae69d1edd68e923d9af414decab5adbfa3efdb2657a37ce833c651555a"
+    },
+    {
+      "id": "sharetextures-human-skin-4",
+      "name": "Human Skin 4",
+      "target": "Kulit",
+      "author": "M. Tolga Arslan / ShareTextures",
+      "source_url": "https://www.sharetextures.com/textures/animals/human-skin-4",
+      "download_url": "https://files.sharetextures.com/file/Share-Textures/human_skin_4-2K.zip",
+      "license": "Custom CC0-based ShareTextures license",
+      "license_url": "https://www.sharetextures.com/p/license",
+      "license_note": "Free for personal, educational and commercial projects. Provider restricts redistribution of raw assets on other websites, in plugins or collections without written permission; retain this notice.",
+      "source_creation": "Existing provider textures; no textures generated or edited by the agent.",
+      "missing_maps": [],
+      "compatibility": "Seamlessness/UV scale must be checked on the existing body mesh. Smoothness is supplied directly.",
+      "review_status": "PBR_CORE_PLUS_HEIGHT_COMPLETE",
+      "folder": "Skin_Variations/ShareTextures_HumanSkin_04_2K",
+      "files": [
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_04_2K/2K-human_skin_4_ao.jpg",
+          "bytes": 2234474,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "a7a7d330a7f5a9a293fd45b45e4551a03ea7432665a8ad9b616202391a2c6dba"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_04_2K/2K-human_skin_4_diffuseOriginal.jpg",
+          "bytes": 2761898,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "81f48bddeb90740356d8cfb4c9c5babeea875315d4f65cd6bc4cc6eff2e8db74"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_04_2K/2K-human_skin_4_edge.jpg",
+          "bytes": 1055372,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "52e86e4abfbcad89f26d3b310a3958de46754ff1ee4e221a76383fe8dd5b9ac1"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_04_2K/2K-human_skin_4_height.jpg",
+          "bytes": 1143879,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "ca7a036e7f710eefef322e685df1270f8241752ee93011da515ac61c19422b04"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_04_2K/2K-human_skin_4_metallic.jpg",
+          "bytes": 1285282,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "e40b5007672dfc0c6323d2dec53e9819e0fecd59c1b668d80766bd8a0b0ab16e"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_04_2K/2K-human_skin_4_normal.jpg",
+          "bytes": 2295795,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "12b51b3ad9075e2c571f3f1bd45fd37b650a03f5d7a3a62b65b049a7c1a1360e"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_04_2K/2K-human_skin_4_smoothness.jpg",
+          "bytes": 1727601,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "d33eef15dccad07866b309a63bcc61a997e3b13f53b36ae69349149aa52c3051"
+        }
+      ],
+      "maps": {
+        "basecolor": "2K-human_skin_4_diffuseOriginal.jpg",
+        "normal": "2K-human_skin_4_normal.jpg",
+        "ao": "2K-human_skin_4_ao.jpg",
+        "height": "2K-human_skin_4_height.jpg",
+        "smoothness": "2K-human_skin_4_smoothness.jpg",
+        "metallic": "2K-human_skin_4_metallic.jpg",
+        "edge": "2K-human_skin_4_edge.jpg"
+      },
+      "archive_sha256": "c008d40285c10a2135d58bf71cb95938c44fddcb0b007a4e1a6145077580079e"
+    },
+    {
+      "id": "sharetextures-human-skin-5",
+      "name": "Human Skin 5",
+      "target": "Kulit",
+      "author": "M. Tolga Arslan / ShareTextures",
+      "source_url": "https://www.sharetextures.com/textures/animals/human-skin-5",
+      "download_url": "https://files.sharetextures.com/file/Share-Textures/human_skin_5-2K.zip",
+      "license": "Custom CC0-based ShareTextures license",
+      "license_url": "https://www.sharetextures.com/p/license",
+      "license_note": "Free for personal, educational and commercial projects. Provider restricts redistribution of raw assets on other websites, in plugins or collections without written permission; retain this notice.",
+      "source_creation": "Existing provider textures; no textures generated or edited by the agent.",
+      "missing_maps": [],
+      "compatibility": "Seamlessness/UV scale must be checked on the existing body mesh. Smoothness is supplied directly.",
+      "review_status": "PBR_CORE_PLUS_HEIGHT_COMPLETE",
+      "folder": "Skin_Variations/ShareTextures_HumanSkin_05_2K",
+      "files": [
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_05_2K/2K-human_skin_5_ao.jpg",
+          "bytes": 2541017,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "08e6756d5e3376cf687c31f8b14ea8565e84f21e849caefa98067f51753df408"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_05_2K/2K-human_skin_5_diffuseOriginal.jpg",
+          "bytes": 3084770,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "2dc5424aadb174f41f56bf38612cba80fe4ee3c0301d0f40d533e81e45a304bd"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_05_2K/2K-human_skin_5_edge.jpg",
+          "bytes": 1157353,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "be7457605c98c043ecbef2a4eb6b30cf82b25a4b077d92ba09b2c79fc8451538"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_05_2K/2K-human_skin_5_height.jpg",
+          "bytes": 1251659,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "a5a21eb684d286cb3909418c1c0be0c9d1b18896daf9dc41f96f146d4783e3f3"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_05_2K/2K-human_skin_5_metallic.jpg",
+          "bytes": 1442593,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "c48c10e0e64efe6b7f01c7832abec5c12c0c80a86c636672698dffed11088065"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_05_2K/2K-human_skin_5_normal.jpg",
+          "bytes": 2580942,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "f9d2291f83b0169b37a8ad79ac676c453ff89a288012cc0ad175b910a91692d4"
+        },
+        {
+          "path": "Skin_Variations/ShareTextures_HumanSkin_05_2K/2K-human_skin_5_smoothness.jpg",
+          "bytes": 1971293,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "b589f5d0c4e12103ec301943a76c8f99a39bc4e6a9a71cb5257c4f499d6bc41c"
+        }
+      ],
+      "maps": {
+        "basecolor": "2K-human_skin_5_diffuseOriginal.jpg",
+        "normal": "2K-human_skin_5_normal.jpg",
+        "ao": "2K-human_skin_5_ao.jpg",
+        "height": "2K-human_skin_5_height.jpg",
+        "smoothness": "2K-human_skin_5_smoothness.jpg",
+        "metallic": "2K-human_skin_5_metallic.jpg",
+        "edge": "2K-human_skin_5_edge.jpg"
+      },
+      "archive_sha256": "c6e6cc932b50352cc2512a442e49eba7f96d6e6bd0bcddfb33d77163bd3e32ec"
+    },
+    {
+      "id": "grab3d-human-liver",
+      "name": "Human Liver",
+      "target": "Hati",
+      "author": "Grab3D",
+      "source_url": "https://grab3d.com/models/anatomy/human-liver/",
+      "download_url": "https://grab3d.com/dl/human-liver/human-liver-obj.zip",
+      "license": "CC0-1.0",
+      "license_url": "https://grab3d.com/dl/human-liver/LICENSE.txt",
+      "license_note": "Original provider license and AI/procedural disclosure included in this folder.",
+      "source_creation": "Provider discloses AI-generated Meshy mesh and textures, subsequently cleaned up in Blender.",
+      "missing_maps": [
+        "ao",
+        "height"
+      ],
+      "compatibility": "Original source-model textures. UV/tiling compatibility with the SurgerySimulation mesh is not established. Not applied to any scene material. Anatomical appearance requires review.",
+      "review_status": "OPTIONAL_INCOMPLETE_PBR_SOURCE_MODEL_MAPS",
+      "folder": "Organ_Candidates/Optional_SourceModel_Textures/Liver_Grab3D_4K",
+      "files": [
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/Liver_Grab3D_4K/Image_0.jpg",
+          "bytes": 915843,
+          "width": 4096,
+          "height": 4096,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "c578d7863bae50e24208615a934488c010c66d89662203552822c59fc31fea68"
+        },
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/Liver_Grab3D_4K/Image_1_metallic.jpg",
+          "bytes": 517813,
+          "width": 4096,
+          "height": 4096,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "fb791e5fae5953c7c66fffdf348604d6eb863a2ce88b9c39b9afa124ee8913c3"
+        },
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/Liver_Grab3D_4K/Image_1_roughness.jpg",
+          "bytes": 616957,
+          "width": 4096,
+          "height": 4096,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "4f3acc17138ff985d847c3f26d2a63e6ed2f8aa73d26dc907ff33b2761b812bb"
+        },
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/Liver_Grab3D_4K/Image_2.jpg",
+          "bytes": 1131557,
+          "width": 4096,
+          "height": 4096,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "0c2889f6de52e0ae0b4277af53eed2735e0400381063f0f6610c519879e16647"
+        }
+      ],
+      "maps": {
+        "basecolor": "Image_0.jpg",
+        "normal": "Image_2.jpg",
+        "roughness": "Image_1_roughness.jpg",
+        "metallic": "Image_1_metallic.jpg"
+      },
+      "archive_sha256": "8b95eded84611ec257bb2ae985b3b05f202114ed3fbd1f1e6714ffd19d5233a3"
+    },
+    {
+      "id": "grab3d-human-lungs",
+      "name": "Human Lungs",
+      "target": "Paru-paru",
+      "author": "Grab3D",
+      "source_url": "https://grab3d.com/models/anatomy/human-lungs/",
+      "download_url": "https://grab3d.com/dl/human-lungs/human-lungs-obj.zip",
+      "license": "CC0-1.0",
+      "license_url": "https://grab3d.com/dl/human-lungs/LICENSE.txt",
+      "license_note": "Original provider license and AI/procedural disclosure included in this folder.",
+      "source_creation": "Provider discloses AI-generated Meshy mesh and textures, subsequently cleaned up in Blender.",
+      "missing_maps": [
+        "ao",
+        "height"
+      ],
+      "compatibility": "Original source-model textures. UV/tiling compatibility with the SurgerySimulation mesh is not established. Not applied to any scene material. Anatomical appearance requires review.",
+      "review_status": "OPTIONAL_INCOMPLETE_PBR_SOURCE_MODEL_MAPS",
+      "folder": "Organ_Candidates/Optional_SourceModel_Textures/Lungs_Grab3D_4K",
+      "files": [
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/Lungs_Grab3D_4K/Image_0.jpg",
+          "bytes": 1421235,
+          "width": 4096,
+          "height": 4096,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "c5433267f3564278f101bf93c87db6f8477872ef1fb92290fe70cf24afd42556"
+        },
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/Lungs_Grab3D_4K/Image_1_metallic.jpg",
+          "bytes": 431140,
+          "width": 4096,
+          "height": 4096,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "530d50d9013c1667c10630a794be0e1925e0ec18bcf2297161957a5cc3b4ec7f"
+        },
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/Lungs_Grab3D_4K/Image_1_roughness.jpg",
+          "bytes": 490731,
+          "width": 4096,
+          "height": 4096,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "63e4911cd8bcfae5ba24d373a9479916527b846ebb5a9b9b4c7d4836f1d84e67"
+        },
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/Lungs_Grab3D_4K/Image_2.jpg",
+          "bytes": 1850936,
+          "width": 4096,
+          "height": 4096,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "e665c2d80eea6166c60e9a1e45af55ee72da357a634c692d9110101b37141fb0"
+        }
+      ],
+      "maps": {
+        "basecolor": "Image_0.jpg",
+        "normal": "Image_2.jpg",
+        "roughness": "Image_1_roughness.jpg",
+        "metallic": "Image_1_metallic.jpg"
+      },
+      "archive_sha256": "e9db907359cadf444949a1c672ca6c200007ba289461491f611df1995736b4c7"
+    },
+    {
+      "id": "grab3d-human-stomach",
+      "name": "Human Stomach",
+      "target": "Lambung",
+      "author": "Grab3D",
+      "source_url": "https://grab3d.com/models/anatomy/human-stomach/",
+      "download_url": "https://grab3d.com/dl/human-stomach/human-stomach-obj.zip",
+      "license": "CC0-1.0",
+      "license_url": "https://grab3d.com/dl/human-stomach/LICENSE.txt",
+      "license_note": "Original provider license and AI/procedural disclosure included in this folder.",
+      "source_creation": "Provider discloses AI-generated Meshy mesh and textures, subsequently cleaned up in Blender.",
+      "missing_maps": [
+        "ao",
+        "height"
+      ],
+      "compatibility": "Original source-model textures. UV/tiling compatibility with the SurgerySimulation mesh is not established. Not applied to any scene material. Anatomical appearance requires review.",
+      "review_status": "OPTIONAL_INCOMPLETE_PBR_SOURCE_MODEL_MAPS",
+      "folder": "Organ_Candidates/Optional_SourceModel_Textures/Stomach_Grab3D_4K",
+      "files": [
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/Stomach_Grab3D_4K/Image_0.jpg",
+          "bytes": 1340005,
+          "width": 4096,
+          "height": 4096,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "033f3560df69506004bc925bb400d2c374a080ae584b81a7e74ba1e89326f0c8"
+        },
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/Stomach_Grab3D_4K/Image_1_metallic.jpg",
+          "bytes": 381128,
+          "width": 4096,
+          "height": 4096,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "984a5ea6357f5d382a13d196048823102852efc651b6ad97c26cf1e22de3bc90"
+        },
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/Stomach_Grab3D_4K/Image_1_roughness.jpg",
+          "bytes": 425837,
+          "width": 4096,
+          "height": 4096,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "13ef8bfd2e6aa7af9a56ab6e91ff62c8784418f463c948c624f9fe6c96039327"
+        },
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/Stomach_Grab3D_4K/Image_2.jpg",
+          "bytes": 1700455,
+          "width": 4096,
+          "height": 4096,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "95dec923f21000e6addf35b5336f81f07a5668a3bf6387308c3eb85f80b4c142"
+        }
+      ],
+      "maps": {
+        "basecolor": "Image_0.jpg",
+        "normal": "Image_2.jpg",
+        "roughness": "Image_1_roughness.jpg",
+        "metallic": "Image_1_metallic.jpg"
+      },
+      "archive_sha256": "c4333cb15bb949a204351971ac9a3276da5a26d9cf5c82806587c9f81fa8e463"
+    },
+    {
+      "id": "grab3d-digestive-system",
+      "name": "Digestive System",
+      "target": "Usus halus, Usus besar, Organ pencernaan",
+      "author": "Grab3D",
+      "source_url": "https://grab3d.com/models/anatomy/digestive-system/",
+      "download_url": "https://grab3d.com/dl/digestive-system/digestive-system-obj.zip",
+      "license": "CC0-1.0",
+      "license_url": "https://grab3d.com/dl/digestive-system/LICENSE.txt",
+      "license_note": "Original provider license and AI/procedural disclosure included in this folder.",
+      "source_creation": "Provider discloses procedural Blender-script creation with AI-assisted code, without generative AI geometry or textures.",
+      "missing_maps": [
+        "ao",
+        "height"
+      ],
+      "compatibility": "Original source-model textures. UV/tiling compatibility with the SurgerySimulation mesh is not established. Not applied to any scene material. Anatomical appearance requires review.",
+      "review_status": "OPTIONAL_INCOMPLETE_PBR_SOURCE_MODEL_MAPS",
+      "folder": "Organ_Candidates/Optional_SourceModel_Textures/DigestiveSystem_Grab3D_2K",
+      "files": [
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/DigestiveSystem_Grab3D_2K/digestive-system_body_basecolor.jpg",
+          "bytes": 210851,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "0599d483423d36eca7e0820ea1c1b168460b38f7d94b164ba38e32d401da19bf"
+        },
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/DigestiveSystem_Grab3D_2K/digestive-system_body_metallic-digestive-system_body_roughness_metallic.jpg",
+          "bytes": 186523,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "954eeaf83a6e0298486f1c1a19443e46a1ed6906f695fc68f3b0e6ae62956221"
+        },
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/DigestiveSystem_Grab3D_2K/digestive-system_body_metallic-digestive-system_body_roughness_roughness.jpg",
+          "bytes": 241411,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "d80377371607847345d74a32a09ec693f2a090534e69bef57d38c85fa24ea4b6"
+        },
+        {
+          "path": "Organ_Candidates/Optional_SourceModel_Textures/DigestiveSystem_Grab3D_2K/digestive-system_body_normal.jpg",
+          "bytes": 70103,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "7af19ad15eae519e93ebd74aaeb0a2c3b1888a932cdf9db53163628383cca27d"
+        }
+      ],
+      "maps": {
+        "basecolor": "digestive-system_body_basecolor.jpg",
+        "normal": "digestive-system_body_normal.jpg",
+        "roughness": "digestive-system_body_metallic-digestive-system_body_roughness_roughness.jpg",
+        "metallic": "digestive-system_body_metallic-digestive-system_body_roughness_metallic.jpg"
+      },
+      "archive_sha256": "b39d7f0a1d1c7618010e97b621661252d8b6fd8fce275ec1d565287cc3f0b396"
+    },
+    {
+      "id": "texturecan-skin-0001",
+      "name": "Human Face Skin",
+      "target": "Kulit",
+      "author": "TextureCan",
+      "source_url": "https://www.texturecan.com/details/574/",
+      "download_url": "https://www.texturecan.com/downloads/skin_0001/skin_0001_2k_WJhhCE.zip",
+      "license": "CC0-1.0",
+      "license_url": "https://www.texturecan.com/terms/",
+      "license_note": "Provider permits personal/commercial use and redistribution with projects; attribution not required.",
+      "source_creation": "Existing Substance/procedural material by the provider; original downloaded image bytes are preserved.",
+      "missing_maps": [],
+      "compatibility": "Tileable facial skin; assess pore scale for abdominal skin.",
+      "review_status": "PBR_CORE_PLUS_HEIGHT_COMPLETE",
+      "folder": "Skin_Variations/TextureCan_Skin_0001_2K",
+      "files": [
+        {
+          "path": "Skin_Variations/TextureCan_Skin_0001_2K/skin_0001_ao_2k.jpg",
+          "bytes": 804439,
+          "width": 2048,
+          "height": 2048,
+          "mode": "L",
+          "constant": false,
+          "sha256": "edd16a3decd2dd0782c26eb295ed84147c78708d1aac4be098bd1b62a70f3a2a"
+        },
+        {
+          "path": "Skin_Variations/TextureCan_Skin_0001_2K/skin_0001_color_2k.jpg",
+          "bytes": 137625,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "dfbedbdb03ffc1de71d5ae3fb8093d4103410686131cfa6bbb0d060ed1a2ec2f"
+        },
+        {
+          "path": "Skin_Variations/TextureCan_Skin_0001_2K/skin_0001_roughness_2k.jpg",
+          "bytes": 185600,
+          "width": 2048,
+          "height": 2048,
+          "mode": "L",
+          "constant": false,
+          "sha256": "2891ae8f03eb970eb9f75d5a738dcac762bb590fa1678f655693062c0e674b42"
+        },
+        {
+          "path": "Skin_Variations/TextureCan_Skin_0001_2K/skin_0001_subsurface_2k.jpg",
+          "bytes": 137625,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "dfbedbdb03ffc1de71d5ae3fb8093d4103410686131cfa6bbb0d060ed1a2ec2f"
+        },
+        {
+          "path": "Skin_Variations/TextureCan_Skin_0001_2K/skin_0001_height_2k.png",
+          "bytes": 4709723,
+          "width": 2048,
+          "height": 2048,
+          "mode": "I;16",
+          "constant": false,
+          "sha256": "9d99e4c81ec763c7f89fcf76b62b89d5d917d8a7c0daf2500f34016e694e5c38"
+        },
+        {
+          "path": "Skin_Variations/TextureCan_Skin_0001_2K/skin_0001_normal_directx_2k.png",
+          "bytes": 25426827,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGBA",
+          "constant": false,
+          "sha256": "f476d837b103e288c9927bb6cf1126a0036dc664134ccd3dee1bc62ef5db2ed8"
+        },
+        {
+          "path": "Skin_Variations/TextureCan_Skin_0001_2K/skin_0001_normal_opengl_2k.png",
+          "bytes": 25440856,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGBA",
+          "constant": false,
+          "sha256": "c826754618e95e6ca962a267126d16b0dd7d2d2a7b99dc807a11ef82176e81d0"
+        },
+        {
+          "path": "Skin_Variations/TextureCan_Skin_0001_2K/skin_0001_preview.jpg",
+          "bytes": 320967,
+          "width": 1200,
+          "height": 1200,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "7e77acff1575f0f0a8334036d18db231b510668871f6e6621114dddfedd72ec5"
+        }
+      ],
+      "maps": {
+        "basecolor": "skin_0001_color_2k.jpg",
+        "normal_opengl": "skin_0001_normal_opengl_2k.png",
+        "normal_directx": "skin_0001_normal_directx_2k.png",
+        "ao": "skin_0001_ao_2k.jpg",
+        "height": "skin_0001_height_2k.png",
+        "roughness": "skin_0001_roughness_2k.jpg",
+        "subsurface": "skin_0001_subsurface_2k.jpg"
+      },
+      "archive_sha256": "54abeaf6ccc3b63bf7dacab8ba86c020e27146ebfe2b3602aae1fe34d3280a72"
+    },
+    {
+      "id": "texturecan-others-0001",
+      "name": "Bloody Organ / Intestine / Flesh",
+      "target": "Jaringan organ generik",
+      "author": "TextureCan",
+      "source_url": "https://www.texturecan.com/details/137/",
+      "download_url": "https://www.texturecan.com/downloads/others_0001/others_0001_2k_eG7C2b.zip",
+      "license": "CC0-1.0",
+      "license_url": "https://www.texturecan.com/terms/",
+      "license_note": "Provider permits personal/commercial use and redistribution with projects; attribution not required.",
+      "source_creation": "Existing Substance/procedural material by the provider; original downloaded image bytes are preserved.",
+      "missing_maps": [],
+      "compatibility": "Tileable generic bloody/folded tissue; provider markets it for organs and monsters/aliens. It is not a validated healthy liver/lung/stomach surface.",
+      "review_status": "PBR_CORE_PLUS_HEIGHT_COMPLETE",
+      "folder": "Organ_Candidates/Generic_Tissue/TextureCan_Others_0001_2K",
+      "files": [
+        {
+          "path": "Organ_Candidates/Generic_Tissue/TextureCan_Others_0001_2K/others_0001_ao_2k.jpg",
+          "bytes": 98020,
+          "width": 2048,
+          "height": 2048,
+          "mode": "L",
+          "constant": false,
+          "sha256": "95b6a77ecb3adc29a71136fbcbab49c2c4cf80968dea214e68709cd9ed97771d"
+        },
+        {
+          "path": "Organ_Candidates/Generic_Tissue/TextureCan_Others_0001_2K/others_0001_color_2k.jpg",
+          "bytes": 420455,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "71d53582cf22db4762c5a676cbe15a2661059ed3cbdda3e85a60a7e5600e1634"
+        },
+        {
+          "path": "Organ_Candidates/Generic_Tissue/TextureCan_Others_0001_2K/others_0001_height_2k.png",
+          "bytes": 3633981,
+          "width": 2048,
+          "height": 2048,
+          "mode": "I;16",
+          "constant": false,
+          "sha256": "699687d98639a0dc334e8ac26d5b6dedaa0bce6b7db9820e11e29c96a10fa9b6"
+        },
+        {
+          "path": "Organ_Candidates/Generic_Tissue/TextureCan_Others_0001_2K/others_0001_normal_directx_2k.png",
+          "bytes": 23231334,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGBA",
+          "constant": false,
+          "sha256": "199816aa5c86d5a0f0424f56a41268f793e7b4bbaa995ff01c49343125a10afe"
+        },
+        {
+          "path": "Organ_Candidates/Generic_Tissue/TextureCan_Others_0001_2K/others_0001_normal_opengl_2k.png",
+          "bytes": 23232839,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGBA",
+          "constant": false,
+          "sha256": "a6e2b419e1f426fe55fd29c56c804755344afab66c027e76f76f4a5cee8893fb"
+        },
+        {
+          "path": "Organ_Candidates/Generic_Tissue/TextureCan_Others_0001_2K/others_0001_roughness_2k.jpg",
+          "bytes": 558163,
+          "width": 2048,
+          "height": 2048,
+          "mode": "L",
+          "constant": false,
+          "sha256": "6dc3b01a5d577e213b562afda0a9da5201be38867df49149804aaabaf51de5fe"
+        }
+      ],
+      "maps": {
+        "basecolor": "others_0001_color_2k.jpg",
+        "normal_opengl": "others_0001_normal_opengl_2k.png",
+        "normal_directx": "others_0001_normal_directx_2k.png",
+        "ao": "others_0001_ao_2k.jpg",
+        "height": "others_0001_height_2k.png",
+        "roughness": "others_0001_roughness_2k.jpg"
+      },
+      "archive_sha256": "00291cad3cf1d5fcb2c5cda0e48ad2060fb68daa2a63853f04e1164449066ca3"
+    },
+    {
+      "id": "3dtextures-human-skin-001",
+      "name": "Human Skin 001",
+      "target": "Kulit",
+      "author": "Katsukagi / 3DTextures.me",
+      "folder": "Skin_Variations/human_skin_001",
+      "source_url": "https://3dtextures.me/2016/05/21/human-skin-001/",
+      "download_url": "https://drive.google.com/drive/folders/1X16HTgd2RPl65jwdx-pC9a0X4j419EVb",
+      "license": "CC0-1.0",
+      "license_url": "https://3dtextures.me/about/",
+      "license_note": "Public-domain textures; redistribution and commercial use permitted. Do not claim authorship.",
+      "source_creation": "Existing provider texture maps, unchanged.",
+      "missing_maps": [
+        "unambiguous roughness/smoothness"
+      ],
+      "compatibility": "Free 1024px variation. SPEC is documented as specularity, not roughness.",
+      "review_status": "REFLECTANCE_MAP_REQUIRES_REVIEW",
+      "maps": {
+        "basecolor": "Human_skin_001_COLOR.jpg",
+        "normal": "Human_skin_001_NRM.jpg",
+        "ao": "Human_skin_001_OCC.jpg",
+        "height": "Human_skin_001_DISP.jpg",
+        "specular_or_documented_roughness_review": "Human_skin_001_SPEC.jpg"
+      },
+      "files": [
+        {
+          "path": "Skin_Variations/human_skin_001/Human_skin_001_COLOR.jpg",
+          "bytes": 960997,
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "d0493be19a2969e9109fa0af462979dfdef2f97d8cf83649226c0a1ce37e9032"
+        },
+        {
+          "path": "Skin_Variations/human_skin_001/Human_skin_001_DISP.jpg",
+          "bytes": 436029,
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "78063a6913b0bafe1f691b246e73d834605251ebf4c8d5a22d204d7994439fdc"
+        },
+        {
+          "path": "Skin_Variations/human_skin_001/Human_skin_001_NRM.jpg",
+          "bytes": 701827,
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "9de98423c40f6bb0a1004fb32f8d14052a9de88d578e6b1a768bd831865d1a5c"
+        },
+        {
+          "path": "Skin_Variations/human_skin_001/Human_skin_001_OCC.jpg",
+          "bytes": 17011,
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB",
+          "constant": true,
+          "sha256": "afc2f347a66df78ca7cb618e5f19c0bc94d6c2a03ec15dc775180115f60a767c"
+        },
+        {
+          "path": "Skin_Variations/human_skin_001/Human_skin_001_render.jpg",
+          "bytes": 358433,
+          "width": 800,
+          "height": 600,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "c7487597731619c6c3d59e87f00f709cbf245187bfeb953a7c82081bc27f71e5"
+        },
+        {
+          "path": "Skin_Variations/human_skin_001/Human_skin_001_SPEC.jpg",
+          "bytes": 899723,
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "242affb7d0cd35028d3039df52586648c9ad55d87d8e85b1957d336f814f5b93"
+        }
+      ]
+    },
+    {
+      "id": "3dtextures-human-skin-002",
+      "name": "Human Skin 002",
+      "target": "Kulit",
+      "author": "Katsukagi / 3DTextures.me",
+      "folder": "Skin_Variations/human_skin_002",
+      "source_url": "https://3dtextures.me/2019/01/24/skin-human-002/",
+      "download_url": "https://drive.google.com/drive/folders/1JavE9MwRR7WRK90hORLWMNHJUS4B6Vps",
+      "license": "CC0-1.0",
+      "license_url": "https://3dtextures.me/about/",
+      "license_note": "Public-domain textures; redistribution and commercial use permitted. Do not claim authorship.",
+      "source_creation": "Existing provider texture maps, unchanged.",
+      "missing_maps": [
+        "unambiguous roughness/smoothness"
+      ],
+      "compatibility": "Downloaded public files are 2048px. Source page lists roughness but the actual file is named SPEC; its intended reflectance convention needs review before wiring.",
+      "review_status": "REFLECTANCE_MAP_REQUIRES_REVIEW",
+      "maps": {
+        "basecolor": "Skin_Human_002_COLOR.png",
+        "normal": "Skin_Human_002_NRM.png",
+        "ao": "Skin_Human_002_OCC.png",
+        "height": "Skin_Human_002_DISP.png",
+        "specular_or_documented_roughness_review": "Skin_Human_002_SPEC.png"
+      },
+      "files": [
+        {
+          "path": "Skin_Variations/human_skin_002/Material_692.png",
+          "bytes": 292877,
+          "width": 600,
+          "height": 800,
+          "mode": "RGB",
+          "constant": false,
+          "sha256": "e9e0b6f79796dbdfcae8f0272a74dc1419b16d2951350c84bbf591521942960c"
+        },
+        {
+          "path": "Skin_Variations/human_skin_002/Skin_Human_002_COLOR.png",
+          "bytes": 6574026,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGBA",
+          "constant": false,
+          "sha256": "126d76f4085e25c64790033879148df014440104923e3f602baeb842c6cf7f61"
+        },
+        {
+          "path": "Skin_Variations/human_skin_002/Skin_Human_002_DISP.png",
+          "bytes": 741698,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGBA",
+          "constant": false,
+          "sha256": "a087ecbf7c0f96e2a1750f81def896a110ae81d9dd1c58dc81310b0419420d3f"
+        },
+        {
+          "path": "Skin_Variations/human_skin_002/Skin_Human_002_NRM.png",
+          "bytes": 5984232,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGBA",
+          "constant": false,
+          "sha256": "7f76b83ffd68cafe4c6f7ea59f46f566192bd7202eb723f058eb6e8bc7dc0fde"
+        },
+        {
+          "path": "Skin_Variations/human_skin_002/Skin_Human_002_OCC.png",
+          "bytes": 21245,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGBA",
+          "constant": true,
+          "sha256": "98da1f7056d18711d8b655c46800b3a1a647a56edf8e70b6baafe935fd17197c"
+        },
+        {
+          "path": "Skin_Variations/human_skin_002/Skin_Human_002_SPEC.png",
+          "bytes": 5480227,
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGBA",
+          "constant": false,
+          "sha256": "faaa1cd5bb44834acec807b0b7aa46fcd664a809434b1bb2f5bddade070d2972"
+        }
+      ]
+    }
+  ]
+}

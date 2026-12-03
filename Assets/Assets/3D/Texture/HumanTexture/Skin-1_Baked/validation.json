@@ -1,0 +1,185 @@
+{
+  "all_png_valid": true,
+  "all_source_hashes_unchanged": true,
+  "packed_metallic_and_smoothness_match": true,
+  "uv_vertices": 6716,
+  "uv_faces": 4462,
+  "uv_area": 0.282071262863,
+  "degenerate_uv_faces": 0,
+  "images": [
+    {
+      "file": "Skin-1_BaseColor.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          202
+        ],
+        [
+          0,
+          150
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "bytes": 173858,
+      "sha256_matches_manifest": true
+    },
+    {
+      "file": "Skin-1_Roughness.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          124
+        ],
+        [
+          0,
+          124
+        ],
+        [
+          0,
+          124
+        ]
+      ],
+      "bytes": 174561,
+      "sha256_matches_manifest": true
+    },
+    {
+      "file": "Skin-1_Metallic.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 55235,
+      "sha256_matches_manifest": true
+    },
+    {
+      "file": "Skin-1_Smoothness.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          131
+        ],
+        [
+          0,
+          131
+        ],
+        [
+          0,
+          131
+        ]
+      ],
+      "bytes": 174561,
+      "sha256_matches_manifest": true
+    },
+    {
+      "file": "Skin-1_NormalGL.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "extrema": [
+        [
+          12,
+          202
+        ],
+        [
+          59,
+          157
+        ],
+        [
+          177,
+          255
+        ]
+      ],
+      "bytes": 187520,
+      "sha256_matches_manifest": true
+    },
+    {
+      "file": "Skin-1_AO.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "bytes": 1626320,
+      "sha256_matches_manifest": true
+    },
+    {
+      "file": "Skin-1_MetallicSmoothness.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          131
+        ]
+      ],
+      "bytes": 195953,
+      "sha256_matches_manifest": true
+    }
+  ],
+  "unity_import_settings_authored": true,
+  "unity_editor_validation_run": false
+}

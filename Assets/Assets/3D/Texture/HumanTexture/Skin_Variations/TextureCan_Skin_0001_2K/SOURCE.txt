@@ -1,0 +1,23 @@
+Name: Human Face Skin
+Target: Kulit
+Author/source: TextureCan
+Source: https://www.texturecan.com/details/574/
+Public download: https://www.texturecan.com/downloads/skin_0001/skin_0001_2k_WJhhCE.zip
+License: CC0-1.0
+License page: https://www.texturecan.com/terms/
+License note: Provider permits personal/commercial use and redistribution with projects; attribution not required.
+Origin: Existing Substance/procedural material by the provider; original downloaded image bytes are preserved.
+Status: PBR_CORE_PLUS_HEIGHT_COMPLETE
+Missing/unconfirmed maps: None for Base Color + Normal + AO + Roughness/Smoothness + Height
+Compatibility: Tileable facial skin; assess pore scale for abdominal skin.
+
+Original map names:
+  basecolor: skin_0001_color_2k.jpg
+  normal_opengl: skin_0001_normal_opengl_2k.png
+  normal_directx: skin_0001_normal_directx_2k.png
+  ao: skin_0001_ao_2k.jpg
+  height: skin_0001_height_2k.png
+  roughness: skin_0001_roughness_2k.jpg
+  subsurface: skin_0001_subsurface_2k.jpg
+
+Downloaded image bytes were copied unchanged. No new texture maps were generated, repainted, recolored, resized or upscaled. No scene/material assignment was changed.

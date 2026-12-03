@@ -1,0 +1,122 @@
+[
+  {
+    "set": "Liver",
+    "material": "Assets/Assets/3D/Material/HumanModel/Baked/Liver_Baked.mat",
+    "material_guid": "868162347e6d44289e5f6e169e855410",
+    "texture_guids": {
+      "_BaseMap": "7ac3534348c540df88249520c756d872",
+      "_BumpMap": "87d375b294b249d4b0dbfa97e8ae3053",
+      "_MetallicGlossMap": "a6d5525bf927440aa28da88a7f9437b3",
+      "_OcclusionMap": "d00e9f076e674e7fab6713ccf00dec50"
+    },
+    "mesh": "Assets/Assets/3D/Texture/HumanTexture/Blender_Baked_Abdomen/Liver/Liver_BakeUV.fbx"
+  },
+  {
+    "set": "Spleen",
+    "material": "Assets/Assets/3D/Material/HumanModel/Baked/Spleen_Baked.mat",
+    "material_guid": "b4901e596d5e48e797b4188121a0e343",
+    "texture_guids": {
+      "_BaseMap": "8ce44c9d670e4011b4f2bb81d2df3ba0",
+      "_BumpMap": "fb1b1dc80d3b4bd98425aa2ca14530b6",
+      "_MetallicGlossMap": "db56740b81d2453a8dd07fb587469cb3",
+      "_OcclusionMap": "211b7c514e414dcfbae7454f55d0da58"
+    },
+    "mesh": "Assets/Assets/3D/Texture/HumanTexture/Blender_Baked_Abdomen/Spleen/Spleen_BakeUV.fbx"
+  },
+  {
+    "set": "Kidneys",
+    "material": "Assets/Assets/3D/Material/HumanModel/Baked/Kidneys_Baked.mat",
+    "material_guid": "8bba0e9abb1941f19f749fa82053fc74",
+    "texture_guids": {
+      "_BaseMap": "1cd174e6f1e04d12acbd2359c00035d9",
+      "_BumpMap": "f0fb180c68c3411ba8a7f61fdf7fa9cd",
+      "_MetallicGlossMap": "3036df29422d47a994b80289a74347f0",
+      "_OcclusionMap": "e3be3770474b44b99a28abd1f2abef6f"
+    },
+    "mesh": "Assets/Assets/3D/Texture/HumanTexture/Blender_Baked_Abdomen/Kidneys/Kidneys_BakeUV.fbx"
+  },
+  {
+    "set": "Stomach",
+    "material": "Assets/Assets/3D/Material/HumanModel/Baked/Stomach_Baked.mat",
+    "material_guid": "ac07a8dd402c4c958292c3fb21764e4e",
+    "texture_guids": {
+      "_BaseMap": "fdcfb53b2779479b8127bf767d94387c",
+      "_BumpMap": "3d42df55ec6747f1b0d99b9b13ddab67",
+      "_MetallicGlossMap": "6a197ec31b5b4f20b1f9097c7ca53ed8",
+      "_OcclusionMap": "cd1284f0ebd84302b693efb60c7ae20c"
+    },
+    "mesh": "Assets/Assets/3D/Texture/HumanTexture/Blender_Baked_Abdomen/Stomach/Stomach_BakeUV.fbx"
+  },
+  {
+    "set": "SmallIntestine",
+    "material": "Assets/Assets/3D/Material/HumanModel/Baked/SmallIntestine_Baked.mat",
+    "material_guid": "087441f3f4ee48cb9dd10ab1e09f62a3",
+    "texture_guids": {
+      "_BaseMap": "83850d30cf2f44e386d0641a62136da1",
+      "_BumpMap": "ac342d1090274f9ca1301122c9e6b0a4",
+      "_MetallicGlossMap": "a04f7f1462a04e5994cb754083d97bf2",
+      "_OcclusionMap": "4a88499fd8a649bebf2f7d7b31f33d69"
+    },
+    "mesh": "Assets/Assets/3D/Texture/HumanTexture/Blender_Baked_Abdomen/SmallIntestine/SmallIntestine_BakeUV.fbx"
+  },
+  {
+    "set": "LargeIntestine",
+    "material": "Assets/Assets/3D/Material/HumanModel/Baked/LargeIntestine_Baked.mat",
+    "material_guid": "be1ab6f32ff04421ac559e941dbc1743",
+    "texture_guids": {
+      "_BaseMap": "8ea73b03ee9947e79e4c782a416d1d90",
+      "_BumpMap": "612f75f1dccc4f1094c3c87188ac4e66",
+      "_MetallicGlossMap": "4b9c761229934b86aa5371101edf29dd",
+      "_OcclusionMap": "4a2497ac43af4dd6950d108bcbaefc2e"
+    },
+    "mesh": "Assets/Assets/3D/Texture/HumanTexture/Blender_Baked_Abdomen/LargeIntestine/LargeIntestine_BakeUV.fbx"
+  },
+  {
+    "set": "Omentum",
+    "material": "Assets/Assets/3D/Material/HumanModel/Baked/Omentum_Baked.mat",
+    "material_guid": "c8137d732cb2456983fdc8cc82d4e3a4",
+    "texture_guids": {
+      "_BaseMap": "d64a3be270924268bb46482833260e2a",
+      "_BumpMap": "2dcea590940447929795cec1dd01dac1",
+      "_MetallicGlossMap": "b9cfa7bdd6154a72823303774da0ba73",
+      "_OcclusionMap": "853e431f505e4b70b4863551e24650a8"
+    },
+    "mesh": "Assets/Assets/3D/Texture/HumanTexture/Blender_Baked_Abdomen/Omentum/Omentum_BakeUV.fbx"
+  },
+  {
+    "set": "AbdominalSkin",
+    "material": "Assets/Assets/3D/Material/HumanModel/Baked/AbdominalSkin_Baked.mat",
+    "material_guid": "4f947be03113437baa6146dd543fc8a9",
+    "texture_guids": {
+      "_BaseMap": "b72ce8c06763477f948deeeff948bfaa",
+      "_BumpMap": "9311060fdcea45278fb260edae2237fb",
+      "_MetallicGlossMap": "e0de5018e37445e090d83a15d14ff6fd",
+      "_OcclusionMap": "b7cb925e2c6a4f32b60a7d2cc774336f"
+    },
+    "mesh": "Assets/Assets/3D/Texture/HumanTexture/Blender_Baked_Abdomen/AbdominalSkin/AbdominalSkin_BakeUV.fbx"
+  },
+  {
+    "set": "Gallbladder",
+    "material": "Assets/Assets/3D/Material/HumanModel/Baked/Gallbladder_Baked.mat",
+    "material_guid": "9668bc6ffc394cdd8506fdeddbf2f3c0",
+    "texture_guids": {
+      "_BaseMap": "43e441e09e2f4787afad202a41403a20",
+      "_BumpMap": "4fec15d93c8d44d39f6e9954cb1b0799",
+      "_MetallicGlossMap": "50ca8d9cbef3446b89d8e5531a776c46",
+      "_OcclusionMap": "09b8207faaba48a69beea26974473f9b"
+    },
+    "mesh": "Assets/Assets/3D/Texture/HumanTexture/Blender_Baked_Abdomen/Gallbladder/Gallbladder_BakeUV.fbx"
+  },
+  {
+    "set": "Pancreas",
+    "material": "Assets/Assets/3D/Material/HumanModel/Baked/Pancreas_Baked.mat",
+    "material_guid": "3258d57c6dfc4047b9a964787f2b8a2a",
+    "texture_guids": {
+      "_BaseMap": "af62eb1e2d614409b2a7360c91d8f012",
+      "_BumpMap": "10eaa74591dd4c28a1cf45d95871d8c6",
+      "_MetallicGlossMap": "8685c199aa7e41acb7490e9f8aa46201",
+      "_OcclusionMap": "a624004694d748479313578235836b79"
+    },
+    "mesh": "Assets/Assets/3D/Texture/HumanTexture/Blender_Baked_Abdomen/Pancreas/Pancreas_BakeUV.fbx"
+  }
+]

@@ -1,0 +1,10 @@
+{
+    "command": "checks",
+    "message": "Completed checks",
+    "success": true,
+    "playing": false,
+    "dirty": false,
+    "scenes": [
+        "Assets/Scenes/MainScene.unity"
+    ]
+}

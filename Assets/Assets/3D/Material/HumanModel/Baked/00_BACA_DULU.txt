@@ -1,0 +1,20 @@
+MATERIAL HASIL BAKE YANG DIPAKAI MAINSCENE
+
+10 material di folder ini menunjuk tekstur pada:
+Assets/Assets/3D/Texture/HumanTexture/Blender_Baked_Abdomen/.
+
+Slot URP Lit:
+Base Map       = BaseColor (sRGB), tint putih agar warna tidak berlipat.
+Normal Map     = NormalGL (+Y), linear.
+Occlusion      = AO, linear.
+Metallic Map   = MetallicSmoothness, R metallic dan A smoothness, linear.
+Smoothness     = 1 agar alpha map menentukan smoothness sebenarnya.
+
+MainScene memakai 21 mesh UV terpisah di Assets/Assets/3D/Mesh/HumanModel/Baked/.
+Transform dan nama objek sumber tetap sama. Mesh FBX sumber dan material umum
+seperti Organ.mat/Intestine.mat tetap tersedia untuk bagian lain yang belum dibake.
+
+AbdominalSkin_Baked.mat memakai tag DclTissue=Skin agar tetap dikenali setelah
+Unity menyamakan nama internal dengan nama file. Deteksi juga mendukung nama
+AbdominalSkin_Baked untuk material hasil bake tanpa tag. Patch insisi prosedural
+memakai UV-nya sendiri dan mempertahankan tint kulit sumber yang cocok.

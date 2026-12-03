@@ -1,0 +1,181 @@
+{
+  "set": "LargeIntestine",
+  "png_count": 7,
+  "all_png_hashes_verified": true,
+  "uv": {
+    "uv_faces": 20320,
+    "uv_vertices": 60960,
+    "uv_area": 0.3512450287583155,
+    "degenerate_uv_faces": 0,
+    "coverage_test_resolution": 256,
+    "covered_samples": 23063,
+    "overlapping_samples": 0
+  },
+  "base_color_interior_mean_rgb": [
+    231.0,
+    140.0,
+    140.0
+  ],
+  "packed_channels_verified": true,
+  "fbx_binary_verified": true,
+  "preview_render_verified": true,
+  "preview_path": "outputs/AnatomyBake/Previews/LargeIntestine.png",
+  "unity_import_settings_authored": true,
+  "unity_editor_validation_run": true,
+  "images": [
+    {
+      "file": "LargeIntestine_BaseColor.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          231
+        ],
+        [
+          0,
+          140
+        ],
+        [
+          0,
+          140
+        ]
+      ],
+      "bytes": 198990,
+      "sha256_verified": true
+    },
+    {
+      "file": "LargeIntestine_Roughness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "bytes": 59578,
+      "sha256_verified": true
+    },
+    {
+      "file": "LargeIntestine_Metallic.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 55235,
+      "sha256_verified": true
+    },
+    {
+      "file": "LargeIntestine_NormalGL.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          74,
+          167
+        ],
+        [
+          88,
+          174
+        ],
+        [
+          242,
+          255
+        ]
+      ],
+      "bytes": 343506,
+      "sha256_verified": true
+    },
+    {
+      "file": "LargeIntestine_AO.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "bytes": 1283213,
+      "sha256_verified": true
+    },
+    {
+      "file": "LargeIntestine_Smoothness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ]
+      ],
+      "bytes": 59578,
+      "sha256_verified": true
+    },
+    {
+      "file": "LargeIntestine_MetallicSmoothness.png",
+      "mode": "RGBA",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          127,
+          127
+        ]
+      ],
+      "bytes": 78303,
+      "sha256_verified": true
+    }
+  ],
+  "unity_material_import_passed": true,
+  "material_path": "Assets/Assets/3D/Material/HumanModel/Baked/LargeIntestine_Baked.mat",
+  "material_guid": "be1ab6f32ff04421ac559e941dbc1743",
+  "main_scene_applied": true,
+  "main_scene_mesh_assets": [
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Ascending colon.asset",
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Descending colon.asset",
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Sigmoid colon.asset",
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Transverse colon.asset"
+  ]
+}

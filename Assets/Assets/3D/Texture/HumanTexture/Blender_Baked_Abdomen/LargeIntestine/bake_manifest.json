@@ -1,0 +1,167 @@
+{
+  "key": "LargeIntestine",
+  "label": "Usus besar",
+  "source_blend": "Assets/Assets/3D/Blender/HumanModel.blend",
+  "source_sha256": "84e27208a721e7963c301a80b318a7e054706ea92de554f9fa100f38bd0fd689",
+  "blender": "5.3.0",
+  "resolution": [
+    2048,
+    2048
+  ],
+  "source_objects": [
+    {
+      "object": "Ascending colon",
+      "type": "MESH",
+      "evaluated_vertices": 552,
+      "evaluated_faces": 561,
+      "materials": [
+        "Intestine"
+      ],
+      "source_uv": [
+        {
+          "name": "UVMap",
+          "nonzero_loops": 1852
+        }
+      ]
+    },
+    {
+      "object": "Transverse colon",
+      "type": "MESH",
+      "evaluated_vertices": 8308,
+      "evaluated_faces": 8308,
+      "materials": [
+        "Intestine"
+      ],
+      "source_uv": [
+        {
+          "name": "UVMap",
+          "nonzero_loops": 33232
+        }
+      ]
+    },
+    {
+      "object": "Descending colon",
+      "type": "MESH",
+      "evaluated_vertices": 788,
+      "evaluated_faces": 793,
+      "materials": [
+        "Intestine"
+      ],
+      "source_uv": [
+        {
+          "name": "UVMap",
+          "nonzero_loops": 3122
+        }
+      ]
+    },
+    {
+      "object": "Sigmoid colon",
+      "type": "MESH",
+      "evaluated_vertices": 514,
+      "evaluated_faces": 1007,
+      "materials": [
+        "Intestine"
+      ],
+      "source_uv": []
+    }
+  ],
+  "source_materials": [
+    {
+      "material": "Intestine",
+      "pbr_group_path": [],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.8000000715255737,
+            0.26120463013648987,
+            0.26120463013648987,
+            1.0
+          ],
+          "linked": true
+        },
+        "Roughness": {
+          "value": 0.5,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": false
+        },
+        "Subsurface Weight": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.5,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      }
+    }
+  ],
+  "maps": [
+    {
+      "file": "LargeIntestine_BaseColor.png",
+      "color_space": "sRGB",
+      "sha256": "7823b2dafd000372b58c4642f267813077ebf2c8e59c227a2fe76f579c7fbfd6"
+    },
+    {
+      "file": "LargeIntestine_Roughness.png",
+      "color_space": "Non-Color",
+      "sha256": "762586d74e2de4c830d49562b8d9341dd3b42dd72bd7fa744ff43558772f46f6"
+    },
+    {
+      "file": "LargeIntestine_Metallic.png",
+      "color_space": "Non-Color",
+      "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+    },
+    {
+      "file": "LargeIntestine_NormalGL.png",
+      "color_space": "Non-Color",
+      "sha256": "44d191dbc13dcf8b7961fbb0a894ce0bcda5f5d71090af0bbadc1a1b204938c6"
+    },
+    {
+      "file": "LargeIntestine_AO.png",
+      "color_space": "Non-Color",
+      "sha256": "dedb3fb94988758bc75238990e0884a9416d936ef8b08175a49eb463fbf82246"
+    },
+    {
+      "file": "LargeIntestine_Smoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "32e5f77f9805a4011038b8ae32bd5bb400a247a221a4b551f5671e0cea9e72d7"
+    },
+    {
+      "file": "LargeIntestine_MetallicSmoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "82f270d6d8b7ab4f81fb2464afcdbc7e2985bc6f4e85bffcc0262d800b3d88cc"
+    }
+  ],
+  "ao_samples": 128,
+  "other_samples": 16,
+  "padding_pixels": 16,
+  "uv_method": "Multi-object Smart UV Project on evaluated mesh copies",
+  "ao_context": "Self occlusion plus other meshes in this organ set; other anatomy excluded",
+  "base_color_method": "Original Principled Base Color input, EMIT bake without lighting",
+  "normal_method": "Original PBR closure, tangent +Y, includes linked bump if present",
+  "procedural_bump_preserved": false,
+  "bump_height_note": null,
+  "original_mesh_compatible": false,
+  "requires_mesh": "LargeIntestine_BakeUV.fbx",
+  "not_transferred": [
+    "comic / rim / lighting effects",
+    "cross-section clipping",
+    "subsurface scattering and transmission shader behavior"
+  ],
+  "preview": "outputs/AnatomyBake/Previews/LargeIntestine.png"
+}

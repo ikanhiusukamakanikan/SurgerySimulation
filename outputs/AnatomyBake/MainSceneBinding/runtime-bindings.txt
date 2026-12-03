@@ -1,0 +1,1 @@
+PASS: 21 real MainScene anatomical meshes, skin access masks, organ fade, PBR maps, UV, tangents and collision.

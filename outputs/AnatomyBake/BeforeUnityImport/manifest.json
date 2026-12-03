@@ -1,0 +1,122 @@
+{
+  "Assets/Scenes/MainScene.unity": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/0.unity",
+    "sha256": "bf8180af40b77d7a426e00d767e1070c603fea13abb86e44ee8dd8664ce6ec36"
+  },
+  "Assets/UI/Dcl/Prefabs/DCL UI.prefab": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/1.prefab",
+    "sha256": "5063b8cde80359d76457f4b40ab44b52d137c7404367d0d5f81e7363c51cb3bd"
+  },
+  "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/2.asset",
+    "sha256": "c3ff50e3133d989180b187748ffc67903f1fede099a5b85b4fcbd8cb6e8be958"
+  },
+  "Assets/XR/XRGeneralSettingsPerBuildTarget.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/3.asset",
+    "sha256": "6982634df234300c5c988b4d3609ba6e97b677aa33aa9c634f0babf3cfabe2f4"
+  },
+  "Assets/XR/Loaders/OpenXRLoader.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/4.asset",
+    "sha256": "3dade780ddfc9ef1e12c3275788df48569ad586f9310d96cd91105e1c5739a7a"
+  },
+  "Assets/XR/Settings/OpenXR Editor Settings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/5.asset",
+    "sha256": "d0aa3d65e23947915c5e4f4c85f6fe8a77a4fe0aa1b168d99d93038aa8002c15"
+  },
+  "Assets/XR/Settings/OpenXRPackageSettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/6.asset",
+    "sha256": "d7bf452f72c8aab090f86207759d1fa37f9b553e0a832a2e7b5129ed81ae7669"
+  },
+  "ProjectSettings/AudioManager.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/7.asset",
+    "sha256": "d579c9e909648664f9128c4e9886696b691f67c914d314ca53d0200d54c67117"
+  },
+  "ProjectSettings/ClusterInputManager.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/8.asset",
+    "sha256": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623"
+  },
+  "ProjectSettings/DynamicsManager.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/9.asset",
+    "sha256": "b7c9a9dc08b98990109d4346f68745e15e238de400f96c583e53e1c83c743a78"
+  },
+  "ProjectSettings/EditorBuildSettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/10.asset",
+    "sha256": "814b01bf9f89197372c1a998ff4622aecae6d8b9024d2ccc5b12dd95631ec47d"
+  },
+  "ProjectSettings/EditorSettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/11.asset",
+    "sha256": "5b69b8aa0f447bfd5f1e1b8e96d4e8dd0ce5265edfd4b155c56959febd0dcb27"
+  },
+  "ProjectSettings/GraphicsSettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/12.asset",
+    "sha256": "c5e4cea4e106ebe19cc9d801a05f26317fd01661cfae490d0aefef5e8e6d9ea5"
+  },
+  "ProjectSettings/InputManager.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/13.asset",
+    "sha256": "7a1bb836a1008d26d0860d143e9d9df7ca41731d30a72901b518063819c62df2"
+  },
+  "ProjectSettings/MemorySettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/14.asset",
+    "sha256": "1e8379a461b10ae09f3f696911088c16875d63e87ed5f2d95df9e1892703f9fd"
+  },
+  "ProjectSettings/MultiplayerManager.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/15.asset",
+    "sha256": "aba89fd1a1ddad182727ad82727e536d27372e90328a8196da2a4560398983dd"
+  },
+  "ProjectSettings/NavMeshAreas.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/16.asset",
+    "sha256": "80106cfa7e6181a1928b142c075f3e510d527441e3d79bc83590e4ac91e7cd66"
+  },
+  "ProjectSettings/PackageManagerSettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/17.asset",
+    "sha256": "263829ef89fe70cd44ba8cc2b9738e847fb5abcd13e95ae538a31ea7689fdc84"
+  },
+  "ProjectSettings/Physics2DSettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/18.asset",
+    "sha256": "d57a0fe55659c33879e8b70bc01c5ea9cdf082069dab649905c6c5138531e6eb"
+  },
+  "ProjectSettings/PresetManager.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/19.asset",
+    "sha256": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c"
+  },
+  "ProjectSettings/ProjectSettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/20.asset",
+    "sha256": "2acb22b553e400f3afacffb2ec3af2de90701f93cb1d3c3af6f4cf129bdd305f"
+  },
+  "ProjectSettings/QualitySettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/21.asset",
+    "sha256": "a7cd950cf4c7f952da9aa91838fd42cd2097cd9afc3dc9564ed45085737225ba"
+  },
+  "ProjectSettings/ShaderGraphSettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/22.asset",
+    "sha256": "cdba1e5d65bcf6e3269d76ed3e60b6c21f98322002996642c9d74f1eb89f6b91"
+  },
+  "ProjectSettings/TagManager.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/23.asset",
+    "sha256": "641b4f927628754a5e62388d0297fe6bed172643364d740e0ea48229badfe25e"
+  },
+  "ProjectSettings/TimeManager.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/24.asset",
+    "sha256": "1a83e54adbbda7c9f4851103a0c6ab7f6448a3343d4ea5b7620452fa08416ecd"
+  },
+  "ProjectSettings/UnityConnectSettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/25.asset",
+    "sha256": "b7dd1e8290598f5ce86919ba1c98b42b766c8c42191a30fa2c4d12195c4ecd00"
+  },
+  "ProjectSettings/URPProjectSettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/26.asset",
+    "sha256": "c317fe22b9488785c0611f0642429922e5d324430d929bffb41648130f30c218"
+  },
+  "ProjectSettings/VersionControlSettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/27.asset",
+    "sha256": "e7bda45bf7a394745fee1316e6c71fa676004d591ad1f3aa247fd3e4ceb86071"
+  },
+  "ProjectSettings/VFXManager.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/28.asset",
+    "sha256": "f066c6483919961332415ee64204f74fe52f38c02e82892eb02b7a5b2e381f0e"
+  },
+  "ProjectSettings/XRSettings.asset": {
+    "backup": "outputs/AnatomyBake/BeforeUnityImport/29.asset",
+    "sha256": "edd2beb4a2e388312b4b7da241aa51070434005d82c59363f1237dd2e567585f"
+  }
+}

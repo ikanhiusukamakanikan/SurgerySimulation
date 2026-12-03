@@ -1,0 +1,19 @@
+{
+  "scene_saved": true,
+  "renderers_applied": 21,
+  "materials_applied": 10,
+  "scene_object_ids_preserved": true,
+  "all_transforms_preserved": true,
+  "hierarchy_preserved": true,
+  "material_and_mesh_references_verified": true,
+  "source_blend_and_fbx_unchanged": true,
+  "csharp_runtime_compile_passed": true,
+  "csharp_editor_compile_passed": true,
+  "full_procedure_check_passed": true,
+  "full_procedure_check_status": "PASS: 362 assertions; actual MainScene incision, access, suction, clot disposal, four-quadrant packing, XR assistant, detachable Pringle, compression and release, final 50% residual suction and automatic liquid cleanup, bilingual UI, pause, restart and session export.",
+  "other_settings_differences": [],
+  "skin_classification_fix": "DclTissue=Skin tag plus filename-aware recognition; no reliance on an internal material rename.",
+  "baked_skin_projection_verified": true,
+  "closed_and_open_skin_rendered": true,
+  "runtime_checks_complete": true
+}

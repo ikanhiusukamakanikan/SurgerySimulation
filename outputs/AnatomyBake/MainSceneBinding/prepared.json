@@ -1,0 +1,21 @@
+{
+  "requested_operation": "apply to MainScene",
+  "prepared": true,
+  "csharp_runtime_compile_passed": true,
+  "csharp_editor_compile_passed": true,
+  "editor_refresh_required": false,
+  "scene_applied": true,
+  "sources": {
+    "Assets/Script/Surgery/Editor/DclBakedAnatomySetup.cs": "a5ccccbe3ea58a3f589ff2feeb0a96bc23ebdc21b6152541f23b8c613cb8e766",
+    "Assets/Script/Surgery/Editor/DclBakedAnatomyQueue.cs": "63487efa946040a12517cb0c41906f147249997d638736f884af1286e2de7729",
+    "Assets/Script/Surgery/DclArt.cs": "8dbb23f4e24ea1913bb99ab1ac7d572ec092d34a06051653ffd454306bd5e5f0",
+    "Assets/Script/Surgery/AbdominalAccessController.cs": "759bae9ef4fe82a27d6eb1a97df1f35350ed9403c44fea46ff6b6a60bc077648",
+    "Assets/Script/Surgery/DclPatientColliders.cs": "b92378ef74db058528516ad6e0fd0aa865a7e523cec3e95396a14c27a99317d8",
+    "Assets/Script/Surgery/DclTissueFade.cs": "b726eb9665f3f9a2db42c9ae6d926f14647be40f6b3bb425e816f64741fd217a",
+    "Assets/Script/Surgery/DclAnatomyWindow.shader": "db4003a048e19547d00c2408666c49d8767e71c4bfe3aa13f912e0b805bcd227",
+    "Assets/Script/Surgery/DclTissueFade.shader": "562d855a51866773a87d94a3d2eedc69d85c6c9fc0957650a71b1762860272ee",
+    "Assets/Script/Surgery/DclSurfaceMaps.hlsl": "4544c2bff791dec121279b5cf81ec2b6433313d0ab64a8cdf41623a9a43e6d7a",
+    "Assets/Script/Surgery/Tests/DclBakedAnatomyPlayChecks.cs": "8be18ca214ad4d96bcce1984ddf5f5214043cf1ea94710dd6dfea2d2324099a9"
+  },
+  "runtime_checks_complete": true
+}

@@ -1,0 +1,178 @@
+{
+  "set": "Spleen",
+  "png_count": 7,
+  "all_png_hashes_verified": true,
+  "uv": {
+    "uv_faces": 132,
+    "uv_vertices": 396,
+    "uv_area": 0.5377068228159556,
+    "degenerate_uv_faces": 0,
+    "coverage_test_resolution": 256,
+    "covered_samples": 35242,
+    "overlapping_samples": 0
+  },
+  "base_color_interior_mean_rgb": [
+    87.0,
+    41.0,
+    0.0
+  ],
+  "packed_channels_verified": true,
+  "fbx_binary_verified": true,
+  "preview_render_verified": true,
+  "preview_path": "outputs/AnatomyBake/Previews/Spleen.png",
+  "unity_import_settings_authored": true,
+  "unity_editor_validation_run": true,
+  "images": [
+    {
+      "file": "Spleen_BaseColor.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          87
+        ],
+        [
+          0,
+          41
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 94162,
+      "sha256_verified": true
+    },
+    {
+      "file": "Spleen_Roughness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "bytes": 59578,
+      "sha256_verified": true
+    },
+    {
+      "file": "Spleen_Metallic.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 55235,
+      "sha256_verified": true
+    },
+    {
+      "file": "Spleen_NormalGL.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          124,
+          129
+        ],
+        [
+          125,
+          134
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "bytes": 65596,
+      "sha256_verified": true
+    },
+    {
+      "file": "Spleen_AO.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          86,
+          255
+        ],
+        [
+          86,
+          255
+        ],
+        [
+          86,
+          255
+        ]
+      ],
+      "bytes": 894049,
+      "sha256_verified": true
+    },
+    {
+      "file": "Spleen_Smoothness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ]
+      ],
+      "bytes": 59578,
+      "sha256_verified": true
+    },
+    {
+      "file": "Spleen_MetallicSmoothness.png",
+      "mode": "RGBA",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          127,
+          127
+        ]
+      ],
+      "bytes": 78303,
+      "sha256_verified": true
+    }
+  ],
+  "unity_material_import_passed": true,
+  "material_path": "Assets/Assets/3D/Material/HumanModel/Baked/Spleen_Baked.mat",
+  "material_guid": "b4901e596d5e48e797b4188121a0e343",
+  "main_scene_applied": true,
+  "main_scene_mesh_assets": [
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Spleen.asset"
+  ]
+}

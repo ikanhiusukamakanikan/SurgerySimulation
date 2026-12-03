@@ -1,0 +1,178 @@
+{
+  "set": "Liver",
+  "png_count": 7,
+  "all_png_hashes_verified": true,
+  "uv": {
+    "uv_faces": 2989,
+    "uv_vertices": 8967,
+    "uv_area": 0.5597858522052594,
+    "degenerate_uv_faces": 0,
+    "coverage_test_resolution": 256,
+    "covered_samples": 36686,
+    "overlapping_samples": 0
+  },
+  "base_color_interior_mean_rgb": [
+    95.46666303221937,
+    53.582402006214906,
+    14.816660306383907
+  ],
+  "packed_channels_verified": true,
+  "fbx_binary_verified": true,
+  "preview_render_verified": true,
+  "preview_path": "outputs/AnatomyBake/Previews/Liver.png",
+  "unity_import_settings_authored": true,
+  "unity_editor_validation_run": true,
+  "images": [
+    {
+      "file": "Liver_BaseColor.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          231
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          252
+        ]
+      ],
+      "bytes": 138104,
+      "sha256_verified": true
+    },
+    {
+      "file": "Liver_Roughness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          26,
+          128
+        ],
+        [
+          26,
+          128
+        ],
+        [
+          26,
+          128
+        ]
+      ],
+      "bytes": 81456,
+      "sha256_verified": true
+    },
+    {
+      "file": "Liver_Metallic.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 55235,
+      "sha256_verified": true
+    },
+    {
+      "file": "Liver_NormalGL.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          121,
+          134
+        ],
+        [
+          121,
+          134
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "bytes": 117439,
+      "sha256_verified": true
+    },
+    {
+      "file": "Liver_AO.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          6,
+          255
+        ],
+        [
+          6,
+          255
+        ],
+        [
+          6,
+          255
+        ]
+      ],
+      "bytes": 1335853,
+      "sha256_verified": true
+    },
+    {
+      "file": "Liver_Smoothness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          127,
+          229
+        ],
+        [
+          127,
+          229
+        ],
+        [
+          127,
+          229
+        ]
+      ],
+      "bytes": 81506,
+      "sha256_verified": true
+    },
+    {
+      "file": "Liver_MetallicSmoothness.png",
+      "mode": "RGBA",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          127,
+          229
+        ]
+      ],
+      "bytes": 99306,
+      "sha256_verified": true
+    }
+  ],
+  "unity_material_import_passed": true,
+  "material_path": "Assets/Assets/3D/Material/HumanModel/Baked/Liver_Baked.mat",
+  "material_guid": "868162347e6d44289e5f6e169e855410",
+  "main_scene_applied": true,
+  "main_scene_mesh_assets": [
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Liver.asset"
+  ]
+}

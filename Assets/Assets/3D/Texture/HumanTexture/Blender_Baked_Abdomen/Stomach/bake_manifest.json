@@ -1,0 +1,131 @@
+{
+  "key": "Stomach",
+  "label": "Lambung",
+  "source_blend": "Assets/Assets/3D/Blender/HumanModel.blend",
+  "source_sha256": "84e27208a721e7963c301a80b318a7e054706ea92de554f9fa100f38bd0fd689",
+  "blender": "5.3.0",
+  "resolution": [
+    2048,
+    2048
+  ],
+  "source_objects": [
+    {
+      "object": "Stomach",
+      "type": "MESH",
+      "evaluated_vertices": 585,
+      "evaluated_faces": 583,
+      "materials": [
+        "Intestine"
+      ],
+      "source_uv": []
+    }
+  ],
+  "source_materials": [
+    {
+      "material": "Intestine",
+      "pbr_group_path": [],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.8000000715255737,
+            0.26120463013648987,
+            0.26120463013648987,
+            1.0
+          ],
+          "linked": true
+        },
+        "Roughness": {
+          "value": 0.5,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": false
+        },
+        "Subsurface Weight": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.5,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      }
+    }
+  ],
+  "maps": [
+    {
+      "file": "Stomach_BaseColor.png",
+      "color_space": "sRGB",
+      "sha256": "5894df2e4bc603e5d7632550190572a717aefd5a67995d39736a87f238b1d818"
+    },
+    {
+      "file": "Stomach_Roughness.png",
+      "color_space": "Non-Color",
+      "sha256": "762586d74e2de4c830d49562b8d9341dd3b42dd72bd7fa744ff43558772f46f6"
+    },
+    {
+      "file": "Stomach_Metallic.png",
+      "color_space": "Non-Color",
+      "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+    },
+    {
+      "file": "Stomach_NormalGL.png",
+      "color_space": "Non-Color",
+      "sha256": "45de9cce288ab0e018b7dcc36eaed4d835775437b8e51cc180267c195b025a13"
+    },
+    {
+      "file": "Stomach_AO.png",
+      "color_space": "Non-Color",
+      "sha256": "0cdb8f5471a60000422574c56afb818f0228f2fc456e1cc1aa846b8f41c7a040"
+    },
+    {
+      "file": "Stomach_Smoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "32e5f77f9805a4011038b8ae32bd5bb400a247a221a4b551f5671e0cea9e72d7"
+    },
+    {
+      "file": "Stomach_MetallicSmoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "82f270d6d8b7ab4f81fb2464afcdbc7e2985bc6f4e85bffcc0262d800b3d88cc"
+    }
+  ],
+  "ao_samples": 128,
+  "other_samples": 16,
+  "padding_pixels": 16,
+  "uv_method": "Multi-object Smart UV Project on evaluated mesh copies",
+  "uv_angle_degrees": 45,
+  "pre_bake_uv_validation": {
+    "resolution": 512,
+    "covered_samples": 122841,
+    "overlapping_samples": 0,
+    "overlap_fraction": 0.0,
+    "uv_area": 0.46878258125119193,
+    "degenerate_triangles": 0
+  },
+  "ao_context": "Self occlusion plus other meshes in this organ set; other anatomy excluded",
+  "base_color_method": "Original Principled Base Color input, EMIT bake without lighting",
+  "normal_method": "Original PBR closure, tangent +Y, includes linked bump if present",
+  "procedural_bump_preserved": false,
+  "bump_height_note": null,
+  "original_mesh_compatible": false,
+  "requires_mesh": "Stomach_BakeUV.fbx",
+  "not_transferred": [
+    "comic / rim / lighting effects",
+    "cross-section clipping",
+    "subsurface scattering and transmission shader behavior"
+  ],
+  "preview": "outputs/AnatomyBake/Previews/Stomach.png"
+}

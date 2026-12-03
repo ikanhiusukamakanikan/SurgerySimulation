@@ -1,0 +1,173 @@
+{
+  "key": "Liver",
+  "label": "Hati",
+  "source_blend": "Assets/Assets/3D/Blender/HumanModel.blend",
+  "source_sha256": "84e27208a721e7963c301a80b318a7e054706ea92de554f9fa100f38bd0fd689",
+  "blender": "5.3.0",
+  "resolution": [
+    2048,
+    2048
+  ],
+  "source_objects": [
+    {
+      "object": "Liver",
+      "type": "MESH",
+      "evaluated_vertices": 1550,
+      "evaluated_faces": 1573,
+      "materials": [
+        "Organ",
+        "Ligament"
+      ],
+      "source_uv": [
+        {
+          "name": "UVMap",
+          "nonzero_loops": 0
+        }
+      ]
+    }
+  ],
+  "source_materials": [
+    {
+      "material": "Organ",
+      "pbr_group_path": [
+        "Organ"
+      ],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.09637333452701569,
+            0.025592945516109467,
+            0.004004873335361481,
+            1.0
+          ],
+          "linked": true
+        },
+        "Roughness": {
+          "value": 0.5,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": false
+        },
+        "Subsurface Weight": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.5,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      }
+    },
+    {
+      "material": "Ligament",
+      "pbr_group_path": [],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.796613872051239,
+            0.9972037076950073,
+            0.9731131792068481,
+            1.0
+          ],
+          "linked": true
+        },
+        "Roughness": {
+          "value": 0.1022409051656723,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": false
+        },
+        "Subsurface Weight": {
+          "value": 1.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.7997199296951294,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      }
+    }
+  ],
+  "maps": [
+    {
+      "file": "Liver_BaseColor.png",
+      "color_space": "sRGB",
+      "sha256": "f8820d3bd03177e8318282d3980363c4d579bae292763a6680c9c45603734ffb"
+    },
+    {
+      "file": "Liver_Roughness.png",
+      "color_space": "Non-Color",
+      "sha256": "37278d1f4fc7d90cb6bca21ef9208de7c3c87f7c3fe8d715dfce30d0b5d2de48"
+    },
+    {
+      "file": "Liver_Metallic.png",
+      "color_space": "Non-Color",
+      "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+    },
+    {
+      "file": "Liver_NormalGL.png",
+      "color_space": "Non-Color",
+      "sha256": "e32168ed7b01d96e1901c140ce3a8773942df34a1c2f510ab15045728e58e801"
+    },
+    {
+      "file": "Liver_AO.png",
+      "color_space": "Non-Color",
+      "sha256": "1a3e28c86be07e2480cff87fd4a9ed7d66638a09568d0a3153ffb6608905d579"
+    },
+    {
+      "file": "Liver_Smoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "2505916688107b58385f4c27ae014fa0e9052b8ebeaabb69a97ccfde3771368e"
+    },
+    {
+      "file": "Liver_MetallicSmoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "fc2225dddc9ec818b1b3c61e59680801c535a86cdbecbc4349f5ae7e4a7e00e3"
+    }
+  ],
+  "ao_samples": 128,
+  "other_samples": 16,
+  "padding_pixels": 16,
+  "uv_method": "Multi-object Smart UV Project on evaluated mesh copies",
+  "ao_context": "Self occlusion plus other meshes in this organ set; other anatomy excluded",
+  "base_color_method": "Original Principled Base Color input, EMIT bake without lighting",
+  "normal_method": "Original PBR closure, tangent +Y, includes linked bump if present",
+  "procedural_bump_preserved": false,
+  "bump_height_note": null,
+  "original_mesh_compatible": false,
+  "requires_mesh": "Liver_BakeUV.fbx",
+  "not_transferred": [
+    "comic / rim / lighting effects",
+    "cross-section clipping",
+    "subsurface scattering and transmission shader behavior"
+  ],
+  "preview": "outputs/AnatomyBake/Previews/Liver.png"
+}

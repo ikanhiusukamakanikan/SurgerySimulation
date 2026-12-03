@@ -1,0 +1,23 @@
+Name: Human Skin 5
+Target: Kulit
+Author/source: M. Tolga Arslan / ShareTextures
+Source: https://www.sharetextures.com/textures/animals/human-skin-5
+Public download: https://files.sharetextures.com/file/Share-Textures/human_skin_5-2K.zip
+License: Custom CC0-based ShareTextures license
+License page: https://www.sharetextures.com/p/license
+License note: Free for personal, educational and commercial projects. Provider restricts redistribution of raw assets on other websites, in plugins or collections without written permission; retain this notice.
+Origin: Existing provider textures; no textures generated or edited by the agent.
+Status: PBR_CORE_PLUS_HEIGHT_COMPLETE
+Missing/unconfirmed maps: None for Base Color + Normal + AO + Roughness/Smoothness + Height
+Compatibility: Seamlessness/UV scale must be checked on the existing body mesh. Smoothness is supplied directly.
+
+Original map names:
+  basecolor: 2K-human_skin_5_diffuseOriginal.jpg
+  normal: 2K-human_skin_5_normal.jpg
+  ao: 2K-human_skin_5_ao.jpg
+  height: 2K-human_skin_5_height.jpg
+  smoothness: 2K-human_skin_5_smoothness.jpg
+  metallic: 2K-human_skin_5_metallic.jpg
+  edge: 2K-human_skin_5_edge.jpg
+
+Downloaded image bytes were copied unchanged. No new texture maps were generated, repainted, recolored, resized or upscaled. No scene/material assignment was changed.

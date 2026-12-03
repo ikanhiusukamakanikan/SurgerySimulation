@@ -1,0 +1,20 @@
+Name: Human Lungs
+Target: Paru-paru
+Author/source: Grab3D
+Source: https://grab3d.com/models/anatomy/human-lungs/
+Public download: https://grab3d.com/dl/human-lungs/human-lungs-obj.zip
+License: CC0-1.0
+License page: https://grab3d.com/dl/human-lungs/LICENSE.txt
+License note: Original provider license and AI/procedural disclosure included in this folder.
+Origin: Provider discloses AI-generated Meshy mesh and textures, subsequently cleaned up in Blender.
+Status: OPTIONAL_INCOMPLETE_PBR_SOURCE_MODEL_MAPS
+Missing/unconfirmed maps: ao, height
+Compatibility: Original source-model textures. UV/tiling compatibility with the SurgerySimulation mesh is not established. Not applied to any scene material. Anatomical appearance requires review.
+
+Original map names:
+  basecolor: Image_0.jpg
+  normal: Image_2.jpg
+  roughness: Image_1_roughness.jpg
+  metallic: Image_1_metallic.jpg
+
+Downloaded image bytes were copied unchanged. No new texture maps were generated, repainted, recolored, resized or upscaled. No scene/material assignment was changed.

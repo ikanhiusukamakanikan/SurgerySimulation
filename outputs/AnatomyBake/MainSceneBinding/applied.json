@@ -1,0 +1,174 @@
+{
+    "renderers": 21,
+    "saved": true,
+    "entries": [
+        {
+            "source": "Liver",
+            "set": "Liver",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Liver.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/Liver_Baked.mat",
+            "centerError": 4.76837158203125e-7,
+            "sizeError": 1.3328003944934609e-7
+        },
+        {
+            "source": "Spleen",
+            "set": "Spleen",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Spleen.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/Spleen_Baked.mat",
+            "centerError": 4.814712610823335e-7,
+            "sizeError": 4.76837158203125e-7
+        },
+        {
+            "source": "Kidney.l",
+            "set": "Kidneys",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Kidney.l.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/Kidneys_Baked.mat",
+            "centerError": 3.210672900877398e-7,
+            "sizeError": 1.6924465739975859e-7
+        },
+        {
+            "source": "Kidney.r",
+            "set": "Kidneys",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Kidney.r.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/Kidneys_Baked.mat",
+            "centerError": 3.769728778024728e-7,
+            "sizeError": 2.4575624024691935e-7
+        },
+        {
+            "source": "Stomach",
+            "set": "Stomach",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Stomach.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/Stomach_Baked.mat",
+            "centerError": 4.172990202278015e-7,
+            "sizeError": 1.6924465739975859e-7
+        },
+        {
+            "source": "Duodenum",
+            "set": "SmallIntestine",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Duodenum.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/SmallIntestine_Baked.mat",
+            "centerError": 5.495402888300305e-7,
+            "sizeError": 1.712013073529306e-7
+        },
+        {
+            "source": "Jejunum",
+            "set": "SmallIntestine",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Jejunum.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/SmallIntestine_Baked.mat",
+            "centerError": 5.599347900897556e-7,
+            "sizeError": 6.664001972467304e-8
+        },
+        {
+            "source": "Ascending colon",
+            "set": "LargeIntestine",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Ascending colon.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/LargeIntestine_Baked.mat",
+            "centerError": 4.917383193969727e-7,
+            "sizeError": 2.384185791015625e-7
+        },
+        {
+            "source": "Descending colon",
+            "set": "LargeIntestine",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Descending colon.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/LargeIntestine_Baked.mat",
+            "centerError": 3.604110077048972e-7,
+            "sizeError": 1.712013073529306e-7
+        },
+        {
+            "source": "Sigmoid colon",
+            "set": "LargeIntestine",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Sigmoid colon.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/LargeIntestine_Baked.mat",
+            "centerError": 1.921325463172252e-7,
+            "sizeError": 2.3888378564151937e-7
+        },
+        {
+            "source": "Transverse colon",
+            "set": "LargeIntestine",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Transverse colon.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/LargeIntestine_Baked.mat",
+            "centerError": 5.339525159797631e-7,
+            "sizeError": 1.712013073529306e-7
+        },
+        {
+            "source": "Greater omentum",
+            "set": "Omentum",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Greater omentum.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/Omentum_Baked.mat",
+            "centerError": 3.8281777392512597e-7,
+            "sizeError": 1.3328003944934609e-7
+        },
+        {
+            "source": "Lesser omentum",
+            "set": "Omentum",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Lesser omentum.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/Omentum_Baked.mat",
+            "centerError": 4.2981923797924539e-7,
+            "sizeError": 1.4901161193847657e-8
+        },
+        {
+            "source": "Epigastric region.l",
+            "set": "AbdominalSkin",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Epigastric region.l.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/AbdominalSkin_Baked.mat",
+            "centerError": 4.298313456274627e-7,
+            "sizeError": 1.212866607147589e-7
+        },
+        {
+            "source": "Epigastric region.r",
+            "set": "AbdominalSkin",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Epigastric region.r.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/AbdominalSkin_Baked.mat",
+            "centerError": 4.2987977622033215e-7,
+            "sizeError": 1.2287812012345967e-7
+        },
+        {
+            "source": "Hypogastric region.l",
+            "set": "AbdominalSkin",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Hypogastric region.l.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/AbdominalSkin_Baked.mat",
+            "centerError": 3.8172865401975289e-7,
+            "sizeError": 4.76837158203125e-7
+        },
+        {
+            "source": "Hypogastric region.r",
+            "set": "AbdominalSkin",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Hypogastric region.r.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/AbdominalSkin_Baked.mat",
+            "centerError": 3.816741127593559e-7,
+            "sizeError": 4.76837158203125e-7
+        },
+        {
+            "source": "Umbilical region.l",
+            "set": "AbdominalSkin",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Umbilical region.l.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/AbdominalSkin_Baked.mat",
+            "centerError": 4.915689828521863e-7,
+            "sizeError": 2.3888378564151937e-7
+        },
+        {
+            "source": "Umbilical region.r",
+            "set": "AbdominalSkin",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Umbilical region.r.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/AbdominalSkin_Baked.mat",
+            "centerError": 5.331201577973843e-7,
+            "sizeError": 1.2287812012345967e-7
+        },
+        {
+            "source": "Gallbladder",
+            "set": "Gallbladder",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Gallbladder.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/Gallbladder_Baked.mat",
+            "centerError": 3.7704649002989756e-7,
+            "sizeError": 1.1973200741977053e-7
+        },
+        {
+            "source": "Pancreas",
+            "set": "Pancreas",
+            "mesh": "Assets/Assets/3D/Mesh/HumanModel/Baked/Pancreas.asset",
+            "material": "Assets/Assets/3D/Material/HumanModel/Baked/Pancreas_Baked.mat",
+            "centerError": 3.7704649002989756e-7,
+            "sizeError": 2.9802322387695315e-8
+        }
+    ]
+}

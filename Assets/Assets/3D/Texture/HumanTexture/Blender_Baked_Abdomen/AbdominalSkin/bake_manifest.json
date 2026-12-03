@@ -1,0 +1,356 @@
+{
+  "key": "AbdominalSkin",
+  "label": "Kulit perut",
+  "source_blend": "Assets/Assets/3D/Blender/HumanModel.blend",
+  "source_sha256": "84e27208a721e7963c301a80b318a7e054706ea92de554f9fa100f38bd0fd689",
+  "blender": "5.3.0",
+  "resolution": [
+    2048,
+    2048
+  ],
+  "source_objects": [
+    {
+      "object": "Epigastric region.l",
+      "type": "MESH",
+      "evaluated_vertices": 94,
+      "evaluated_faces": 92,
+      "materials": [
+        "Skin-7",
+        "Skin-in"
+      ],
+      "source_uv": [
+        {
+          "name": "UVMap",
+          "nonzero_loops": 0
+        }
+      ]
+    },
+    {
+      "object": "Epigastric region.r",
+      "type": "MESH",
+      "evaluated_vertices": 94,
+      "evaluated_faces": 92,
+      "materials": [
+        "Skin-7",
+        "Skin-in"
+      ],
+      "source_uv": [
+        {
+          "name": "UVMap",
+          "nonzero_loops": 0
+        }
+      ]
+    },
+    {
+      "object": "Umbilical region.l",
+      "type": "MESH",
+      "evaluated_vertices": 118,
+      "evaluated_faces": 116,
+      "materials": [
+        "Skin-7",
+        "Skin-in"
+      ],
+      "source_uv": [
+        {
+          "name": "UVMap",
+          "nonzero_loops": 0
+        }
+      ]
+    },
+    {
+      "object": "Umbilical region.r",
+      "type": "MESH",
+      "evaluated_vertices": 118,
+      "evaluated_faces": 116,
+      "materials": [
+        "Skin-7",
+        "Skin-in"
+      ],
+      "source_uv": [
+        {
+          "name": "UVMap",
+          "nonzero_loops": 0
+        }
+      ]
+    },
+    {
+      "object": "Hypogastric region.l",
+      "type": "MESH",
+      "evaluated_vertices": 150,
+      "evaluated_faces": 151,
+      "materials": [
+        "Skin-2",
+        "Skin-1",
+        "Skin-7",
+        "Skin-in"
+      ],
+      "source_uv": [
+        {
+          "name": "UVMap",
+          "nonzero_loops": 0
+        }
+      ]
+    },
+    {
+      "object": "Hypogastric region.r",
+      "type": "MESH",
+      "evaluated_vertices": 150,
+      "evaluated_faces": 151,
+      "materials": [
+        "Skin-2",
+        "Skin-1",
+        "Skin-7",
+        "Skin-in"
+      ],
+      "source_uv": [
+        {
+          "name": "UVMap",
+          "nonzero_loops": 0
+        }
+      ]
+    }
+  ],
+  "source_materials": [
+    {
+      "material": "Skin-7",
+      "pbr_group_path": [
+        "Skin_Base-color"
+      ],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.5881696939468384,
+            0.3071660101413727,
+            0.19000324606895447,
+            1.0
+          ],
+          "linked": true
+        },
+        "Roughness": {
+          "value": 0.4871794879436493,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": false
+        },
+        "Subsurface Weight": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.43910256028175354,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      }
+    },
+    {
+      "material": "Skin-in",
+      "pbr_group_path": [],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.7243185639381409,
+            0.3075436055660248,
+            0.24523739516735077,
+            1.0
+          ],
+          "linked": false
+        },
+        "Roughness": {
+          "value": 0.4871794879436493,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": false
+        },
+        "Subsurface Weight": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.43910256028175354,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      }
+    },
+    {
+      "material": "Skin-2",
+      "pbr_group_path": [
+        "Skin_Base-color"
+      ],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.5881696939468384,
+            0.3071660101413727,
+            0.19000324606895447,
+            1.0
+          ],
+          "linked": true
+        },
+        "Roughness": {
+          "value": 0.4871794879436493,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": false
+        },
+        "Subsurface Weight": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.43910256028175354,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      }
+    },
+    {
+      "material": "Skin-1",
+      "pbr_group_path": [
+        "Skin_Base-color"
+      ],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.5881696939468384,
+            0.3071660101413727,
+            0.19000324606895447,
+            1.0
+          ],
+          "linked": true
+        },
+        "Roughness": {
+          "value": 0.4871794879436493,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": false
+        },
+        "Subsurface Weight": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.43910256028175354,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      }
+    }
+  ],
+  "maps": [
+    {
+      "file": "AbdominalSkin_BaseColor.png",
+      "color_space": "sRGB",
+      "sha256": "85e6fcc2ea0469d4599df8239eb0f1748f16152348dbd72da1b090279cc54e18"
+    },
+    {
+      "file": "AbdominalSkin_Roughness.png",
+      "color_space": "Non-Color",
+      "sha256": "64e919a1a9ab956a941854da8438c5b54c7cb01985783a41f7dc31efa3b77d01"
+    },
+    {
+      "file": "AbdominalSkin_Metallic.png",
+      "color_space": "Non-Color",
+      "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+    },
+    {
+      "file": "AbdominalSkin_NormalGL.png",
+      "color_space": "Non-Color",
+      "sha256": "290a1acf41792a240206aba71bfb80398348c2c54f793245b5c1c91da820c771"
+    },
+    {
+      "file": "AbdominalSkin_AO.png",
+      "color_space": "Non-Color",
+      "sha256": "f8bbf627dfadbb064f0e24d466d4816b7720110db18fc5a4473f08fb562b6247"
+    },
+    {
+      "file": "AbdominalSkin_Smoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "bb251b3a5c26f3c473c748c148a525e1c89b73c6afb2bf0373d6ff7063585353"
+    },
+    {
+      "file": "AbdominalSkin_MetallicSmoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "b19de6d519508d0038b54ad2a1680ae9959355027f5e025177507009c88e5fa2"
+    }
+  ],
+  "ao_samples": 128,
+  "other_samples": 16,
+  "padding_pixels": 16,
+  "uv_method": "Multi-object Smart UV Project on evaluated mesh copies",
+  "uv_angle_degrees": 45,
+  "pre_bake_uv_validation": {
+    "resolution": 512,
+    "covered_samples": 159966,
+    "overlapping_samples": 0,
+    "overlap_fraction": 0.0,
+    "uv_area": 0.6100781392548529,
+    "degenerate_triangles": 0
+  },
+  "ao_context": "Self occlusion plus other meshes in this organ set; other anatomy excluded",
+  "base_color_method": "Original Principled Base Color input, EMIT bake without lighting",
+  "normal_method": "Original PBR closure, tangent +Y, includes linked bump if present",
+  "procedural_bump_preserved": false,
+  "bump_height_note": null,
+  "original_mesh_compatible": false,
+  "requires_mesh": "AbdominalSkin_BakeUV.fbx",
+  "not_transferred": [
+    "comic / rim / lighting effects",
+    "cross-section clipping",
+    "subsurface scattering and transmission shader behavior"
+  ],
+  "preview": "outputs/AnatomyBake/Previews/AbdominalSkin.png"
+}

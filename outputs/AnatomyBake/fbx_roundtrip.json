@@ -1,0 +1,173 @@
+[
+  {
+    "set": "AbdominalSkin",
+    "fbx_sha256": "a86565ad434688c9d5371ff9c3ba2e3fadc9d9a191181bbc3d670c8cdeef3182",
+    "objects": [
+      "AbdominalSkin__Epigastric region.l",
+      "AbdominalSkin__Epigastric region.r",
+      "AbdominalSkin__Hypogastric region.l",
+      "AbdominalSkin__Hypogastric region.r",
+      "AbdominalSkin__Umbilical region.l",
+      "AbdominalSkin__Umbilical region.r"
+    ],
+    "materials": [
+      "AbdominalSkin_Baked"
+    ],
+    "polygons": 1424,
+    "triangles": 1424,
+    "uv_bounds": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "set": "Gallbladder",
+    "fbx_sha256": "60121b2a263e230cf743ddb1c39b3c4f8a9b6db3fd260c36ced908cd1c7b5d81",
+    "objects": [
+      "Gallbladder__Gallbladder"
+    ],
+    "materials": [
+      "Gallbladder_Baked"
+    ],
+    "polygons": 722,
+    "triangles": 722,
+    "uv_bounds": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "set": "Kidneys",
+    "fbx_sha256": "cd11751bc0534cfe24f147fb455608c9c8becf12c4d6e6c80e0f5b0698ac23a5",
+    "objects": [
+      "Kidneys__Kidney.l",
+      "Kidneys__Kidney.r"
+    ],
+    "materials": [
+      "Kidneys_Baked"
+    ],
+    "polygons": 5301,
+    "triangles": 5304,
+    "uv_bounds": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "set": "LargeIntestine",
+    "fbx_sha256": "7820d39f90434b1442ef075207b2c9a24b7792385a48c6f8e5b6ac6bb9891faa",
+    "objects": [
+      "LargeIntestine__Ascending colon",
+      "LargeIntestine__Descending colon",
+      "LargeIntestine__Sigmoid colon",
+      "LargeIntestine__Transverse colon"
+    ],
+    "materials": [
+      "LargeIntestine_Baked"
+    ],
+    "polygons": 10669,
+    "triangles": 20320,
+    "uv_bounds": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "set": "Liver",
+    "fbx_sha256": "ddd7da3f317f6ad41f857c3be21158bb081af06751779140909e0673de5821a6",
+    "objects": [
+      "Liver__Liver"
+    ],
+    "materials": [
+      "Liver_Baked"
+    ],
+    "polygons": 1573,
+    "triangles": 2989,
+    "uv_bounds": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "set": "Omentum",
+    "fbx_sha256": "9a40a7736b5221af5ad6a7d49b1d1566d8e91a2c00586f48efd366d47b32901a",
+    "objects": [
+      "Omentum__Greater omentum",
+      "Omentum__Lesser omentum"
+    ],
+    "materials": [
+      "Omentum_Baked"
+    ],
+    "polygons": 5384,
+    "triangles": 5384,
+    "uv_bounds": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "set": "Pancreas",
+    "fbx_sha256": "208a81cb1da39e7767727f0f3f804fc76a42b0d851ecb2a0ea05dc962347f9c5",
+    "objects": [
+      "Pancreas__Pancreas"
+    ],
+    "materials": [
+      "Pancreas_Baked"
+    ],
+    "polygons": 1728,
+    "triangles": 1728,
+    "uv_bounds": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "set": "SmallIntestine",
+    "fbx_sha256": "ac4a87acdd0490bd7436d178b76edc5c73ef5c1daef91b9a80095112d2e6bc3f",
+    "objects": [
+      "SmallIntestine__Duodenum",
+      "SmallIntestine__Jejunum"
+    ],
+    "materials": [
+      "SmallIntestine_Baked"
+    ],
+    "polygons": 4514,
+    "triangles": 4514,
+    "uv_bounds": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "set": "Spleen",
+    "fbx_sha256": "4887680597028085d37c23084d671b37979565fdefed42f4098b4291d81e99ae",
+    "objects": [
+      "Spleen__Spleen"
+    ],
+    "materials": [
+      "Spleen_Baked"
+    ],
+    "polygons": 132,
+    "triangles": 132,
+    "uv_bounds": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "set": "Stomach",
+    "fbx_sha256": "4108384de74ddf705d0995cd03cd0fcc2f5acde871a4580be234adb2c1af19cc",
+    "objects": [
+      "Stomach__Stomach"
+    ],
+    "materials": [
+      "Stomach_Baked"
+    ],
+    "polygons": 1166,
+    "triangles": 1166,
+    "uv_bounds": [
+      0.0,
+      1.0
+    ]
+  }
+]

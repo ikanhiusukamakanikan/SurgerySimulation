@@ -1,0 +1,21 @@
+Name: Human Skin 001
+Target: Kulit
+Author/source: Katsukagi / 3DTextures.me
+Source: https://3dtextures.me/2016/05/21/human-skin-001/
+Public download: https://drive.google.com/drive/folders/1X16HTgd2RPl65jwdx-pC9a0X4j419EVb
+License: CC0-1.0
+License page: https://3dtextures.me/about/
+License note: Public-domain textures; redistribution and commercial use permitted. Do not claim authorship.
+Origin: Existing provider texture maps, unchanged.
+Status: REFLECTANCE_MAP_REQUIRES_REVIEW
+Missing/unconfirmed maps: unambiguous roughness/smoothness
+Compatibility: Free 1024px variation. SPEC is documented as specularity, not roughness.
+
+Original map names:
+  basecolor: Human_skin_001_COLOR.jpg
+  normal: Human_skin_001_NRM.jpg
+  ao: Human_skin_001_OCC.jpg
+  height: Human_skin_001_DISP.jpg
+  specular_or_documented_roughness_review: Human_skin_001_SPEC.jpg
+
+Downloaded image bytes were copied unchanged. No new texture maps were generated, repainted, recolored, resized or upscaled. No scene/material assignment was changed.

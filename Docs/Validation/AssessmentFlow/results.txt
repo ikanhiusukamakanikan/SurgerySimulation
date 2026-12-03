@@ -1,0 +1,11 @@
+Validated 2026-12-03 using Unity 6000.4.6f1, MainScene, Mobile URP.
+PASS: 281 combined checks covering guided four-phase training, assessment and safety.
+PASS: 100 safety checks, including a real committed liver cut, terminal freeze and warning category/affected structure.
+PASS: mandatory real incision; all phase 2-4 tools available; actual early packing and clamp closure; instrument pickup alone exempt; grab-driven liver lift/return with attached clamp; no duplicate order charge for unchanged prerequisites.
+PASS: manual submission with missing tasks; full evacuation, packing, clamp observation/compression/removal/return and residual suction awaiting manual submission; final score breakdown; clocks and blood freeze; reset.
+The all-step phase 2-4 completion test starts from an opened-cavity fixture. Mandatory real incision is verified separately at the start of the assessment suite.
+PASS: JSON rubric/evidence and CSV column counts, submission state and deduction columns.
+Visual review: Clinical HUD, incomplete results, 50% assistant opacity, no assistant hands during training/assessment packing.
+Final score deductions / safety points: early packing 10 / 5; clamp before packing 20 / 15; clamp before evacuation 30 / 25.
+Final score clamps to 0-100. Wrong-placement P06/P11/P12/P14 incident points also deduct from final assessment score.
+Physical headset and Android build were not run.

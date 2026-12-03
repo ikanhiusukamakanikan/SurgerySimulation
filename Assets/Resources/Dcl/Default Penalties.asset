@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d293ad166994a28a7d2085f07fa1cb3, type: 3}
   m_Name: Default Penalties
   m_EditorClassIdentifier: Assembly-CSharp::Surgery.DclPenaltyProfile
-  version: prototype-penalties-2
+  version: prototype-penalties-3
   enabled: 1
   occlusionWarningSeconds: 90
   occlusionPenaltySeconds: 120
@@ -28,6 +28,9 @@ MonoBehaviour:
   maximumInjuryTargets: 64
   maximumInjuryVisuals: 12
   secondaryBleedRate: 0.04
+  packingOrderScoreDeduction: 10
+  clampPackingScoreDeduction: 20
+  clampEvacuationScoreDeduction: 30
   rules:
   - kind: 1
     points: 40
@@ -107,5 +110,17 @@ MonoBehaviour:
     enabled: 1
   - kind: 20
     points: 30
+    severity: 4
+    enabled: 1
+  - kind: 21
+    points: 5
+    severity: 2
+    enabled: 1
+  - kind: 22
+    points: 15
+    severity: 3
+    enabled: 1
+  - kind: 23
+    points: 25
     severity: 4
     enabled: 1

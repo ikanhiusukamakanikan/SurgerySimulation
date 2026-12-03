@@ -1,0 +1,87 @@
+BAKE MATERIAL ASLI HUMANMODEL.BLEND - ORGAN DAN KULIT ABDOMEN
+
+Folder ini terpisah dari tekstur unduhan dan percobaan Skin-1 sebelumnya.
+Semua warna/detail berasal dari shader pada HumanModel.blend milik proyek ini.
+Tidak ada tekstur AI, stok, ataupun detail organ baru yang ditambahkan.
+
+10 SET
+Liver          : hati, termasuk zona Ligament pada mesh hati.
+Spleen         : limpa.
+Kidneys        : ginjal kiri dan kanan.
+Stomach        : permukaan luar lambung, bukan mukosa bagian dalam.
+SmallIntestine : Jejunum dan Duodenum yang tersedia pada model sumber.
+LargeIntestine : kolon ascending, transverse, descending, dan sigmoid.
+Omentum        : greater omentum dan lesser omentum.
+AbdominalSkin  : kulit epigastrik, sekitar pusar, dan hipogastrik kiri/kanan;
+                 termasuk sisi dalam hasil modifier serta zona Skin-1/2/7.
+Gallbladder    : kantung empedu.
+Pancreas       : pankreas.
+
+ISI TIAP SET
+7 PNG 2048 x 2048:
+  BaseColor, NormalGL, AO, Roughness, Metallic, Smoothness, MetallicSmoothness.
+Omentum memiliki 1 PNG tambahan BumpHeight dari height driver shader aslinya.
+BumpHeight adalah nilai penggerak bump, bukan tinggi fisik atau thickness organ.
+
+NamaSet_BakeUV.fbx : salinan mesh yang dievaluasi dari model beserta modifier-nya,
+                    memakai UV atlas baru yang cocok dengan PNG pada set itu.
+NamaSet_Baked.mat  : material Unity URP Lit terpisah, sudah menunjuk map utama;
+                    berada di Assets/Assets/3D/Material/HumanModel/Baked/.
+bake_manifest.json: sumber objek/material, nilai shader, metode, dan hash PNG.
+validation.json   : hasil pemeriksaan PNG, packing channel, dan UV.
+
+PENGGUNAAN DI UNITY
+MainScene sudah memakai 10 material Baked pada 21 renderer anatomi. Mesh ber-UV
+yang dinormalisasi ke koordinat lokal objek asli disimpan di:
+Assets/Assets/3D/Mesh/HumanModel/Baked/.
+Nama objek, transform, landmark, dan hierarki anatomi asli dipertahankan.
+Shader jendela akses dan fade omentum meneruskan normal, AO, serta metallic/smoothness.
+
+Tarik FBX BakeUV dari set yang ingin dicoba ke scene percobaan. Pengaturan .meta
+FBX sudah mengarahkan slot material ke material Baked yang menyertainya.
+Jika material belum muncul setelah impor, pasang material Baked pada renderer.
+
+BaseColor menggunakan sRGB; map lainnya linear. NormalGL diimpor sebagai Normal
+Map tangent +Y tanpa membalik channel hijau. Map MetallicSmoothness menyimpan
+metallic di R dan smoothness di A. Roughness tidak dipasang langsung sebagai
+smoothness. Tiling dan offset material tetap 1 dan 0.
+
+PENTING TENTANG UV
+Sebagian mesh sumber tidak mempunyai UV, sebagian masih menumpuk pada (0,0), dan
+sebagian kolon sudah mempunyai UV. Set ini memakai atlas baru pada SALINAN.
+PNG atlas memerlukan FBX BakeUV yang sesuai; tidak langsung cocok dengan UV
+HumanModel/FBX utama. Pemasangan pada MainScene memakai mesh Baked terpisah;
+file HumanModel.blend dan HumanModel.fbx sumber tetap utuh.
+Pada SmallIntestine, pemisahan pulau UV untuk menghindari tumpang tindih masih
+menggunakan sekitar 2,2% area atlas. Set ini sudah dapat dipakai untuk review bake,
+tetapi kepadatan UV-nya perlu dioptimalkan bila akan ditambah detail tekstur halus.
+
+BATASAN TAMPILAN
+Bake mempertahankan input warna dasar, roughness, metallic, dan normal dari
+cabang Principled shader. Warna dasar dibake tanpa pencahayaan yang dibekukan.
+Omentum mempunyai Voronoi/bump prosedural yang ikut dibake ke normal map.
+Mayoritas organ lain tidak memiliki sumber tekstur pori/urat/normal mikro.
+Hasilnya mengikuti detail yang tersedia; bake tidak membuat organ lebih realistis
+dengan sendirinya. Height map tidak dibuat bila informasi tersebut tidak ada.
+
+Efek comic, rim, bayangan bergantung pandangan, dan clipping penampang Blender
+tidak dipindahkan ke PNG. Beberapa material memiliki subsurface scattering;
+perilaku SSS tersebut tidak bisa ditiru oleh PNG dan material URP Lit biasa.
+Nilai shader asal dicatat dalam manifest untuk penyesuaian shader berikutnya.
+AO menghitung geometri dalam set masing-masing, bukan seluruh anatomi tubuh.
+Salinan mempertahankan detail modifier sumber, termasuk decimation yang aktif.
+
+PEMERIKSAAN
+PNG, channel packing, area/overlap UV, FBX, dan render Blender diperiksa otomatis.
+Impor Unity juga sudah diperiksa: 10 material, 40 sambungan tekstur utama,
+dan 21 renderer FBX menggunakan material yang sesuai. Pemasangan MainScene
+memeriksa kesesuaian posisi dan ukuran seluruh 21 bagian sebelum menyimpan scene.
+Status pemeriksaan alur operasi ada di outputs/AnatomyBake/MainSceneBinding/.
+Hasil pemeriksaan ada di validation_summary.json dan unity_material_validation.json.
+Hash model sumber, material asli, dan scene dibandingkan sebelum/sesudah bake.
+
+SUMBER PROSES
+outputs/AnatomyBake/bake_abdomen.py
+outputs/AnatomyBake/prepare_unity_assets.py
+outputs/AnatomyBake/Abdomen_BakePreview.blend
+outputs/AnatomyBake/Previews/ (render per organ untuk pemeriksaan visual)

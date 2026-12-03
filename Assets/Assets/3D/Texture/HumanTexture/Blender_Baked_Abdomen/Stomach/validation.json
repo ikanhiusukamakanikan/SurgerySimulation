@@ -1,0 +1,178 @@
+{
+  "set": "Stomach",
+  "png_count": 7,
+  "all_png_hashes_verified": true,
+  "uv": {
+    "uv_faces": 1166,
+    "uv_vertices": 3498,
+    "uv_area": 0.46878258125119193,
+    "degenerate_uv_faces": 0,
+    "coverage_test_resolution": 256,
+    "covered_samples": 30729,
+    "overlapping_samples": 0
+  },
+  "base_color_interior_mean_rgb": [
+    231.0,
+    140.0,
+    140.0
+  ],
+  "packed_channels_verified": true,
+  "fbx_binary_verified": true,
+  "preview_render_verified": true,
+  "preview_path": "outputs/AnatomyBake/Previews/Stomach.png",
+  "unity_import_settings_authored": true,
+  "unity_editor_validation_run": true,
+  "images": [
+    {
+      "file": "Stomach_BaseColor.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          231
+        ],
+        [
+          0,
+          140
+        ],
+        [
+          0,
+          140
+        ]
+      ],
+      "bytes": 155884,
+      "sha256_verified": true
+    },
+    {
+      "file": "Stomach_Roughness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "bytes": 59578,
+      "sha256_verified": true
+    },
+    {
+      "file": "Stomach_Metallic.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 55235,
+      "sha256_verified": true
+    },
+    {
+      "file": "Stomach_NormalGL.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          123,
+          132
+        ],
+        [
+          116,
+          137
+        ],
+        [
+          254,
+          255
+        ]
+      ],
+      "bytes": 76244,
+      "sha256_verified": true
+    },
+    {
+      "file": "Stomach_AO.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "bytes": 938135,
+      "sha256_verified": true
+    },
+    {
+      "file": "Stomach_Smoothness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ]
+      ],
+      "bytes": 59578,
+      "sha256_verified": true
+    },
+    {
+      "file": "Stomach_MetallicSmoothness.png",
+      "mode": "RGBA",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          127,
+          127
+        ]
+      ],
+      "bytes": 78303,
+      "sha256_verified": true
+    }
+  ],
+  "unity_material_import_passed": true,
+  "material_path": "Assets/Assets/3D/Material/HumanModel/Baked/Stomach_Baked.mat",
+  "material_guid": "ac07a8dd402c4c958292c3fb21764e4e",
+  "main_scene_applied": true,
+  "main_scene_mesh_assets": [
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Stomach.asset"
+  ]
+}

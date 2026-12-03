@@ -1,0 +1,51 @@
+{
+ "slug": "human-liver",
+ "triangles": 215932,
+ "texture_px": 4096,
+ "triangles_light": 107966,
+ "texture_px_light": 1024,
+ "files": {
+  "glb": {
+   "name": "human-liver.glb",
+   "bytes": 8942188
+  },
+  "blend": {
+   "name": "human-liver.blend",
+   "bytes": 10783988
+  },
+  "fbx": {
+   "name": "human-liver.fbx",
+   "bytes": 14976588
+  },
+  "obj": {
+   "name": "human-liver-obj.zip",
+   "bytes": 7364165
+  },
+  "usdz": {
+   "name": "human-liver.usdz",
+   "bytes": 13764545
+  },
+  "glb_light": {
+   "name": "human-liver-light.glb",
+   "bytes": 3602004
+  },
+  "fbx_light": {
+   "name": "human-liver-light.fbx",
+   "bytes": 6995724
+  }
+ },
+ "extras": {
+  "license": "CC0-1.0",
+  "source": "grab3d.com",
+  "dimensions_m": "0.250 x 0.124 x 0.176",
+  "triangles": 215932,
+  "variant": "download",
+  "generator": "Created by grab3d",
+  "created": "2026-09-28"
+ },
+ "origin": {
+  "method": "ai-assisted",
+  "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender.",
+  "ai_content": true
+ }
+}

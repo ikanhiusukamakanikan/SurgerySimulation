@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Default Scenario
   m_EditorClassIdentifier: Assembly-CSharp::Surgery.DclScenarioProfile
   rubricVersion: prototype-2-four-phase
+  assessmentRubricVersion: prototype-3-free-assessment
   penaltyProfile: {fileID: 11400000, guid: a31d728c28934d84b2bc8258c6c33e17, type: 2}
   incisionLength: 0.2
   incisionCenterOffset: 0
@@ -87,7 +88,8 @@ MonoBehaviour:
   assistantLiverTilt: 20
   assistantLiverOffset: {x: 0, y: 0, z: 0.035}
   laparotomyPadVisualPrefab: {fileID: 2956625483053352162, guid: dc9d64951395df543bc57aaafd1222b4, type: 3}
-  assistantGloveMaterial: {fileID: 2100000, guid: 00c762f0a6c2b7741ac2fff8a47147aa, type: 2}
+  assistantHandOpacity: 0.5
+  assistantGloveMaterial: {fileID: 2100000, guid: 6abb514591ce4486a07659f19f84ca43, type: 2}
   suctionHoseMaterial: {fileID: 2100000, guid: d878d6126a1b4c04f94336ffdc7dd004, type: 2}
   omentumFadeSeconds: 2
   retractorVisualPrefab: {fileID: 2956625483053352162, guid: f25167d263d6415f84c8ae49c3480e6e, type: 3}

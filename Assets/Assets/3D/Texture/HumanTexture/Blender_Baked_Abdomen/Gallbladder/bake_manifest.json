@@ -1,0 +1,131 @@
+{
+  "key": "Gallbladder",
+  "label": "Kantung empedu",
+  "source_blend": "Assets/Assets/3D/Blender/HumanModel.blend",
+  "source_sha256": "84e27208a721e7963c301a80b318a7e054706ea92de554f9fa100f38bd0fd689",
+  "blender": "5.3.0",
+  "resolution": [
+    2048,
+    2048
+  ],
+  "source_objects": [
+    {
+      "object": "Gallbladder",
+      "type": "MESH",
+      "evaluated_vertices": 363,
+      "evaluated_faces": 368,
+      "materials": [
+        "Gallbladder"
+      ],
+      "source_uv": []
+    }
+  ],
+  "source_materials": [
+    {
+      "material": "Gallbladder",
+      "pbr_group_path": [],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.1527494341135025,
+            0.314856618642807,
+            0.0756211057305336,
+            1.0
+          ],
+          "linked": false
+        },
+        "Roughness": {
+          "value": 0.3509089946746826,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": false
+        },
+        "Subsurface Weight": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.5,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      }
+    }
+  ],
+  "maps": [
+    {
+      "file": "Gallbladder_BaseColor.png",
+      "color_space": "sRGB",
+      "sha256": "d9ac135627ad4649e08ea9f8bdb60db758145cf04b6269d3e133b79dfcd8e603"
+    },
+    {
+      "file": "Gallbladder_Roughness.png",
+      "color_space": "Non-Color",
+      "sha256": "913cef83815a427ce56ed4e60d59b46de2cf437d7348adbf0181f5ecc0e10ddd"
+    },
+    {
+      "file": "Gallbladder_Metallic.png",
+      "color_space": "Non-Color",
+      "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+    },
+    {
+      "file": "Gallbladder_NormalGL.png",
+      "color_space": "Non-Color",
+      "sha256": "ffa59d7923cd40a048fc4a565e7c296b9e497209aac2fba562b2151b11bd018a"
+    },
+    {
+      "file": "Gallbladder_AO.png",
+      "color_space": "Non-Color",
+      "sha256": "c16dd646630bcff04b5ed640b505ee120800e61dd9d265fa7e3804b1b531826d"
+    },
+    {
+      "file": "Gallbladder_Smoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "613155d990cdd6c1742558359b806e0933efc72940fb151fe9bebad677892158"
+    },
+    {
+      "file": "Gallbladder_MetallicSmoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "8af5ed5b03a8474f363beaf7cdd4e045ab59c461bb089447976c13d19d93d4a8"
+    }
+  ],
+  "ao_samples": 128,
+  "other_samples": 16,
+  "padding_pixels": 16,
+  "uv_method": "Multi-object Smart UV Project on evaluated mesh copies",
+  "uv_angle_degrees": 45,
+  "pre_bake_uv_validation": {
+    "resolution": 512,
+    "covered_samples": 127287,
+    "overlapping_samples": 0,
+    "overlap_fraction": 0.0,
+    "uv_area": 0.4851705234520909,
+    "degenerate_triangles": 0
+  },
+  "ao_context": "Self occlusion plus other meshes in this organ set; other anatomy excluded",
+  "base_color_method": "Original Principled Base Color input, EMIT bake without lighting",
+  "normal_method": "Original PBR closure, tangent +Y, includes linked bump if present",
+  "procedural_bump_preserved": false,
+  "bump_height_note": null,
+  "original_mesh_compatible": false,
+  "requires_mesh": "Gallbladder_BakeUV.fbx",
+  "not_transferred": [
+    "comic / rim / lighting effects",
+    "cross-section clipping",
+    "subsurface scattering and transmission shader behavior"
+  ],
+  "preview": "outputs/AnatomyBake/Previews/Gallbladder.png"
+}

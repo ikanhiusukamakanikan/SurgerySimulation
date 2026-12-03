@@ -1,0 +1,409 @@
+{
+  "source_blend": "Assets/Assets/3D/Blender/HumanModel.blend",
+  "source_blend_sha256": "84e27208a721e7963c301a80b318a7e054706ea92de554f9fa100f38bd0fd689",
+  "blender_version": "5.3.0",
+  "material": "Skin-1",
+  "resolution": [
+    2048,
+    2048
+  ],
+  "samples_ao": 64,
+  "samples_other": 16,
+  "margin_pixels": 16,
+  "roughness_linear": 0.4871794879436493,
+  "metallic_linear": 0.0,
+  "smoothness_linear": 0.5128205120563507,
+  "source_objects": [
+    {
+      "object": "Anterior region of arm.l",
+      "faces": 82,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Anterior region of arm.r",
+      "faces": 82,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Anterior region of elbow.l",
+      "faces": 24,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Anterior region of elbow.r",
+      "faces": 24,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Anterior region of forearm.l",
+      "faces": 22,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Anterior region of forearm.r",
+      "faces": 22,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Anterior region of knee.l",
+      "faces": 12,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Anterior region of knee.r",
+      "faces": 12,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Anterior region of thigh.l",
+      "faces": 160,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Anterior region of thigh.r",
+      "faces": 160,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Anterior region of wrist.l",
+      "faces": 12,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Anterior region of wrist.r",
+      "faces": 12,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Distal transverse arch of foot.l",
+      "faces": 13,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Distal transverse arch of foot.r",
+      "faces": 13,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Dorsal surfaces of digits of hand.l",
+      "faces": 262,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Dorsal surfaces of digits of hand.r",
+      "faces": 262,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Dorsum of hand.l",
+      "faces": 151,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Dorsum of hand.r",
+      "faces": 151,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Femoral triangle.l",
+      "faces": 26,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Femoral triangle.r",
+      "faces": 26,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Gluteal region.l",
+      "faces": 91,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Gluteal region.r",
+      "faces": 91,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Hallucial eminence.l",
+      "faces": 34,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Hallucial eminence.r",
+      "faces": 34,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Heel region.l",
+      "faces": 60,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Heel region.r",
+      "faces": 60,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Hypogastric region.l",
+      "faces": 6,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Hypogastric region.r",
+      "faces": 6,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Inguinal region.l",
+      "faces": 2,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Inguinal region.r",
+      "faces": 2,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Lateral bicipital groove.l",
+      "faces": 12,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Lateral bicipital groove.r",
+      "faces": 12,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Lateral border of forearm.l",
+      "faces": 8,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Lateral border of forearm.r",
+      "faces": 8,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Lumbar region.l",
+      "faces": 30,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Lumbar region.r",
+      "faces": 30,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Medial border of foot.l",
+      "faces": 19,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Medial border of foot.r",
+      "faces": 19,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Medial part of longitudinal arch of foot.l",
+      "faces": 17,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Medial part of longitudinal arch of foot.r",
+      "faces": 17,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Plantar surfaces of digits of foot.l",
+      "faces": 439,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Plantar surfaces of digits of foot.r",
+      "faces": 439,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Popliteal fossa.l",
+      "faces": 2,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Popliteal fossa.r",
+      "faces": 2,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Posterior region of arm.l",
+      "faces": 107,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Posterior region of arm.r",
+      "faces": 107,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Posterior region of elbow.l",
+      "faces": 53,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Posterior region of elbow.r",
+      "faces": 53,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Posterior region of forearm.l",
+      "faces": 165,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Posterior region of forearm.r",
+      "faces": 165,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Posterior region of wrist.l",
+      "faces": 40,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Posterior region of wrist.r",
+      "faces": 40,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Proximal transverse arch of foot.l",
+      "faces": 13,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Proximal transverse arch of foot.r",
+      "faces": 13,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Radial foveola.l",
+      "faces": 8,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Radial foveola.r",
+      "faces": 8,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Lateral part of longitudinal arch of foot.l",
+      "faces": 14,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Lateral part of longitudinal arch of foot.r",
+      "faces": 14,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Palm.l",
+      "faces": 7,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Palm.r",
+      "faces": 7,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Sacral region.l",
+      "faces": 16,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Sacral region.r",
+      "faces": 16,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Sole.l",
+      "faces": 32,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Sole.r",
+      "faces": 32,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Urogenital region.l",
+      "faces": 283,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Urogenital region.r",
+      "faces": 283,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Vertebral region.l",
+      "faces": 9,
+      "source_uv_degenerate": true
+    },
+    {
+      "object": "Vertebral region.r",
+      "faces": 9,
+      "source_uv_degenerate": true
+    }
+  ],
+  "baked_faces": 4462,
+  "source_has_pore_or_normal_detail": false,
+  "base_color_method": "Connected Principled Base Color exposed through a copied node group; EMIT bake without lighting",
+  "excluded_view_dependent_effects": [
+    "comic shader",
+    "cross section clipping",
+    "lit shadow and rim controls"
+  ],
+  "normal_method": "Tangent-space +Y, same surface, no high-poly or source bump detail",
+  "ao_context": "Only evaluated Skin-1 faces; other anatomy/materials excluded",
+  "uv_method": "Smart UV Project on a new combined mesh, original UVs unchanged",
+  "original_model_compatible": false,
+  "compatibility_reason": "Original Skin-1 UVs are all (0,0); this atlas requires the accompanying UVSample mesh",
+  "maps": [
+    {
+      "file": "Skin-1_BaseColor.png",
+      "color_space": "sRGB",
+      "sha256": "05017c250eba5005031ae6b71b4b33f328823e89c3c46be73873b16082ca8d00"
+    },
+    {
+      "file": "Skin-1_Roughness.png",
+      "color_space": "Non-Color",
+      "sha256": "5d0bb8106398dcf9007f231a2b94baa903131c9c227c253e5010e8588bae3a88"
+    },
+    {
+      "file": "Skin-1_Metallic.png",
+      "color_space": "Non-Color",
+      "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+    },
+    {
+      "file": "Skin-1_Smoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "45cfd111cbcc84b03a62e8b0e6e0533921505f2b2fee293820fa838018659d3e"
+    },
+    {
+      "file": "Skin-1_NormalGL.png",
+      "color_space": "Non-Color",
+      "sha256": "f4ae5b26f3cb885c8f0f02c274d9b42adb0682bfef8fc1a3a923745d3dfd5468"
+    },
+    {
+      "file": "Skin-1_AO.png",
+      "color_space": "Non-Color",
+      "sha256": "76d5e7e20d766ebfbae4765d776ff5f150e7e25f9da19f3e1555f0e51afdd16b"
+    },
+    {
+      "file": "Skin-1_MetallicSmoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "496ed3c3cf75bc8be83d52ca238b9c1fe5fc271cd7bfe71a3688aa37194a0571"
+    }
+  ],
+  "elapsed_seconds": 25.75
+}

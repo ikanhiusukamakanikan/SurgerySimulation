@@ -1,0 +1,178 @@
+{
+  "set": "Pancreas",
+  "png_count": 7,
+  "all_png_hashes_verified": true,
+  "uv": {
+    "uv_faces": 1728,
+    "uv_vertices": 5184,
+    "uv_area": 0.33368959189526326,
+    "degenerate_uv_faces": 0,
+    "coverage_test_resolution": 256,
+    "covered_samples": 21903,
+    "overlapping_samples": 0
+  },
+  "base_color_interior_mean_rgb": [
+    231.0,
+    140.0,
+    102.0
+  ],
+  "packed_channels_verified": true,
+  "fbx_binary_verified": true,
+  "preview_render_verified": true,
+  "preview_path": "outputs/AnatomyBake/Previews/Pancreas.png",
+  "unity_import_settings_authored": true,
+  "unity_editor_validation_run": true,
+  "images": [
+    {
+      "file": "Pancreas_BaseColor.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          231
+        ],
+        [
+          0,
+          140
+        ],
+        [
+          0,
+          102
+        ]
+      ],
+      "bytes": 182868,
+      "sha256_verified": true
+    },
+    {
+      "file": "Pancreas_Roughness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          55,
+          128
+        ],
+        [
+          55,
+          128
+        ],
+        [
+          55,
+          128
+        ]
+      ],
+      "bytes": 183392,
+      "sha256_verified": true
+    },
+    {
+      "file": "Pancreas_Metallic.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bytes": 55235,
+      "sha256_verified": true
+    },
+    {
+      "file": "Pancreas_NormalGL.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          50,
+          164
+        ],
+        [
+          14,
+          141
+        ],
+        [
+          183,
+          255
+        ]
+      ],
+      "bytes": 133800,
+      "sha256_verified": true
+    },
+    {
+      "file": "Pancreas_AO.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "bytes": 1419781,
+      "sha256_verified": true
+    },
+    {
+      "file": "Pancreas_Smoothness.png",
+      "mode": "RGB",
+      "extrema": [
+        [
+          127,
+          200
+        ],
+        [
+          127,
+          200
+        ],
+        [
+          127,
+          200
+        ]
+      ],
+      "bytes": 183392,
+      "sha256_verified": true
+    },
+    {
+      "file": "Pancreas_MetallicSmoothness.png",
+      "mode": "RGBA",
+      "extrema": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          127,
+          200
+        ]
+      ],
+      "bytes": 205218,
+      "sha256_verified": true
+    }
+  ],
+  "unity_material_import_passed": true,
+  "material_path": "Assets/Assets/3D/Material/HumanModel/Baked/Pancreas_Baked.mat",
+  "material_guid": "3258d57c6dfc4047b9a964787f2b8a2a",
+  "main_scene_applied": true,
+  "main_scene_mesh_assets": [
+    "Assets/Assets/3D/Mesh/HumanModel/Baked/Pancreas.asset"
+  ]
+}

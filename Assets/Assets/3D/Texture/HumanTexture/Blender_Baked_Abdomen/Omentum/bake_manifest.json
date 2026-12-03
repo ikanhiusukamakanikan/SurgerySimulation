@@ -1,0 +1,151 @@
+{
+  "key": "Omentum",
+  "label": "Omentum",
+  "source_blend": "Assets/Assets/3D/Blender/HumanModel.blend",
+  "source_sha256": "84e27208a721e7963c301a80b318a7e054706ea92de554f9fa100f38bd0fd689",
+  "blender": "5.3.0",
+  "resolution": [
+    2048,
+    2048
+  ],
+  "source_objects": [
+    {
+      "object": "Greater omentum",
+      "type": "MESH",
+      "evaluated_vertices": 2518,
+      "evaluated_faces": 2558,
+      "materials": [
+        "Peritoneum"
+      ],
+      "source_uv": []
+    },
+    {
+      "object": "Lesser omentum",
+      "type": "MESH",
+      "evaluated_vertices": 178,
+      "evaluated_faces": 177,
+      "materials": [
+        "Peritoneum"
+      ],
+      "source_uv": []
+    }
+  ],
+  "source_materials": [
+    {
+      "material": "Peritoneum",
+      "pbr_group_path": [],
+      "inputs": {
+        "Base Color": {
+          "value": [
+            0.8000000715255737,
+            0.3445819616317749,
+            0.0771581381559372,
+            1.0
+          ],
+          "linked": false
+        },
+        "Roughness": {
+          "value": 0.3163284361362457,
+          "linked": false
+        },
+        "Metallic": {
+          "value": 0.0,
+          "linked": false
+        },
+        "Normal": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linked": true
+        },
+        "Subsurface Weight": {
+          "value": 1.0,
+          "linked": false
+        },
+        "Specular IOR Level": {
+          "value": 0.2958974838256836,
+          "linked": false
+        },
+        "Alpha": {
+          "value": 1.0,
+          "linked": false
+        }
+      },
+      "bump": {
+        "strength": 0.28666698932647705,
+        "distance": 0.10000002384185791,
+        "height_linked": true
+      }
+    }
+  ],
+  "maps": [
+    {
+      "file": "Omentum_BaseColor.png",
+      "color_space": "sRGB",
+      "sha256": "dbb528e3e61bd664f9d881761eace36ae2bec2301756eb280bc608c5c0eebc2b"
+    },
+    {
+      "file": "Omentum_Roughness.png",
+      "color_space": "Non-Color",
+      "sha256": "e05fe21aa7f726efa6b154b13b97f56a4ec6360a2568a7022baa7e9655893381"
+    },
+    {
+      "file": "Omentum_Metallic.png",
+      "color_space": "Non-Color",
+      "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+    },
+    {
+      "file": "Omentum_NormalGL.png",
+      "color_space": "Non-Color",
+      "sha256": "5fed50aa0c5d75ab075e6f0b7c30e070ff066282b3c0493e016f394ca99cb60b"
+    },
+    {
+      "file": "Omentum_AO.png",
+      "color_space": "Non-Color",
+      "sha256": "bbab9d47a1c1c1934a1e9b0d4b87cfcdc9ef195e7093067b85d565eb7e8f422e"
+    },
+    {
+      "file": "Omentum_BumpHeight.png",
+      "color_space": "Non-Color",
+      "sha256": "327437a58933d56aa8d0cd661b517f90990abe337e3b1bdf17be475b9639088c"
+    },
+    {
+      "file": "Omentum_Smoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "e3f09f26cb50a2046fd1b7a81402358f1fcccaaec9ea00fb776318fb810a7e18"
+    },
+    {
+      "file": "Omentum_MetallicSmoothness.png",
+      "color_space": "Non-Color",
+      "sha256": "10a1749df1fed2b529d20c35f81c50ccc7e612b712252a84a3e82d699b0ea6fa"
+    }
+  ],
+  "ao_samples": 128,
+  "other_samples": 16,
+  "padding_pixels": 16,
+  "uv_method": "Multi-object Smart UV Project on evaluated mesh copies",
+  "uv_angle_degrees": 45,
+  "pre_bake_uv_validation": {
+    "resolution": 512,
+    "covered_samples": 131181,
+    "overlapping_samples": 0,
+    "overlap_fraction": 0.0,
+    "uv_area": 0.5005778809457133,
+    "degenerate_triangles": 0
+  },
+  "ao_context": "Self occlusion plus other meshes in this organ set; other anatomy excluded",
+  "base_color_method": "Original Principled Base Color input, EMIT bake without lighting",
+  "normal_method": "Original PBR closure, tangent +Y, includes linked bump if present",
+  "procedural_bump_preserved": true,
+  "bump_height_note": "Bump driver values, not physical displacement or thickness",
+  "original_mesh_compatible": false,
+  "requires_mesh": "Omentum_BakeUV.fbx",
+  "not_transferred": [
+    "comic / rim / lighting effects",
+    "cross-section clipping",
+    "subsurface scattering and transmission shader behavior"
+  ],
+  "preview": "outputs/AnatomyBake/Previews/Omentum.png"
+}
