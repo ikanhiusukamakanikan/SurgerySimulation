@@ -17,20 +17,25 @@ namespace Surgery
             check(monitor && monitor.isActiveAndEnabled, "patient monitor is visible during Assessment");
             var patient = scenario.Recorder.Report.patient;
             monitor.Refresh();
-            check(monitor.heartRate.text == patient.heartRate.ToString(), "monitor HR matches the current patient briefing");
-            check(monitor.saturation.text == patient.spo2.ToString(), "monitor SpO2 matches the current patient briefing");
-            check(monitor.bloodPressure.text == patient.systolic + "/" + patient.diastolic, "monitor NIBP matches the current patient briefing");
+            check(Mathf.Abs(int.Parse(monitor.heartRate.text) - patient.heartRate) <= 2, "monitor HR stays near the current patient baseline");
+            check(Mathf.Abs(int.Parse(monitor.saturation.text) - patient.spo2) <= 1, "monitor SpO2 stays near the current patient baseline");
+            var pressure = monitor.bloodPressure.text.Split('/');
+            int systolic = int.Parse(pressure[0]), diastolic = int.Parse(pressure[1]);
+            check(Mathf.Abs(systolic - patient.systolic) <= 3 && Mathf.Abs(diastolic - patient.diastolic) <= 2
+                && monitor.meanPressure.text == "MAP  " + Mathf.RoundToInt((systolic + 2 * diastolic) / 3f) + "  mmHg", "monitor NIBP stays near baseline and MAP matches the displayed pressure");
             float before = monitor.ElapsedSeconds;
             float deadline = Time.realtimeSinceStartup + 5;
             while (monitor.ElapsedSeconds <= before && Time.realtimeSinceStartup < deadline) yield return null;
             check(monitor.ElapsedSeconds > before, "active procedure advances the monitor traces; paused=" + scenario.Paused + ", phase=" + scenario.Phase);
-            check(monitor.ecg.rate == patient.heartRate && monitor.pleth.rate == patient.heartRate && monitor.respiratoryWave.rate == patient.respiratoryRate, "waveform rates match numeric readings");
+            check(monitor.ecg.rate == patient.heartRate && monitor.pleth.rate == patient.heartRate && monitor.respiratoryWave.rate == patient.respiratoryRate, "illustrative waveform rates retain the patient baseline");
             scenario.HandleAction(6);
             yield return null;
             float paused = monitor.ElapsedSeconds;
+            monitor.Refresh();
+            string pausedValues = Readings(monitor);
             yield return new WaitForSecondsRealtime(.2f);
             monitor.Refresh();
-            check(Mathf.Approximately(paused, monitor.ElapsedSeconds), "paused operation freezes monitor traces");
+            check(Mathf.Approximately(paused, monitor.ElapsedSeconds) && Readings(monitor) == pausedValues, "paused operation freezes monitor traces and numeric fluctuations");
             check(monitor.state.text == "PAUSED", "monitor communicates pause");
             scenario.HandleAction(6);
             yield return null;
@@ -50,8 +55,10 @@ namespace Surgery
             }
             scenario.language = language;
             ui.Refresh(); monitor.Refresh();
-            File.WriteAllText(output + "play-checks.txt", "PASS: current patient HR/SpO2/NIBP, rate-matched moving ECG/pleth/respiration, pause freeze/state, both languages and all visible text bounds. Assessment path exercised.\n");
+            File.WriteAllText(output + "play-checks.txt", "PASS: bounded HR/SpO2/NIBP display fluctuations around current patient values, consistent displayed MAP, baseline-rate ECG/pleth/respiration, numeric/trace pause freeze, both languages and all visible text bounds. Assessment path exercised.\n");
         }
+
+        static string Readings(DclPatientMonitor monitor) => monitor.heartRate.text + "|" + monitor.saturation.text + "|" + monitor.respiration.text + "|" + monitor.bloodPressure.text + "|" + monitor.meanPressure.text + "|" + monitor.temperature.text + "|" + monitor.endTidalCo2.text;
 
         static void Capture(string path, DclPatientMonitor monitor)
         {
