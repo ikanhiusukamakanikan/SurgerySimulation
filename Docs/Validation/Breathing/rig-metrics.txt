@@ -1,0 +1,4 @@
+Controls: 6; lung lobes: 5; moved anatomy roots: 52
+Skin source renderers: 42; output: 1 SkinnedMeshRenderer / 16 material slots / 20118 vertices.
+Peak skin displacement: 6.357 mm; operative displacement: 0.000000 mm over 7223 vertices.
+Peak drape displacement: 6.357 mm.

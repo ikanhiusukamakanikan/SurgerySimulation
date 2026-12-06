@@ -1,0 +1,1 @@
+﻿PASS: Unity 6000.4.6f1 Android player scripts compiled. Assembly-CSharp.dll includes DclPatientBreathing and excludes editor-only DclBreathingPlayChecks. No APK or physical headset test.

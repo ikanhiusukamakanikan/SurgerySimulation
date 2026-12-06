@@ -26,7 +26,7 @@ namespace Surgery
             Refresh();
         }
 
-        void Update()
+        void LateUpdate()
         {
             var scenario = owner ? owner.Scenario : null;
             if (!scenario || !scenario.Ready) return;
@@ -49,7 +49,8 @@ namespace Surgery
             if (patient == null) return;
             ecg.SetTime(ElapsedSeconds, patient.heartRate);
             pleth.SetTime(ElapsedSeconds, patient.heartRate);
-            respiratoryWave.SetTime(ElapsedSeconds, patient.respiratoryRate);
+            if(scenario.Breathing!=null)respiratoryWave.SetRespiration(scenario.Breathing.Cycle.Cycles,patient.respiratoryRate,scenario.Breathing.InspirationFraction);
+            else respiratoryWave.SetTime(ElapsedSeconds, patient.respiratoryRate);
         }
 
         public void Refresh()

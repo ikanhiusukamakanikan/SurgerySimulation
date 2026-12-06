@@ -1,0 +1,19 @@
+{
+  "unity": "6000.4.6f1",
+  "validationDate": "2026-12-07",
+  "timezone": "Asia/Jakarta",
+  "sha256": {
+    "Assets/Script/Surgery/DclBreathingSettings.cs": "3f86f1a9abb9b5b8b78df6a66950d2200f4cbed74b5cf31153c49dd7bf276ba7",
+    "Assets/Script/Surgery/DclPatientBreathing.cs": "3a4ac930e1952468a7dd16614ccde1ddf665da9bc12bd7342f86afdbcc5d8e60",
+    "Assets/Script/Surgery/DclScenarioController.cs": "5aed7ceee227b12939bcc3694a2817b6045ec3fbefcfd483711b9ec1a61475a8",
+    "Assets/Script/Surgery/DclScenarioProfile.cs": "814c4f71c4e6119bf86994c31a3eadde93f942783173cf16ffc8b9e641f36f5a",
+    "Assets/Script/Surgery/DclPatientMonitor.cs": "d6cb35ba32940e37418deddae94f607e8417da000c67a7a5affdd6bd31641232",
+    "Assets/Script/Surgery/DclMonitorWaveform.cs": "2c0ec23adb802758f7dcfb3bd7f6fb92ec9358e6cf5a38a4fbe878fa29a4d898",
+    "Assets/Script/Surgery/Editor/DclContactRetractionChecks.cs": "bef09988f654cdc88b31a1b0d861828db07d54642546ec814f34e6722b3a8ddd",
+    "Assets/Script/Surgery/Tests/DclContactRetractionPlayChecks.cs": "c3aedba293ff11494945f3eb24e0a5edbbfe74e2f01962441b19290de25a3bc1",
+    "Assets/Script/Surgery/Tests/DclBreathingPlayChecks.cs": "4b91d678d73005ceb10bedf92fb74087dd2b04657efbf5dffb5e8624afcd76fd",
+    "Assets/Resources/Dcl/Default Scenario.asset": "e3ffb6e406763ec4d9c41480f87c61d4d08b47147cbdb52ed1e6fb597e9fb90b",
+    "Assets/Scenes/MainScene.unity": "fd2a6e362c22d7eba318e47f01a5fb9992bc557d7aea0bda7de3b1a6b6aecb10"
+  },
+  "androidAssemblySha256": "46fced6cd754aec5e046d03ac762422ee5e03bd831929a5efa8ed0ce3ea5c3b4"
+}

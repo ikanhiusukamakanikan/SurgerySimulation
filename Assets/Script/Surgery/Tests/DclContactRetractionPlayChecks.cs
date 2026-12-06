@@ -13,6 +13,7 @@ namespace Surgery
     {
         public DclScenarioController scenario;
         public bool regression;
+        public bool breathingOnly;
         const string Output = "Docs/Validation/ContactRetraction/";
         int assertions;
         void Awake()
@@ -32,21 +33,22 @@ namespace Surgery
         void Check(bool value, string message) { assertions++; if (!value) throw new Exception("Contact retraction check failed: " + message); }
         IEnumerator Start()
         {
-            Directory.CreateDirectory(Output);
+            string output=breathingOnly?"Docs/Validation/Breathing/":Output;
+            Directory.CreateDirectory(output);
             if (regression) yield break;
-            var routine = Run();
+            var routine = breathingOnly?DclBreathingPlayChecks.Run(scenario,Check):Run();
             while (true)
             {
                 object current;
                 try { if (!routine.MoveNext()) break; current = routine.Current; }
                 catch (Exception e)
                 {
-                    File.WriteAllText(Output + "play-checks.txt", "FAIL: " + e);
+                    File.WriteAllText(output + "play-checks.txt", "FAIL: " + e);
                     Debug.LogException(e); UnityEditor.EditorApplication.isPlaying = false; yield break;
                 }
                 yield return current;
             }
-            File.WriteAllText(Output + "play-checks.txt", "PASS: " + assertions + " assertions; real patient skin and organ collision queries, all ten fingers, two-hand pull, palm push, bounded connected deformation, source isolation, pause, release, assistant takeover, stop and reset.\n");
+            File.WriteAllText(output + "play-checks.txt", "PASS: " + assertions + (breathingOnly?" assertions; respiratory timing, shared monitor phase, five lung lobes, diaphragm, batched GPU chest skin, pinned operative field, pause, stop, reset, restoration and source isolation.\n":" assertions; real patient skin and organ collision queries, all ten fingers, two-hand pull, palm push, bounded connected deformation, source isolation, pause, release, assistant takeover, stop and reset.\n"));
             UnityEditor.EditorApplication.isPlaying = false;
         }
         static void Phase(DclScenarioController scenario, DclPhase phase) => typeof(DclScenarioController).GetProperty("Phase").SetValue(scenario, phase);
