@@ -5,8 +5,6 @@ namespace Surgery
     [CreateAssetMenu(menuName="Surgery/DCL Scenario Profile")]
     public sealed class DclScenarioProfile : ScriptableObject
     {
-        [Header("Contact based finger retraction (prototype, metres)")]
-        public DclRetractionSettings contactRetraction = new DclRetractionSettings();
         public string rubricVersion="prototype-1";
         public string assessmentRubricVersion="prototype-3-free-assessment";
         [Header("Safety incidents and assessment score deductions")]
