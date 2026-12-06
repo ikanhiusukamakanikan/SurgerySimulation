@@ -10,6 +10,8 @@ namespace Surgery
     {
         public Transform Frame {get;private set;}
         public CuttableTissue Skin {get;private set;}
+        public CuttableTissue RetractedSkin {get;private set;}
+        public MeshCollider RetractionRim => rimCollider;
         public Vector3[] Reference {get;private set;}
         public float HalfLength {get;private set;}
         public float HalfWidth {get;private set;}
@@ -132,7 +134,7 @@ namespace Surgery
             }
             UpdateMask();
             BuildPatch(cutting);
-            BuildOpening();
+            BuildOpening(cutting);
             BuildHands();
             patientColliders=new DclPatientColliders(patient,this,originalMaterials.Keys);
         }
@@ -194,7 +196,7 @@ namespace Surgery
             fascia=new GameObject("Deeper wall (assisted access)");fascia.transform.SetParent(Frame,false);fascia.AddComponent<MeshFilter>().sharedMesh=deep;fascia.AddComponent<MeshRenderer>().sharedMaterial=art.fascia;
             fascia.AddComponent<MeshCollider>().sharedMesh=deep;
         }
-        void BuildOpening()
+        void BuildOpening(SurgeryCuttingSystem cutting)
         {
             var points=new List<Vector3>();var uv=new List<Vector2>();var tris=new List<int>();
             for(int side=-1;side<=1;side+=2)
@@ -207,9 +209,12 @@ namespace Surgery
             flapSource=points.ToArray();flapVertices=(Vector3[])flapSource.Clone();flapMesh=art.Own(new Mesh{name="DCL retracted skin flaps"});flapMesh.vertices=flapVertices;flapMesh.SetUVs(0,uv);flapMesh.SetTriangles(tris,0);flapMesh.RecalculateNormals();
             flaps=new GameObject("Retracted abdominal wall");flaps.transform.SetParent(Frame,false);flaps.AddComponent<MeshFilter>().sharedMesh=flapMesh;flaps.AddComponent<MeshRenderer>().sharedMaterial=art.skin;flaps.SetActive(false);
             flapCollider=flaps.AddComponent<MeshCollider>();flapCollider.sharedMesh=flapMesh;flapCollider.contactOffset=0.0005f;
+            RetractedSkin=cutting.RegisterTissue(flaps);RetractedSkin.profileOverride=cutting.skin;RetractedSkin.retainComponents=true;
             rimVertices=new Vector3[(Along+1)*4];var rimIndices=new int[Along*12];int index=0;
             for(int side=0;side<2;side++)for(int z=0;z<Along;z++)
             {int a=(side*(Along+1)+z)*2,b=a+2;if(side==0){rimIndices[index++]=a;rimIndices[index++]=a+1;rimIndices[index++]=b;rimIndices[index++]=b;rimIndices[index++]=a+1;rimIndices[index++]=b+1;}else{rimIndices[index++]=a;rimIndices[index++]=b;rimIndices[index++]=a+1;rimIndices[index++]=b;rimIndices[index++]=b+1;rimIndices[index++]=a+1;}}
+            // Face the wound lumen so a finger inside the opening can collide with the inner wall.
+            for(int i=0;i<rimIndices.Length;i+=3){int swap=rimIndices[i+1];rimIndices[i+1]=rimIndices[i+2];rimIndices[i+2]=swap;}
             rimMesh=art.Own(new Mesh{name="DCL wound cross section"});rimMesh.MarkDynamic();rimMesh.vertices=rimVertices;rimMesh.triangles=rimIndices;
             rim=new GameObject("Incised wall edges");rim.transform.SetParent(Frame,false);rim.AddComponent<MeshFilter>().sharedMesh=rimMesh;rim.AddComponent<MeshRenderer>().sharedMaterial=art.wall;rim.SetActive(false);
             rimCollider=rim.AddComponent<MeshCollider>();rimCollider.sharedMesh=null;rimCollider.contactOffset=0.0005f;
@@ -224,6 +229,8 @@ namespace Surgery
         }
         public void SetOpening(float amount)
         {
+            // A new authored assistant pose invalidates all contact patches on the old flap pose.
+            if(RetractedSkin)RetractedSkin.ResetForAttempt();
             Opening=Mathf.Clamp01(amount);bool open=Opening>0;patchRenderer.enabled=!open;assistants.SetActive(open);fascia.SetActive(Opening<0.28f);
             int half=flapSource.Length/2;
             for(int i=0;i<flapSource.Length;i++)
@@ -244,6 +251,26 @@ namespace Surgery
             flaps.SetActive(open);rim.SetActive(open);
             for(int side=0;side<2;side++){float sign=side==0?-1:1;float x=GuideX(0)+sign*(0.005f+OpenHalfWidth*Opening);hands[side].localPosition=new Vector3(x,Height(x,0)-.014f,0);}
             var body=Skin.GetComponent<MeshCollider>();if(body)body.enabled=!open;
+        }
+        float nextRetractionRim;
+        public void RefreshRetractionRim()
+        {
+            if(!RetractedSkin||!RetractedSkin.HasDeformation||RetractedSkin.geometry==null||Opening<.99f)return;
+            var vertices=RetractedSkin.geometry.vertices;
+            if(vertices.Count!=flapSource.Length)return;
+            for(int side=0;side<2;side++)for(int z=0;z<=Along;z++)
+            {
+                int source=side*(flapSource.Length/2)+z*(Across/2+1),target=(side*(Along+1)+z)*2;
+                rimVertices[target]=vertices[source].position;rimVertices[target+1]=rimVertices[target]-Vector3.up*.018f;
+            }
+            rimMesh.vertices=rimVertices;rimMesh.RecalculateNormals();rimMesh.RecalculateBounds();
+            if(Time.unscaledTime>=nextRetractionRim){rimCollider.sharedMesh=null;rimCollider.sharedMesh=rimMesh;nextRetractionRim=Time.unscaledTime+.1f;}
+        }
+        public float RetractionSkinWeight(Vector3 local)
+        {
+            float edge=Mathf.Clamp01((HalfWidth-Mathf.Abs(local.x))/.035f);
+            float axial=Mathf.Clamp01((HalfLength-Mathf.Abs(local.z))/.035f);
+            return edge*axial;
         }
         public void UpdateMask()
         {Shader.SetGlobalMatrix("_DclWorldToLocal",Frame.worldToLocalMatrix);Shader.SetGlobalVector("_DclWindow",new Vector4(HalfWidth,HalfLength+0.015f,-Depth+0.005f,0.4f));}

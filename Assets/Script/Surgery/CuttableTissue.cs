@@ -62,7 +62,36 @@ namespace Surgery
         readonly HashSet<int> vertexSet = new HashSet<int>();
         readonly Dictionary<int, Spring> moving = new Dictionary<int, Spring>();
         readonly List<int> springKeys = new List<int>();
-        struct Spring { public Vector3 velocity, target; public float until; public TissueProfile profile; }
+        struct Spring
+        {
+            public Vector3 velocity, target, contactSum;
+            public float until, maximum, contactWeight;
+            public int contactFrame;
+            public TissueProfile profile;
+        }
+        internal bool FreezeContactDeformation;
+        float contactMaximum;
+        internal TissueGeometry ContactGeometry => !Busy && Prepare() ? geometry : null;
+        internal bool ApplyRetraction(DclRetractionPatch patch, Vector3 worldOffset, float maximum, TissueProfile elasticity)
+        {
+            if (FreezeContactDeformation || Busy || patch == null || patch.geometry != geometry || !EnsureRuntimeMesh()) return false;
+            if (maximum > contactMaximum) { contactMaximum = maximum; RebuildIndex(); }
+            lastCollisionUse = Time.time;
+            Vector3 offset = transform.InverseTransformVector(Vector3.ClampMagnitude(worldOffset, maximum));
+            for (int i = 0; i < patch.indices.Length; i++)
+            {
+                int id = patch.indices[i]; float weight = patch.weights[i];
+                if (weight <= 0) continue;
+                moving.TryGetValue(id, out var spring);
+                if (spring.contactFrame != Time.frameCount) { spring.contactSum = Vector3.zero; spring.contactWeight = 0; }
+                spring.contactFrame = Time.frameCount;
+                spring.contactSum += offset * weight; spring.contactWeight += weight;
+                spring.target = spring.contactSum / Mathf.Max(1, spring.contactWeight);
+                spring.until = Time.time + .08f; spring.maximum = maximum; spring.profile = elasticity;
+                moving[id] = spring;
+            }
+            return true;
+        }
         float travel, lastContact, nextNormals, nextCollider;
         Vector3 lastContactPoint;
         MeshCollider bodyCollider;
@@ -116,7 +145,7 @@ namespace Surgery
         float LocalPadding()
         {
             float minScale = Mathf.Max(0.00001f, Mathf.Min(Mathf.Abs(transform.lossyScale.x), Mathf.Min(Mathf.Abs(transform.lossyScale.y), Mathf.Abs(transform.lossyScale.z))));
-            return system.maximumDeformation/minScale;
+            return Mathf.Max(system.maximumDeformation,contactMaximum*2)/minScale;
         }
         void RebuildIndex(){spatial=new TissueSpatialIndex(geometry,LocalPadding());}
         void ReleaseJob(){if(jobReserved){if(system)system.EndJob();jobReserved=false;}}
@@ -298,7 +327,7 @@ namespace Surgery
             profiles[interiorIndex]=profile;
             foreach(var fragment in work.fragments){system.SpawnFragment(this,fragment,mats,profile,motion);detachedCount++;}
             geometry=retained;spatial=work.spatial;moving.Clear();
-            for(int i=0;i<geometry.vertices.Count;i++)if((geometry.vertices[i].position-geometry.vertices[i].rest).sqrMagnitude>1e-16f)moving[i]=new Spring{profile=profile,until=Time.time,target=Vector3.zero};
+            for(int i=0;i<geometry.vertices.Count;i++)if((geometry.vertices[i].position-geometry.vertices[i].rest).sqrMagnitude>1e-16f)moving[i]=new Spring{profile=profile,until=Time.time,target=Vector3.zero,maximum=contactMaximum};
             geometry.Upload(runtimeMesh);edited=true;travel=0;UpdateCollider(true);
             LastCommittedBlade=work.blade;CutCommitted?.Invoke(this,work.cutSurfaces);
             if(!suppressAutomaticBleeding&&system.bloodEffects&&system.bloodEffects.isActiveAndEnabled)
@@ -315,7 +344,7 @@ namespace Surgery
         }
         internal void TickDeformation(float dt)
         {
-            if(Busy||geometry==null||moving.Count==0||!runtimeMesh)return;
+            if(FreezeContactDeformation||Busy||geometry==null||moving.Count==0||!runtimeMesh)return;
             dt=Mathf.Min(dt,0.033f);springKeys.Clear();springKeys.AddRange(moving.Keys);
             foreach(int id in springKeys)
             {
@@ -323,7 +352,7 @@ namespace Surgery
                 // Semi-implicit spring integration, with bounded displacement for tracking noise.
                 int steps=3;float h=dt/steps;
                 for(int i=0;i<steps;i++){s.velocity+=((target-offset)*s.profile.springStiffness-s.velocity*s.profile.damping)*h;offset+=s.velocity*h;}
-                var worldOffset=Vector3.ClampMagnitude(transform.TransformVector(offset),system.maximumDeformation);offset=transform.InverseTransformVector(worldOffset);
+                var worldOffset=Vector3.ClampMagnitude(transform.TransformVector(offset),s.maximum>0?s.maximum:system.maximumDeformation);offset=transform.InverseTransformVector(worldOffset);
                 if(Time.time>s.until&&offset.sqrMagnitude<1e-12f&&s.velocity.sqrMagnitude<1e-10f){v.position=v.rest;moving.Remove(id);}else{v.position=v.rest+offset;moving[id]=s;}
                 geometry.vertices[id]=v;
             }
@@ -335,7 +364,7 @@ namespace Surgery
         }
         internal void UpdateCollider(bool force=false)
         {
-            if((!system.fragmentBodyCollisions&&!system.scalpelBodyCollisions)||(!force&&bodyCollider&&(!colliderDirty||Time.time<nextCollider)))return;
+            if((!system.fragmentBodyCollisions&&!system.scalpelBodyCollisions&&contactMaximum<=0)||(!force&&bodyCollider&&(!colliderDirty||Time.time<nextCollider)))return;
             if(!bodyCollider)bodyCollider=GetComponent<MeshCollider>();
             if(!bodyCollider){bodyCollider=gameObject.AddComponent<MeshCollider>();ownsCollider=true;}
             bodyCollider.isTrigger=false;bodyCollider.contactOffset=0.0001f;bodyCollider.enabled=true;
@@ -352,7 +381,7 @@ namespace Surgery
         }
         public void ResetForAttempt()
         {
-            generation++;ClearQueuedStrokes();moving.Clear();geometry=null;spatial=null;warmingGeometry=null;warmingTriangles=null;
+            generation++;ClearQueuedStrokes();moving.Clear();geometry=null;spatial=null;warmingGeometry=null;warmingTriangles=null;contactMaximum=0;
             positionBuffer=null;edited=false;initialized=false;failed=false;detachedCount=0;LastCutResult=CutResult.NoIntersection;
             if(runtimeMesh){if(system)system.ReserveVertices(-runtimeMesh.vertexCount);if(filter)filter.sharedMesh=original;Destroy(runtimeMesh);runtimeMesh=null;}
             if(meshRenderer&&originalMaterials!=null)meshRenderer.sharedMaterials=originalMaterials;
