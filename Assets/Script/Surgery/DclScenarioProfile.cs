@@ -5,8 +5,6 @@ namespace Surgery
     [CreateAssetMenu(menuName="Surgery/DCL Scenario Profile")]
     public sealed class DclScenarioProfile : ScriptableObject
     {
-        [Header("Patient breathing (illustrative, world metres)")]
-        public DclBreathingSettings breathing = new DclBreathingSettings();
         [Header("Contact based finger retraction (prototype, metres)")]
         public DclRetractionSettings contactRetraction = new DclRetractionSettings();
         public string rubricVersion="prototype-1";

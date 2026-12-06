@@ -16,10 +16,6 @@ namespace Surgery
         public Color gridColor = new Color(1, 1, 1, .045f);
         public float ElapsedSeconds { get; private set; }
         float nextRedraw;
-        bool sharedRespiration;
-        double respiratoryCycles;
-        float inspirationFraction=.4f;
-        public double RespiratoryCycles=>respiratoryCycles;
 
         protected override void OnEnable()
         {
@@ -29,20 +25,11 @@ namespace Surgery
 
         public void SetTime(float seconds, float beatsPerMinute)
         {
-            sharedRespiration=false;
             rate = Mathf.Max(1, beatsPerMinute);
             ElapsedSeconds = seconds;
             if (Time.unscaledTime < nextRedraw) return;
             nextRedraw = Time.unscaledTime + 1f / 30;
             SetVerticesDirty();
-        }
-        public void SetRespiration(double cycles,float breathsPerMinute,float inspiration)
-        {
-            sharedRespiration=true;respiratoryCycles=cycles;inspirationFraction=Mathf.Clamp(inspiration,.2f,.7f);
-            rate=Mathf.Max(0,breathsPerMinute);
-            ElapsedSeconds=rate>0?(float)(cycles*60/rate):0;
-            if(Time.unscaledTime<nextRedraw)return;
-            nextRedraw=Time.unscaledTime+1f/30;SetVerticesDirty();
         }
 
         protected override void OnPopulateMesh(VertexHelper mesh)
@@ -70,7 +57,6 @@ namespace Surgery
         {
             float time = seconds - windowSeconds + x * windowSeconds;
             float phase = Mathf.Repeat(time * rate / 60, 1);
-            if(signal==Signal.Respiration&&sharedRespiration)phase=Mathf.Repeat((float)(respiratoryCycles-System.Math.Floor(respiratoryCycles))-(1-x)*windowSeconds*rate/60,1);
             float value;
             switch (signal)
             {
@@ -84,7 +70,7 @@ namespace Surgery
                         + .12f * Bell(phase, .70f, .13f) - .25f;
                     break;
                 default:
-                    value = rate>0?.84f*(DclBreathCycle.Evaluate(phase,inspirationFraction)-.5f):0;
+                    value = .42f * Mathf.Sin(phase * Mathf.PI * 2);
                     break;
             }
             float baseline = rect.center.y - (signal == Signal.Ecg ? rect.height * .15f : 0);

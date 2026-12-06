@@ -42,7 +42,6 @@ namespace Surgery.Editor
                 {
                     case "contacts": Run(false); break;
                     case "regression": Run(true); break;
-                    case "breathing": Run(false,true); break;
                     case "stop": EditorApplication.isPlaying = false; break;
                     case "android": DclAndroidChecks.Run(); break;
                     case "compileAndroid":
@@ -54,19 +53,6 @@ namespace Surgery.Editor
                     case "status":
                         string status="";for(int i=0;i<SceneManager.sceneCount;i++){var scene=SceneManager.GetSceneAt(i);status+=scene.path+" dirty="+scene.isDirty+"\n";}
                         File.WriteAllText("Library/dcl-contact-retraction-state.txt",status+"playing="+EditorApplication.isPlaying+" restore="+SessionState.GetBool(Restore,false));break;
-                    case "breathAudit":
-                        var controller=UnityEngine.Object.FindAnyObjectByType<DclScenarioController>();
-                        var patient=controller.cuttingSystem.humanModel;
-                        var report=new System.Text.StringBuilder();
-                        foreach(var filter in patient.GetComponentsInChildren<MeshFilter>(true))
-                        {
-                            var renderer=filter.GetComponent<MeshRenderer>();if(!renderer||!filter.sharedMesh)continue;
-                            bool skin=false;foreach(var mat in renderer.sharedMaterials)skin|=DclArt.IsSkin(mat);
-                            string n=filter.name.ToLowerInvariant();
-                            if(!skin&&!n.Contains("lobe of")&&n!="diaphragm"&&n!="body of sternum"&&n!="manubrium of sternum"&&!n.Contains("xiphoid")&&!n.Contains("suprasternal"))continue;
-                            report.AppendLine(filter.name+" parent="+filter.transform.parent.name+" active="+filter.gameObject.activeInHierarchy+" renderer="+renderer.enabled+" vertices="+filter.sharedMesh.vertexCount+" readable="+filter.sharedMesh.isReadable+" bounds="+renderer.bounds+" static="+GameObjectUtility.GetStaticEditorFlags(filter.gameObject));
-                        }
-                        File.WriteAllText("Library/dcl-breathing-audit.txt",report.ToString());break;
                     default: throw new InvalidOperationException("Unknown contact retraction check command.");
                 }
                 File.WriteAllText("Library/dcl-contact-retraction-response.txt", "PASS: " + request.command);
@@ -77,9 +63,7 @@ namespace Surgery.Editor
         public static void RunContacts() => Run(false);
         [MenuItem("Tools/Surgery/Check Retraction Four Phase Regression")]
         public static void RunRegression() => Run(true);
-        [MenuItem("Tools/Surgery/Check Patient Breathing")]
-        public static void RunBreathing()=>Run(false,true);
-        static void Run(bool regression,bool breathing=false)
+        static void Run(bool regression)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Finish the active Play Mode session before running checks.");
             var source = SceneManager.GetSceneByPath("Assets/Scenes/MainScene.unity");
@@ -94,7 +78,7 @@ namespace Surgery.Editor
             foreach (var root in copy.GetRootGameObjects())
             {
                 if (root.TryGetComponent<DclScenarioController>(out var controller)) scenario = controller;
-                else if (root.name != "HumanModel" && root.name != "Cloth" && root.name != "Scalpel" && root.name != "SurgicalTools" && root.name != "Suction"
+                else if (root.name != "HumanModel" && root.name != "Scalpel" && root.name != "SurgicalTools" && root.name != "Suction"
                     && root.name != "BandageSpawnpoint" && root.name != "Clamp" && root.name != "ClampApplier"
                     && root.name.Replace(" ", "") != "SuctionMachine" && root.name != "surgerytable" && !root.GetComponent<DclProcedureUi>()) root.SetActive(false);
             }
@@ -107,7 +91,7 @@ namespace Surgery.Editor
             var lens = camera.GetComponent<Camera>(); lens.nearClipPlane = .01f; lens.farClipPlane = 25; lens.fieldOfView = 54;
             lens.clearFlags = CameraClearFlags.SolidColor; lens.backgroundColor = new Color(.025f, .04f, .05f);
             var light = new GameObject("Contact Check Light").AddComponent<Light>(); light.type = LightType.Directional; light.intensity = 1.4f; light.transform.rotation = Quaternion.Euler(50, -30, 0);
-            var checks = new GameObject("Contact Retraction Checks").AddComponent<DclContactRetractionPlayChecks>(); checks.scenario = scenario; checks.regression = regression;checks.breathingOnly=breathing;
+            var checks = new GameObject("Contact Retraction Checks").AddComponent<DclContactRetractionPlayChecks>(); checks.scenario = scenario; checks.regression = regression;
             if (regression) { var flow = checks.gameObject.AddComponent<DclProcedurePlayChecks>(); flow.scenario = scenario; flow.fullSequence = true; flow.penaltyChecks = true; }
             EditorApplication.isPlaying = true;
         }

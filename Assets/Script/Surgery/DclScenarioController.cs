@@ -28,7 +28,6 @@ namespace Surgery
         public DclInjurySystem Injuries {get;private set;}
         public DclAssessmentProcedure Assessment {get;private set;}
         public DclContactRetraction Retraction {get;private set;}
-        public DclPatientBreathing Breathing {get;private set;}
         public bool FreeAssessment=>mode==DclMode.Assessment&&Assessment!=null&&Assessment.Opened&&Phase!=DclPhase.Briefing&&Phase!=DclPhase.Debrief;
         public bool Stopped {get;private set;}
         public string StopReason {get;private set;}
@@ -87,7 +86,7 @@ namespace Surgery
         {
             yield return null;
             try{Initialize();}
-            catch(Exception e){Breathing?.Dispose();Retraction?.Dispose();Ready=false;SetupError=e.Message;Debug.LogError("DCL setup failed: "+e,this);Tools?.Dispose();GetComponent<DclSceneEquipment>()?.Dispose();Access?.Restore(true);if(root)Destroy(root);if(cuttingSystem&&ownsSettings){cuttingSystem.allowCutting=previousAllow;cuttingSystem.exclusiveTarget=previousExclusive;cuttingSystem.targetFilter=previousTargetFilter;cuttingSystem.maximumGrowthFactor=oldGrowth;}RestoreDisplayRate();enabled=false;}
+            catch(Exception e){Ready=false;SetupError=e.Message;Debug.LogError("DCL setup failed: "+e,this);Tools?.Dispose();GetComponent<DclSceneEquipment>()?.Dispose();Access?.Restore(true);if(root)Destroy(root);if(cuttingSystem&&ownsSettings){cuttingSystem.allowCutting=previousAllow;cuttingSystem.exclusiveTarget=previousExclusive;cuttingSystem.targetFilter=previousTargetFilter;cuttingSystem.maximumGrowthFactor=oldGrowth;}RestoreDisplayRate();enabled=false;}
         }
         public void Initialize()
         {
@@ -121,7 +120,6 @@ namespace Surgery
             Penalties=new DclPenaltyMonitor(this,penaltySettings);Injuries=new DclInjurySystem(this,art,penaltySettings);
             if(Trauma!=null)Assessment=new DclAssessmentProcedure(this);
             Retraction=new DclContactRetraction(this);
-            Breathing=new DclPatientBreathing(this);
             cuttingSystem.targetFilter=AllowedTissue;
             visualGuidance=new DclGuidance(this,art);
             foreach(var view in FindObjectsByType<DclProcedureUi>(FindObjectsInactive.Include))if(view.gameObject.scene==gameObject.scene){ui=view;break;}
@@ -155,7 +153,7 @@ namespace Surgery
             if(!Ready)return;
             if(AnyToolHeld){restartPending=true;hintKey="release";return;}
             if(pauseLatched)RestorePausedTools();
-            restartPending=false;Breathing?.Reset();Retraction?.Reset();cuttingSystem.allowCutting=false;cuttingSystem.ResetSession();cuttingSystem.exclusiveTarget=Access.Skin;
+            restartPending=false;Retraction?.Reset();cuttingSystem.allowCutting=false;cuttingSystem.ResetSession();cuttingSystem.exclusiveTarget=Access.Skin;
             Stopped=false;StopReason=StopTarget=null;Penalties?.Reset();Injuries?.Reset();Trauma?.Reset();Access.ReapplyMask();Access.SetExposureWidth(profile.openingHalfWidth);Access.SetOpening(0);Evaluator.Reset();Reservoir.Reset();Tools.Reset();DclArt.ResetBody(scalpel.transform,scalpelHome);
             IncisionSeconds=EvacuationSeconds=AspirationSeconds=openingTime=completionTime=pauseSeconds=liquidVisualTime=0;procedureStart=procedureEnd=-1;hintLevel=0;hintKey=null;hintUntil=0;manualPause=false;Phase=DclPhase.Briefing;
             Assessment?.Reset();RefreshAssistantVisibility();BeginRecording();Recorder.Log(Phase,"attempt_started");
@@ -208,7 +206,6 @@ namespace Surgery
             bool active=(Phase==DclPhase.Evacuation||Phase==DclPhase.Packing||Phase==DclPhase.Pringle)&&dt>0&&!restartPending;
             float removed=Tools.Tick(active,dt,profile,toolLogger);
             Trauma?.Tick(dt);
-            Breathing?.Tick(!Paused&&!restartPending&&!Stopped&&Phase!=DclPhase.Briefing&&Phase!=DclPhase.Debrief?Time.unscaledDeltaTime:0);
             Retraction?.Tick(dt);
             if(Stopped)dt=0;
             Injuries.Tick(operative?dt:0);Penalties.Tick(dt);
@@ -415,14 +412,14 @@ namespace Surgery
             if(Ready){Recorder.Log(Phase,value?"app_paused":"app_resumed");if(value)SaveReport();}
         }
         void OnDisable()
-        {if(!Ready)return;Breathing?.Suspend();Retraction?.Suspend();Recorder.Log(Phase,"scenario_disabled");if(ui)ui.Suspend();Tools.Suspend();Tools.Equipment?.SetVisible(false);Injuries?.Suspend();Trauma?.Suspend();Access.Restore();if(root)root.SetActive(false);if(cuttingSystem){cuttingSystem.allowCutting=false;cuttingSystem.SuspendPendingCuts();cuttingSystem.exclusiveTarget=previousExclusive;}}
+        {if(!Ready)return;Retraction?.Suspend();Recorder.Log(Phase,"scenario_disabled");if(ui)ui.Suspend();Tools.Suspend();Tools.Equipment?.SetVisible(false);Injuries?.Suspend();Trauma?.Suspend();Access.Restore();if(root)root.SetActive(false);if(cuttingSystem){cuttingSystem.allowCutting=false;cuttingSystem.SuspendPendingCuts();cuttingSystem.exclusiveTarget=previousExclusive;}}
         void OnEnable()
-        {if(!Ready)return;if(root)root.SetActive(true);Tools.Equipment?.SetVisible(true);if(ui)ui.Resume();Access.ReapplyMask();Breathing?.Resume();Trauma?.Resume();Injuries?.Resume();cuttingSystem.exclusiveTarget=Access.Skin;Recorder.Log(Phase,"scenario_enabled");}
+        {if(!Ready)return;if(root)root.SetActive(true);Tools.Equipment?.SetVisible(true);if(ui)ui.Resume();Access.ReapplyMask();Trauma?.Resume();Injuries?.Resume();cuttingSystem.exclusiveTarget=Access.Skin;Recorder.Log(Phase,"scenario_enabled");}
         void OnDestroy()
         {
             if(Ready&&Recorder?.Report!=null)SaveReport();
             if(Access?.Skin)Access.Skin.CutCommitted-=OnCut;
-            Breathing?.Dispose();Retraction?.Dispose();Assessment?.Dispose();Penalties?.Dispose();Injuries?.Dispose();Trauma?.Dispose();Reservoir?.Dispose();Access?.Restore(true);Tools?.Dispose();ui?.Dispose();
+            Retraction?.Dispose();Assessment?.Dispose();Penalties?.Dispose();Injuries?.Dispose();Trauma?.Dispose();Reservoir?.Dispose();Access?.Restore(true);Tools?.Dispose();ui?.Dispose();
             if(cuttingSystem&&ownsSettings){cuttingSystem.allowCutting=previousAllow;cuttingSystem.exclusiveTarget=previousExclusive;cuttingSystem.targetFilter=previousTargetFilter;cuttingSystem.maximumGrowthFactor=oldGrowth;}
             if(ownsPenaltySettings&&penaltySettings)Destroy(penaltySettings);
             RestoreDisplayRate();

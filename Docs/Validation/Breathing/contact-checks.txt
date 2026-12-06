@@ -1,1 +1,0 @@
-PASS: 41 assertions; real patient skin and organ collision queries, all ten fingers, two-hand pull, palm push, bounded connected deformation, source isolation, pause, release, assistant takeover, stop and reset.
