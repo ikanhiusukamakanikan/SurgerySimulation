@@ -4,6 +4,9 @@ namespace Surgery
     [Serializable] public sealed class DclPatient
     {
         public int seed,age,systolic,diastolic,heartRate,spo2,backgroundIndex;
+        // Additional authored monitor values; no physiological response or scoring is inferred.
+        public int respiratoryRate=22,etco2=35;
+        public float temperatureC=36.5f;
         public string name,gender="Male",mechanism="Blunt abdominal trauma",suspectedInjury="Superficial Liver Laceration",estimatedBloodLoss="High";
         public string measurementContext="Fictional initial presentation; scenario estimate, not a physiological monitor";
         static readonly string[] first={"James","Oliver","Henry","William","Thomas","Jack","George","Daniel","Samuel","Edward","Alexander","Benjamin"};

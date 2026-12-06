@@ -1,0 +1,1 @@
+PASS: current patient HR/SpO2/NIBP, rate-matched moving ECG/pleth/respiration, pause freeze/state, both languages and all visible text bounds. Assessment path exercised.

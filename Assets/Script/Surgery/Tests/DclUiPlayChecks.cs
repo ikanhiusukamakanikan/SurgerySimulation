@@ -69,6 +69,8 @@ namespace Surgery
         {
             float deadline=Time.realtimeSinceStartup+60;while(!scenario.Ready&&string.IsNullOrEmpty(scenario.SetupError)&&Time.realtimeSinceStartup<deadline)yield return null;
             Check(scenario.Ready,"patient initializes with authored UI: "+scenario.SetupError);var ui=scenario.View;yield return null;
+            // This editor suite can run while another app has focus. Keep UI/input locks active.
+            scenario.SendMessage("OnApplicationFocus",true);
             Check(ui&&ui.Screen==DclUiScreen.MainMenu,"application opens Main Menu");Check(scenario.Paused&&scenario.PlayerSeconds==0,"menus lock clinical input and clocks");
             CheckMenuLanguage(ui,true);CapturePanel("Library/dcl-ui-main-id.png",ui);CheckMenuLanguage(ui,false);
             Check(!ui.AllowsPlayerMovement,"main menu locks locomotion");
@@ -144,6 +146,8 @@ namespace Surgery
             float activeDeadline=Time.realtimeSinceStartup+5;
             while(!scenario.ClinicalActive&&!scenario.Paused&&!scenario.Stopped&&Time.realtimeSinceStartup<activeDeadline)yield return null;
             Check(ui.AllowsPlayerMovement,"starting simulation unlocks locomotion; clinical="+scenario.ClinicalActive+", screen="+ui.Screen+", delta="+Time.unscaledDeltaTime);
+            var monitorChecks=DclPatientMonitorPlayChecks.Run(scenario,ui,Check);
+            while(monitorChecks.MoveNext())yield return monitorChecks.Current;
             if(scenario.Tools.Equipment)foreach(var instrument in scenario.Tools.Equipment.Instruments)
                 Check(instrument.GetComponent<Oculus.Interaction.GrabInteractable>().enabled,"clinical UI enables imported "+instrument.name);
             scenario.HandleAction(2);scenario.HandleAction(4);scenario.HandleAction(5);scenario.HandleAction(7);Check(!scenario.guidance&&scenario.Recorder.Report.hints==0,"controller rejects attempts to enable assessment hints");
