@@ -387,8 +387,24 @@ namespace Surgery
                 return "";
             }
         }
-        void OnApplicationFocus(bool value){focused=Application.isEditor&&(Application.isBatchMode||bypassUiForChecks)||value;if(Ready)Recorder.Log(Phase,value?"focus_restored":"focus_lost");}
-        void OnApplicationPause(bool value){focused=Application.isEditor&&bypassUiForChecks||!value;if(Ready){Recorder.Log(Phase,value?"app_paused":"app_resumed");if(value)SaveReport();}}
+        void OnApplicationFocus(bool value)
+        {
+#if UNITY_EDITOR
+            focused=Application.isEditor&&(Application.isBatchMode||bypassUiForChecks)||value;
+#else
+            focused=value;
+#endif
+            if(Ready)Recorder.Log(Phase,value?"focus_restored":"focus_lost");
+        }
+        void OnApplicationPause(bool value)
+        {
+#if UNITY_EDITOR
+            focused=Application.isEditor&&bypassUiForChecks||!value;
+#else
+            focused=!value;
+#endif
+            if(Ready){Recorder.Log(Phase,value?"app_paused":"app_resumed");if(value)SaveReport();}
+        }
         void OnDisable()
         {if(!Ready)return;Recorder.Log(Phase,"scenario_disabled");if(ui)ui.Suspend();Tools.Suspend();Tools.Equipment?.SetVisible(false);Injuries?.Suspend();Trauma?.Suspend();Access.Restore();if(root)root.SetActive(false);if(cuttingSystem){cuttingSystem.allowCutting=false;cuttingSystem.SuspendPendingCuts();cuttingSystem.exclusiveTarget=previousExclusive;}}
         void OnEnable()
