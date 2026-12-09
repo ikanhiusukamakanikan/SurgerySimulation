@@ -67,6 +67,7 @@ namespace Surgery
                 return true;
             }
         }
+        public Transform VesselTarget=>ghost.transform;
         public Pose ReturnPose=>new Pose(returnGhost.transform.position,returnGhost.transform.rotation);
         public Pose Candidate
         {
