@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8ebe6b8fe09549fbf301442a6e57ca1, type: 3}
   m_Name: "count"
   m_EditorClassIdentifier: 
-  questionId: "count"
-  questionIdText: "Apa arti dua kasa per kuadran pada latihan ini?"
-  questionEnText: "What does two pads per quadrant mean here?"
+  questionId: "perihepatic"
+  questionIdText: "Di mana kasa perihepatik ditempatkan agar tepi robekan hati mendekat?"
+  questionEnText: "Where should perihepatic pads go to bring the edges of a liver tear together?"
   answersId:
-  - "Jumlah wajib bagi semua pasien klinis"
-  - "Target skenario yang dapat diubah"
-  - "Batas volume darah dalam mL"
-  - "Instruksi memasukkan kasa ke luka hati"
+  - "Di dalam celah robekan"
+  - "Di panggul"
+  - "Di permukaan hati yang jauh dari cedera"
+  - "Di sekitar hati untuk memberi kompresi"
   answersEn:
-  - "A mandatory count for every clinical patient"
-  - "An editable scenario target"
-  - "A maximum blood volume in mL"
-  - "An instruction to pack inside the liver wound"
-  correctAnswer: 1
-  explanationId: "Jumlah yang disiapkan adalah ukuran latihan prototipe, bukan kuota klinis universal."
-  explanationEn: "The authored count is a prototype training measure, not a universal clinical quota."
+  - "Inside the tear"
+  - "In the pelvis"
+  - "On the liver surface away from the injury"
+  - "Around the liver to provide compression"
+  correctAnswer: 3
+  explanationId: "Kasa di sekitar hati menekan jaringan dari luar dan membantu mendekatkan tepi robekan."
+  explanationEn: "Pads around the liver compress it from the outside and help bring the tear edges together."
   image: {fileID: 0}
-  sourceUrl: ""
+  sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2423598/"

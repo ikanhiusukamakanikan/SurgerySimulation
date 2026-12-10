@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: "pringle"
   m_EditorClassIdentifier: 
   questionId: "pringle"
-  questionIdText: "Aliran masuk apa yang dibatasi oleh manuver Pringle?"
-  questionEnText: "Which inflow is restricted by a Pringle maneuver?"
+  questionIdText: "Manuver apa yang sementara mengurangi aliran darah masuk ke hati jika perdarahan berlanjut meski sudah dikompresi dan dipasang kasa?"
+  questionEnText: "Which maneuver temporarily reduces blood flow into the liver if bleeding continues despite compression and packing?"
   answersId:
-  - "Hanya aliran keluar vena hepatika"
-  - "Aliran masuk vena porta dan arteri hepatika"
-  - "Hanya arkus aorta"
-  - "Jalan napas"
+  - "Retraksi tepi luka"
+  - "Manuver Pringle"
+  - "Evakuasi darah dengan suction"
+  - "Packing panggul"
   answersEn:
-  - "Only hepatic venous outflow"
-  - "Portal vein and hepatic artery inflow"
-  - "Only the aortic arch"
-  - "The airway"
+  - "Wound edge retraction"
+  - "Pringle maneuver"
+  - "Blood evacuation with suction"
+  - "Pelvic packing"
   correctAnswer: 1
-  explanationId: "Pringle membatasi aliran masuk di porta hepatis; manuver ini tidak mengontrol semua kemungkinan sumber darah."
-  explanationEn: "Pringle is an inflow maneuver at the porta hepatis; it does not control every possible bleeding source."
+  explanationId: "Manuver Pringle sementara membatasi aliran masuk dari vena porta dan arteri hepatika."
+  explanationEn: "The Pringle maneuver temporarily restricts inflow from the portal vein and hepatic artery."
   image: {fileID: 0}
-  sourceUrl: "https://www.westerntrauma.org/western-trauma-association-algorithms/operative-management-of-adult-blunt-hepatic-trauma/note-d/"
+  sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4548919/"

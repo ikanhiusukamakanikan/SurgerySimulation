@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: "clot"
   m_EditorClassIdentifier: 
   questionId: "clot"
-  questionIdText: "Bagaimana bekuan besar ditangani pada latihan ini?"
-  questionEnText: "How are large clots handled in this exercise?"
+  questionIdText: "Bagaimana menangani bekuan besar yang terlepas bebas dan menyumbat suction?"
+  questionEnText: "How should you handle large, loose clots that block suction?"
   answersId:
-  - "Ambil dan lepaskan di baki pembuangan"
-  - "Bekuan hilang saat alat pengisap dipegang"
-  - "Taruh kembali pada kulit"
-  - "Bekuan dihitung sebagai kasa"
+  - "Tingkatkan daya suction"
+  - "Tekan bekuan dengan ujung suction"
+  - "Tutupi bekuan dengan kasa"
+  - "Angkat bekuan dengan tangan dan gunakan suction untuk darah cair"
   answersEn:
-  - "Pick up and release them in the disposal tray"
-  - "They vanish whenever suction is held"
-  - "Place them back on the skin"
-  - "They count as laparotomy pads"
-  correctAnswer: 0
-  explanationId: "Bekuan merupakan objek terpisah; aspirasi cairan saja tidak menyelesaikan pembuangannya."
-  explanationEn: "Clots are separate objects; liquid aspiration alone does not complete their disposal."
+  - "Increase suction power"
+  - "Press the suction tip against the clots"
+  - "Cover the clots with pads"
+  - "Lift out the clots by hand and suction liquid blood"
+  correctAnswer: 3
+  explanationId: "Angkat bekuan besar yang bebas secara manual agar suction dapat digunakan untuk darah cair."
+  explanationEn: "Remove large, loose clots by hand so suction can clear liquid blood."
   image: {fileID: 0}
-  sourceUrl: ""
+  sourceUrl: "https://tsaco.bmj.com/content/1/1/e000015"

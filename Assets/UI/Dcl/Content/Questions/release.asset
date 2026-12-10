@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: "release"
   m_EditorClassIdentifier: 
   questionId: "release"
-  questionIdText: "Apa yang diperlukan sebelum menyelesaikan fase 4 pada kasus ini?"
-  questionEnText: "What is required before completing phase 4 in this case?"
+  questionIdText: "Bagaimana urutan pelepasan klem Pringle dengan applier?"
+  questionEnText: "What is the sequence for removing the Pringle clamp with the applier?"
   answersId:
-  - "Biarkan klem tertutup dan lewati evaluasi"
-  - "Amati, kompresi, lepas/kembalikan klem, evaluasi, lalu sedot 50% sisa darah"
-  - "Nyatakan selesai setelah memegang aplikator klem"
-  - "Ambil semua tamponade kasa awal yang efektif"
+  - "Angkat klem, lalu tangkap dan buka"
+  - "Tangkap, tarik saat masih tertutup, lalu buka"
+  - "Tangkap, buka hingga jaringan bebas, lalu angkat dan kembalikan"
+  - "Geser klem tertutup sampai lepas, lalu tangkap"
   answersEn:
-  - "Leave the clamp closed and skip reassessment"
-  - "Observe, compress, release/return the clamp, reassess, then suction 50% of residual blood"
-  - "Declare completion as soon as the applier is held"
-  - "Remove all effective initial packing"
-  correctAnswer: 1
-  explanationId: "Setelah pelepasan dan evaluasi kontrol sementara, sedot 50% darah yang tersisa. Simulasi membersihkan seluruh sisa cairan sebelum prosedur selesai."
-  explanationEn: "After release and temporary-control reassessment, suction 50% of the remaining blood. The simulation clears all residual liquid before completing the procedure."
+  - "Lift the clamp, then capture and open it"
+  - "Capture it, pull it out closed, then open it"
+  - "Capture it, open until the tissue is free, then lift and return it"
+  - "Slide the closed clamp off, then capture it"
+  correctAnswer: 2
+  explanationId: "Buka rahang dengan applier hingga jaringan bebas sebelum mengangkat klem."
+  explanationEn: "Open the jaws with the applier until the tissue is free before lifting the clamp."
   image: {fileID: 0}
   sourceUrl: ""

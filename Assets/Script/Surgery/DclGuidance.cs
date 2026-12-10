@@ -10,6 +10,7 @@ namespace Surgery
         readonly Vector3[] vertices,normals;
         readonly Color[] colors;
         readonly DclToolWaypoint arrow;
+        readonly DclToolWaypoint vesselArrow;
         readonly LineRenderer[] rings=new LineRenderer[4];
         readonly Transform frame;
         public DclGuidance(DclScenarioController owner,DclArt art)
@@ -25,6 +26,9 @@ namespace Surgery
             var waypoint=Resources.Load<DclToolWaypoint>("Dcl/Tool Waypoint");
             if(!waypoint)throw new System.InvalidOperationException("Missing Resources/Dcl/Tool Waypoint prefab.");
             arrow=Object.Instantiate(waypoint,frame,false);
+            vesselArrow=Object.Instantiate(waypoint,frame,false);
+            vesselArrow.gameObject.name="Clamp vessel waypoint";
+            vesselArrow.gameObject.SetActive(false);
             for(int i=0;i<rings.Length;i++){rings[i]=DclTools.Line(frame,"Clot guidance "+i,art.cyan,0.0015f,17);rings[i].loop=true;}
         }
         public void Tick()
@@ -34,6 +38,7 @@ namespace Surgery
             if(guide.activeSelf)
             {for(int i=0;i<scenario.Evaluator.Reference.Length;i++)colors[i*2]=colors[i*2+1]=scenario.Evaluator.Covered[i]?new Color(0.06f,0.85f,0.3f):new Color(0.1f,0.7f,0.9f);mesh.colors=colors;}
             Transform target=null;
+            Transform vesselTarget=null;
             if(show&&scenario.Phase==DclPhase.Incision&&scenario.scalpel&&!scenario.scalpel.IsHeld)target=scenario.scalpel.transform;
             if(show&&scenario.Phase==DclPhase.Evacuation)
             {
@@ -50,17 +55,20 @@ namespace Surgery
             if(show&&scenario.Phase==DclPhase.Pringle)
             {
                 var trauma=scenario.Trauma;
+                if(scenario.mode==DclMode.Training&&trauma.Step==DclPringleStep.LoadAndApply
+                    &&trauma.Tool.VesselTarget.gameObject.activeInHierarchy)
+                    vesselTarget=trauma.Tool.VesselTarget;
                 if(trauma.Step==DclPringleStep.ResidualEvacuation){if(!scenario.Tools.Suction.IsHeld)target=scenario.Tools.Suction.transform;}
                 else if(trauma.WaitingForApplier)target=trauma.Tool.Tray;
                 else if(trauma.Step==DclPringleStep.Compression&&!trauma.Packing.AnyHeld)target=trauma.Packing.UsesSupply?trauma.Packing.SupplyPoint:trauma.Packing.Pads[trauma.Packing.Pads.Length-1].transform;
                 else if((trauma.Step==DclPringleStep.LoadAndApply||trauma.Step==DclPringleStep.Remove)&&!trauma.Tool.Applier.IsHeld)target=trauma.Tool.Applier.transform;
                 else if(trauma.Tool.Applier.IsHeld&&trauma.Tool.State==DclClampState.Tray)target=trauma.Tool.Clamp.transform;
-                else if(trauma.Step==DclPringleStep.LoadAndApply&&trauma.Tool.State==DclClampState.MountedOpen)
-                    target=trauma.Tool.VesselTarget;
                 else if(trauma.Tool.Applier.IsHeld&&trauma.Step==DclPringleStep.Remove)target=trauma.Tool.Clamp.transform;
                 else if(trauma.Tool.State==DclClampState.RecapturedOpen)target=trauma.Tool.Tray;
             }
             arrow.Follow(scenario,target);
+            vesselArrow.gameObject.SetActive(vesselTarget!=null);
+            if(vesselTarget) vesselArrow.Follow(scenario,vesselTarget);
             for(int i=0;i<rings.Length;i++)
             {
                 var c=scenario.Tools.Clots[i];rings[i].enabled=show&&scenario.Phase==DclPhase.Evacuation&&!c.Disposed&&!c.IsHeld;

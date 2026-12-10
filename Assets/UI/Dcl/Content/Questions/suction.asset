@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8ebe6b8fe09549fbf301442a6e57ca1, type: 3}
   m_Name: "suction"
   m_EditorClassIdentifier: 
-  questionId: "suction"
-  questionIdText: "Apa yang dilakukan jika alat pengisap terus terhalang jaringan?"
-  questionEnText: "What should you do when suction remains obstructed by tissue?"
+  questionId: "pooled_blood"
+  questionIdText: "Apa yang dilakukan jika aliran darah baru berkurang setelah Pringle tetapi genangan lama masih menutupi pandangan?"
+  questionEnText: "What should you do if fresh bleeding slows after Pringle but pooled blood still obscures the field?"
   answersId:
-  - "Tarik organ untuk membuka akses"
-  - "Pertahankan posisi terhalang terus-menerus"
-  - "Pindahkan lubang ujung alat pengisap ke cairan yang terjangkau"
-  - "Nyatakan evakuasi selesai"
+  - "Hisap genangan sambil mempertahankan kontrol dan menilai kebutuhan kompresi"
+  - "Pindahkan klem ke lokasi lain"
+  - "Tambah tekanan klem sampai genangan hilang"
+  - "Lepas packing agar genangan terlihat"
   answersEn:
-  - "Increase exposure by pulling the organ"
-  - "Keep the obstructed position indefinitely"
-  - "Reposition the suction ports in accessible liquid"
-  - "Declare evacuation complete"
-  correctAnswer: 2
-  explanationId: "Latihan membedakan halangan jaringan dari cairan terjangkau; obstruksi lama dicatat."
-  explanationEn: "The exercise distinguishes tissue obstruction from accessible fluid; prolonged obstruction is recorded."
+  - "Suction pooled blood while maintaining control and assessing compression"
+  - "Move the clamp to another site"
+  - "Increase clamp pressure until the pool disappears"
+  - "Remove packing to expose the pool"
+  correctAnswer: 0
+  explanationId: "Genangan lama dapat tetap ada meskipun darah baru berkurang, jadi bersihkan dengan suction sambil menjaga kontrol sementara."
+  explanationEn: "Previously pooled blood can remain as fresh bleeding slows, so use suction while maintaining temporary control."
   image: {fileID: 0}
   sourceUrl: ""

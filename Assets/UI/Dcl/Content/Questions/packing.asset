@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: "packing"
   m_EditorClassIdentifier: 
   questionId: "packing"
-  questionIdText: "Penempatan mana yang sesuai latihan ini?"
-  questionEnText: "Which placement matches this exercise?"
+  questionIdText: "Packing awal apa yang dilakukan jika sumber utama perdarahan belum jelas?"
+  questionEnText: "What initial packing is used when the main bleeding source is unclear?"
   answersId:
-  - "Di dalam robekan hati"
-  - "Melalui dinding tubuh yang tertutup"
-  - "Pada kontak tamponade kasa luar yang disiapkan"
-  - "Di mana saja asalkan jumlah kasa cukup"
+  - "Packing di sekitar hati saja"
+  - "Packing empat kuadran, lalu nilai respons"
+  - "Packing di panggul saja"
+  - "Tunda packing sampai semua darah bersih"
   answersEn:
-  - "Inside the liver laceration"
-  - "Through a closed body wall"
-  - "At the prepared external packing contacts"
-  - "At any location if enough pads are used"
-  correctAnswer: 2
-  explanationId: "Kontak, posisi dan orientasi menentukan efektivitas pada area yang disiapkan."
-  explanationEn: "Contact, position and orientation determine effectiveness at the prepared regions."
+  - "Pack around the liver only"
+  - "Pack all four quadrants, then assess the response"
+  - "Pack the pelvis only"
+  - "Delay packing until all blood is cleared"
+  correctAnswer: 1
+  explanationId: "Packing empat kuadran memberi kontrol sementara sambil menilai respons perdarahan."
+  explanationEn: "Four-quadrant packing provides temporary control while you assess the bleeding response."
   image: {fileID: 0}
-  sourceUrl: ""
+  sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8741595/"

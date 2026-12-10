@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: "opening"
   m_EditorClassIdentifier: 
   questionId: "opening"
-  questionIdText: "Apa yang terjadi setelah insisi kulit dinilai?"
-  questionEnText: "What happens after the scored skin incision?"
+  questionIdText: "Bagaimana menjaga ujung instrumen tetap terlihat sebelum evakuasi darah?"
+  questionEnText: "How do you keep the instrument tip visible before evacuating blood?"
   answersId:
-  - "Rongga dianggap terbuka tanpa lapisan lebih dalam"
-  - "Asisten membantu pembukaan lebih dalam dan retraksi"
-  - "Pemain harus mengeluarkan semua organ"
-  - "Kasus langsung selesai"
+  - "Minta asisten mempertahankan retraksi tepi luka"
+  - "Tahan tepi luka dengan suction"
+  - "Selipkan kasa di tepi luka"
+  - "Mulai evakuasi melalui celah yang ada"
   answersEn:
-  - "The abdominal cavity is assumed open without deeper layers"
-  - "The assistant performs the deeper opening and retraction"
-  - "The player must remove every organ"
-  - "The case ends immediately"
-  correctAnswer: 1
-  explanationId: "Akses lebih dalam dibantu secara eksplisit; insisi kulit bukan seluruh pembukaan dinding abdomen."
-  explanationEn: "Deeper access is explicitly assisted; a skin cut is not the full abdominal-wall opening."
+  - "Have the assistant retract the wound edges"
+  - "Hold the wound edges with suction"
+  - "Tuck pads into the wound edges"
+  - "Start evacuation through the existing gap"
+  correctAnswer: 0
+  explanationId: "Retraksi tepi luka oleh asisten menjaga lapangan terbuka selama evakuasi."
+  explanationEn: "Assistant retraction keeps the field open during evacuation."
   image: {fileID: 0}
-  sourceUrl: ""
+  sourceUrl: "https://tsaco.bmj.com/content/1/1/e000015"

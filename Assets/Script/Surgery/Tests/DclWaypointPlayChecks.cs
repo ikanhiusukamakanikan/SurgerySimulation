@@ -27,6 +27,20 @@ namespace Surgery
             phase.SetValue(scenario,DclPhase.Packing);scenario.RefreshPresentation();check(marker.Target==scenario.Trauma.Packing.SupplyPoint,"packing points to the bandage supply");
             var step=typeof(DclHemorrhageProcedure).GetProperty("Step");var original=scenario.Trauma.Step;
             phase.SetValue(scenario,DclPhase.Pringle);step.SetValue(scenario.Trauma,DclPringleStep.LoadAndApply);scenario.RefreshPresentation();check(marker.Target==scenario.Trauma.Tool.Applier.transform,"Pringle points to the clamp applier");
+            var vesselTarget=scenario.Trauma.Tool.VesselTarget;
+            var vesselMarker=scenario.Access.Frame.Find("Clamp vessel waypoint").GetComponent<DclToolWaypoint>();
+            bool ghostWasActive=vesselTarget.gameObject.activeSelf;
+            try
+            {
+                vesselTarget.gameObject.SetActive(true);
+                scenario.RefreshPresentation();
+                check(scenario.Trauma.Tool.State==DclClampState.Tray&&marker.Target==scenario.Trauma.Tool.Applier.transform
+                    &&vesselMarker.Visible&&vesselMarker.Target==vesselTarget,"Pringle marks both the applier and vessel before the clamp is mounted");
+                vesselTarget.gameObject.SetActive(false);
+                scenario.RefreshPresentation();
+                check(!vesselMarker.Visible,"vessel waypoint hides with the clamp ghost");
+            }
+            finally {vesselTarget.gameObject.SetActive(ghostWasActive);}
             step.SetValue(scenario.Trauma,DclPringleStep.ResidualEvacuation);scenario.RefreshPresentation();check(marker.Target==scenario.Tools.Suction.transform,"final evacuation points to suction");
             step.SetValue(scenario.Trauma,original);phase.SetValue(scenario,DclPhase.Incision);scenario.RefreshPresentation();
 

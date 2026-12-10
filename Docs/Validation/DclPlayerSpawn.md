@@ -12,7 +12,8 @@ controller also has an explicit reference to that movement component.
 - Pausing or cancelling the exit confirmation does not teleport the player.
 
 The markers are authored at the Camera Rig origin height, matching the scene's
-existing rig position. Their world-space yaw controls the destination heading.
+existing rig position. The menu marker supplies the heading on initial scene entry.
+Moving to the operation or returning to Main Menu preserves the current view rotation.
 The movement component converts their height to a native Meta feet destination,
 retains the configured height offset (including synthetic crouch), clears velocity,
 and lets `FirstPersonLocomotor` synchronize the capsule, tracked head and rig.

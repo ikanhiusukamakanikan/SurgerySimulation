@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8ebe6b8fe09549fbf301442a6e57ca1, type: 3}
   m_Name: "context"
   m_EditorClassIdentifier: 
-  questionId: "context"
-  questionIdText: "Pernyataan mana yang sesuai dengan kasus ini?"
-  questionEnText: "Which statement matches this operative scenario?"
+  questionId: "additional_packing"
+  questionIdText: "Apa yang dilakukan setelah perdarahan berkurang dengan Pringle dan sebelum klem dilepas?"
+  questionEnText: "What should you do after Pringle reduces bleeding and before removing the clamp?"
   answersId:
-  - "Semua trauma hati tumpul harus dilaparotomi"
-  - "Tim trauma telah memilih kontrol perdarahan operatif"
-  - "Nilai kuis menentukan indikasi operasi"
-  - "SpO₂ saja memastikan sumber perdarahan"
+  - "Angkat packing awal"
+  - "Tambahkan kasa di panggul"
+  - "Tunggu dengan klem tertutup"
+  - "Tambahkan kasa di sekitar cedera hati sambil mempertahankan packing awal"
   answersEn:
-  - "Every blunt liver injury needs laparotomy"
-  - "The trauma team has selected operative hemorrhage control"
-  - "A quiz score determines the need for surgery"
-  - "SpO₂ alone confirms the bleeding source"
-  correctAnswer: 1
-  explanationId: "Penanganan bergantung pada cedera dan konteks klinis keseluruhan. Kasus dimulai setelah keputusan tim."
-  explanationEn: "Management depends on the overall injury and clinical context. This case starts after the team decision."
+  - "Remove the initial packing"
+  - "Add pads in the pelvis"
+  - "Wait with the clamp closed"
+  - "Add pads around the liver injury while keeping the initial packing"
+  correctAnswer: 3
+  explanationId: "Kasa tambahan di sekitar cedera memberi kompresi sebelum klem dilepas."
+  explanationEn: "Additional pads around the injury provide compression before the clamp is released."
   image: {fileID: 0}
-  sourceUrl: "https://link.springer.com/article/10.1186/s13017-020-00302-7"
+  sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7106618/"

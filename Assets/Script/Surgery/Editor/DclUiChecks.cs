@@ -36,11 +36,11 @@ namespace Surgery.Editor
                 int count=0;foreach(var text in root.GetComponentsInChildren<TMP_Text>(true)){if(text.font!=font)throw new Exception("Wrong font on "+text.name);count++;}
                 foreach(var action in root.GetComponentsInChildren<DclUiAction>(true))if(!action.button||!action.caption)throw new Exception("Unbound button: "+action.name);
                 foreach(var image in root.GetComponentsInChildren<Image>(true))if(!image.sprite)throw new Exception("Missing replaceable template sprite: "+image.name);
-                if(view.learningBook.pages.Length<12||view.quizBank.questions.Length!=10)throw new Exception("Missing learning/quiz content.");
+                if(view.learningBook.pages.Length!=9||view.quizBank.questions.Length!=10)throw new Exception("Expected nine learning pages and ten quiz questions.");
                 foreach(var question in view.quizBank.questions)if(!question||!question.Valid)throw new Exception("Invalid question asset.");
                 foreach(var page in view.learningBook.pages)if(!page.illustration||string.IsNullOrEmpty(page.bodyId)||string.IsNullOrEmpty(page.bodyEn))throw new Exception("Incomplete bilingual lesson.");
                 for(int i=0;i<3;i++){string channel=new[]{"MasterVolume","BgmVolume","SfxVolume"}[i];if(!view.audioSettings.mixer.GetFloat(channel,out _))throw new Exception("Missing exposed audio parameter: "+channel);}
-                File.WriteAllText("Library/dcl-authored-ui-assets.txt","PASS: "+root.GetComponentsInChildren<Transform>(true).Length+" saved UI objects, "+count+" Plus Jakarta Sans labels, replaceable sprites, 14 illustrated pages, 10 valid questions and three mixer buses.");
+                File.WriteAllText("Library/dcl-authored-ui-assets.txt","PASS: "+root.GetComponentsInChildren<Transform>(true).Length+" saved UI objects, "+count+" Plus Jakarta Sans labels, replaceable sprites, "+view.learningBook.pages.Length+" illustrated pages, "+view.quizBank.questions.Length+" valid questions and three mixer buses.");
                 Debug.Log("DCL AUTHORED UI ASSETS PASSED");
             }
             finally{PrefabUtility.UnloadPrefabContents(root);}

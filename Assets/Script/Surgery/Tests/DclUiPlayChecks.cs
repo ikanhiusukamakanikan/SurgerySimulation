@@ -184,7 +184,7 @@ namespace Surgery
             for(int language=0;language<2;language++)
             {
                 ui.Act(DclUiCommand.MainMenu);CheckVisibleText(ui,"menu");ui.Act(DclUiCommand.Settings);CheckVisibleText(ui,"settings");ui.Act(DclUiCommand.MainMenu);ui.Act(DclUiCommand.Learning);
-                for(int page=0;page<ui.learningBook.pages.Length;page++){CheckVisibleText(ui,"lesson "+page);if(page==2&&language==1)CapturePanel("Library/dcl-ui-learning-incision-en.png",ui);ui.Act(DclUiCommand.BookNext);}
+                for(int page=0;page<ui.learningBook.pages.Length;page++){CheckVisibleText(ui,"lesson "+page);if(page==0&&language==1)CapturePanel("Library/dcl-ui-learning-incision-en.png",ui);ui.Act(DclUiCommand.BookNext);}
                 ui.Act(DclUiCommand.MainMenu);ui.Act(DclUiCommand.CaseStudy);
                 for(int q=0;q<10;q++){CheckVisibleText(ui,"question "+q);ui.Act(DclUiCommand.QuizAnswer,ui.Quiz.Questions[q].correctAnswer);ui.Act(DclUiCommand.QuizNext);}
                 ui.Act(DclUiCommand.QuizSubmit);CheckVisibleText(ui,"quiz result");

@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: "incision"
   m_EditorClassIdentifier: 
   questionId: "incision"
-  questionIdText: "Apa sasaran insisi kulit pada kasus ini?"
-  questionEnText: "What is the intended skin incision target in this case?"
+  questionIdText: "Insisi apa yang memberi akses ke keempat kuadran abdomen?"
+  questionEnText: "Which incision provides access to all four abdominal quadrants?"
   answersId:
-  - "Jalur terpendek mana pun ke hati"
-  - "Koridor garis tengah sesuai pasien"
-  - "Potongan melintang semua organ"
-  - "Garis baki alat pengisap"
+  - "Subkostal kanan"
+  - "Transversal pendek di perut atas"
+  - "Midline dari xifoid hingga pubis"
+  - "Paramedian di atas umbilikus"
   answersEn:
-  - "Any shortest path to the liver"
-  - "The patient-specific midline corridor"
-  - "A transverse cut through every organ"
-  - "The suction tray outline"
-  correctAnswer: 1
-  explanationId: "Latihan menilai jejak potongan kulit terhadap penanda anatomi garis tengah yang disiapkan."
-  explanationEn: "The exercise scores committed skin footprints relative to the authored midline landmarks."
+  - "Right subcostal"
+  - "Short upper transverse"
+  - "Midline from xiphoid to pubis"
+  - "Paramedian above the umbilicus"
+  correctAnswer: 2
+  explanationId: "Insisi midline dari xifoid hingga pubis memberi akses luas ke keempat kuadran."
+  explanationEn: "A midline incision from the xiphoid to the pubis gives broad access to all four quadrants."
   image: {fileID: 0}
-  sourceUrl: ""
+  sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8741595/"

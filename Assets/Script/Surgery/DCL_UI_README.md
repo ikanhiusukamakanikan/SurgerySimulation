@@ -10,10 +10,10 @@ Open `Assets/Scenes/MainScene.unity` and enter Play. The scene contains a saved 
 | `Assets/UI/Dcl/Prefabs/Button.prefab`, `Card.prefab`, `Stat Card.prefab` | Reusable authored components |
 | `Assets/UI/Dcl/Sprites` | Replaceable PNG template shapes and icons |
 | `Assets/UI/Dcl/Sources` | Editable SVG sources for the template artwork |
-| `Assets/UI/Dcl/Content/Learning Book.asset` | Fourteen single-page lessons, bilingual titles/body, illustration and clinical-source field |
+| `Assets/UI/Dcl/Content/Learning Book.asset` | Nine single-page lessons, bilingual titles/body, illustration and clinical-source field |
 | `Assets/UI/Dcl/Content/Case Study.asset` | Question list, ten-question count and 80% threshold |
 | `Assets/UI/Dcl/Content/Questions` | Ten editable ABCD ScriptableObjects, correct-answer index 0–3 and bilingual explanations |
-| `Assets/UI/Dcl/Tutorials` | Replaceable screenshots of the actual prototype field |
+| `Assets/UI/Dcl/Tutorials/TutorialImage` | Nine screenshots used in the learning book |
 | `Assets/UI/Dcl/Audio/DCL Audio.mixer` | Master, BGM and SFX buses |
 | `Assets/Assets/Font/PlusJakartaSans-VariableFont_wght SDF.asset` | Supplied font, used by every UI label |
 

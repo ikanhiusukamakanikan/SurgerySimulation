@@ -43,16 +43,17 @@ namespace Surgery
         {
             // Let the native locomotor and standing settings finish Start first.
             yield return null;
-            TeleportToSpawn();
+            TeleportTo(spawnPoint, orientToDestination: true);
         }
 
         public void TeleportToSpawn()=>TeleportTo(spawnPoint);
         public void TeleportToSimulation()=>TeleportTo(simulationStartPoint);
 
-        void TeleportTo(Transform destination)
+        void TeleportTo(Transform destination, bool orientToDestination = false)
         {
             if(!destination||!isActiveAndEnabled)return;
-            var rotation=Quaternion.Euler(0,destination.eulerAngles.y,0);
+            var rotation=orientToDestination?Quaternion.Euler(0,destination.eulerAngles.y,0):Quaternion.identity;
+            var rotationType=orientToDestination?LocomotionEvent.RotationType.Absolute:LocomotionEvent.RotationType.None;
             foreach(var locomotor in locomotors)
             {
                 if(!locomotor||!locomotor.isActiveAndEnabled)continue;
@@ -63,11 +64,14 @@ namespace Surgery
                 float originOffset=heightOffset+(locomotor.IsCrouching?locomotor.CrouchHeightOffset:0);
                 var pose=new Pose(destination.position-Vector3.up*originOffset,rotation);
                 locomotor.HandleLocomotionEvent(new LocomotionEvent(teleportIdentifier.ID,pose,
-                    LocomotionEvent.TranslationType.Absolute,LocomotionEvent.RotationType.Absolute));
+                    LocomotionEvent.TranslationType.Absolute,rotationType));
                 return;
             }
             if(locomotors.Length==0)
-                transform.SetPositionAndRotation(destination.position,rotation);
+            {
+                if(orientToDestination)transform.SetPositionAndRotation(destination.position,rotation);
+                else transform.position=destination.position;
+            }
         }
 
         void OnDestroy()

@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8ebe6b8fe09549fbf301442a6e57ca1, type: 3}
   m_Name: "safety"
   m_EditorClassIdentifier: 
-  questionId: "safety"
-  questionIdText: "Apa arti percobaan singkat yang dihentikan bagi feedback waktu?"
-  questionEnText: "What does a short stopped attempt mean for time feedback?"
+  questionId: "recheck"
+  questionIdText: "Bagaimana menilai apakah packing tetap mengendalikan perdarahan setelah klem dilepas?"
+  questionEnText: "How do you check whether packing still controls bleeding after clamp release?"
   answersId:
-  - "Otomatis hasil terbaik"
-  - "Bukan prosedur cepat yang sudah selesai"
-  - "Membuktikan kompetensi klinis"
-  - "Menghapus insiden"
+  - "Nilai lapangan saat klem masih tertutup"
+  - "Lepas klem secara terkontrol dan amati perdarahan ulang dengan packing tetap di tempat"
+  - "Hitung jumlah kasa yang terpasang"
+  - "Keluarkan semua kasa sebelum membuka klem"
   answersEn:
-  - "It is automatically the best result"
-  - "It is not a completed fast procedure"
-  - "It proves clinical competence"
-  - "It erases the incident"
+  - "Assess the field while the clamp is closed"
+  - "Release the clamp in a controlled manner and watch for renewed bleeding with packing in place"
+  - "Count the pads in place"
+  - "Remove all pads before opening the clamp"
   correctAnswer: 1
-  explanationId: "Stopped dan Selesai berbeda. Insiden keselamatan tetap tersimpan pada laporan operasi."
-  explanationEn: "Stopped and Completed are distinct. Safety incidents remain in the operation report."
+  explanationId: "Pertahankan kompresi saat melepas klem, lalu amati apakah perdarahan aktif kembali."
+  explanationEn: "Maintain compression during clamp release, then watch for a return of active bleeding."
   image: {fileID: 0}
   sourceUrl: ""
